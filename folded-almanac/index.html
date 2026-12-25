@@ -70,7 +70,6 @@ img,fieldset { border:0 }
 .pair { display:flex; flex-wrap:wrap; gap:8px }
 .tag { display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border:1px solid var(--sand); letter-spacing:.065em; font-size:.7rem; white-space:nowrap }
 .tag :lang(zh) { font-size:.79rem }
-.caption-dot { display:inline-block; background:var(--clay); height:6px; width:6px; flex:none }
 .rule-link { text-decoration:underline; text-underline-offset:.3em; text-decoration-thickness:1px }
 .rule-link:hover { color:var(--clay) }
 .media { display:block; overflow:hidden; position:relative; background:var(--vellum) }
@@ -228,7 +227,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .fire .mono { letter-spacing:.08em }
 .fire p,.water p { font-size:.87rem; line-height:1.65 }
 .season-preview { border-top:1px solid rgb(246 242 234 / .5); padding-top:14px }
-.folio .release-status { display:block; white-space:nowrap }
 .earth { grid-area:1/3/3/4; align-self:stretch; background:var(--earth); padding:20px 0 20px 9%; display:flex; flex-direction:column; justify-content:center; gap:16px }
 .earth-top { display:flex; align-items:center; justify-content:space-between; padding-right:9% }
 .earth h3 { font-size:2rem }
@@ -364,8 +362,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .no-product { grid-column:1/-1; padding:42px 20px; text-align:center; background:var(--paper) }
 .no-product h3 { font-size:2.2rem; margin-bottom:15px }
 .no-product p { max-width:56ch; margin:auto; text-wrap:balance }
-.no-product .coming-soon { display:block; font:400 1.65rem/1.35 var(--display); color:var(--clay); margin-bottom:10px }
-.no-product .pending-copy { color:var(--muted) }
 .no-product .text-link { margin-top:24px }
 .catalog.filtered { display:block }
 .catalog.filtered .product a { display:grid; grid-template-columns:42% 1fr; gap:6%; align-items:center; background:var(--paper) }
@@ -381,25 +377,16 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .season-title h3 span { font-size:.6em; margin-left:4px }
 .season-title .mono { color:var(--clay); font-size:.71rem }
 .ledger ol { list-style:none; margin:0; padding:0 }
-.term-row { min-height:57px; display:flex; align-items:stretch; border-bottom:1px solid var(--sand); color:var(--muted); justify-content:space-between; gap:4px }
+.term-row { min-height:57px; display:flex; align-items:stretch; border-bottom:1px solid var(--sand); color:var(--muted) }
 .term-action { flex:1; display:grid; align-items:center; grid-auto-flow:column; grid-template-columns:24px 44px 1fr; gap:4px; font-size:.85rem; line-height:1.35; text-align:left; padding:6px 0 }
 .term-han { font-size:1.01rem; letter-spacing:.06em }
 .term-num { font-size:.73rem; letter-spacing:.035em }
 .term-en { text-wrap:balance }
 .also { font-weight:500; white-space:nowrap; font-size:.75rem }
-.open-square,.pending::before { display:inline-block; width:7px; height:7px; box-sizing:border-box; border:1px solid var(--sage) }
-.pending { display:inline-flex; align-items:center; gap:6px; color:var(--muted); white-space:nowrap; font-size:.73rem; letter-spacing:.05em }
-.pending::before { content:"" }
-.issued .term-action,.term-row:hover .term-action,.term-product,.term-action[aria-pressed=true] { color:var(--clay); font-weight:650 }
-.term-product { align-self:stretch; display:inline-flex; align-items:center; gap:7px; white-space:nowrap; font-size:.73rem; letter-spacing:0; font-weight:400 }
-.term-product:hover { text-decoration:underline; text-underline-offset:5px }
+.issued .term-action,.term-row:hover .term-action,.term-action[aria-pressed=true] { color:var(--clay); font-weight:650 }
 .late-bracket { color:var(--clay); grid-column:2/4; display:flex; justify-content:center; align-items:center; gap:22px; margin:22px 0 0; padding:12px 0 0; border-top:1px solid; background:linear-gradient(currentColor,currentColor) top left/1px 7px no-repeat,linear-gradient(currentColor,currentColor) top right/1px 7px no-repeat; font-size:.87rem }
 .late-bracket span { white-space:nowrap }
-.legend,.legend>span,.open-almanac { display:flex; align-items:center; justify-content:center }
-.legend { flex-wrap:wrap; gap:8px 26px; color:var(--muted); font-size:.82rem }
-.legend>span { gap:9px }
-#calendar .legend { margin:-17px 0 32px }
-.open-almanac { margin-top:36px }
+.open-almanac { display:flex; align-items:center; justify-content:center; margin-top:36px }
 
 /* Expanded almanac */
 .almanac-heading { display:grid; grid-template-columns:1fr 320px 94px; align-items:center; gap:36px; padding:46px 0 42px }
@@ -418,13 +405,9 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .match-title h2 { font-size:clamp(2rem,2.85vw,3.3rem) }
 .match-title .text-link { flex:none }
 .results-state { color:var(--muted); margin:0 0 25px; max-width:76ch; text-wrap:pretty }
-.matches .no-product { padding:0; background:none; text-align:left }
-.matches .no-product p { max-width:none; text-align:left }
-.matches .no-product h3,.matches .no-product .text-link { display:none }
 @media(max-width:1240px) {
   .term-action { font-size:.79rem; grid-template-columns:21px 38px 1fr; gap:2px }
   .also { font-size:.67rem }
-  .term-product { font-size:.67rem; gap:5px }
   .term-han { font-size:.95rem }
   .almanac-heading { grid-template-columns:1fr 265px 86px; gap:24px }
   .season-title .mono { font-size:.65rem }
@@ -471,9 +454,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .season-title .mono { font-size:.7rem }
   .term-row { min-height:49px }
   .term-action { font-size:.87rem }
-  .term-product { font-size:.73rem }
-  .legend { font-size:.75rem; gap:6px 16px }
-  #calendar .legend { margin:-6px 0 24px }
   .almanac-heading { display:block; padding:36px 0 30px }
   .almanac-heading .eyebrow { font-size:.93rem }
   .almanac-heading h1 { font-size:clamp(2rem,8.6vw,3.1rem) }
@@ -481,7 +461,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .browse-heading { display:block; margin:0 0 19px }
   .browse-heading .filter-line { display:flex; gap:16px; align-items:center; padding-block:8px }
   .browse-heading .label { margin:0 }
-  .browse-heading .legend { justify-content:flex-start }
   .match-title { flex-wrap:wrap; margin:36px 0 18px }
   .match-title h2 { font-size:1.95rem }
   .matches { scroll-margin-top:12px }
@@ -542,61 +521,21 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           <div class="eyebrow">The Folded Almanac</div>
           <h1><span>A stone to keep.</span> <span>A note to unfold.</span></h1>
           <p>Natural stone bracelets inspired by the Five Elements and the 24 Solar Terms.</p>
-          <a class="primary" href="#shop">Shop the opening three</a>
+          <a class="primary" href="#shop">Shop all bracelets</a>
         </div>
       </div>
       <div class="plate-key">
         <a class="credit link" href="pdp.html"><span class="mono">No. 01</span><span class="serif">Sharon’s Bloom</span><span class="price">$52</span></a>
-        <a class="axis-key mono link" href="almanac.html?term=06">
+        <a class="axis-key mono link" href="home.html?term=06#shop" aria-label="木 Wood · 06 谷雨 Grain Rain · view bracelets for this solar term">
           <span><span lang="zh">木</span> Wood</span><span class="term-ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="scale-index">06/24</span><span><span lang="zh">谷雨</span> Grain Rain</span>
         </a>
       </div>
     </section>
-  <section class="wrap section elements" id="elements" aria-label="Five Elements">
+  <section id="shop" class="section wrap" aria-label="All Bracelets">
     <header class="section-title">
-      <div class="kicker" lang="zh">五行</div>
-      <h2>The Five Elements</h2>
-      
-    </header>
-    <div class="folio">
-      <a class="wood" href="pdp.html">
-        <div class="wood-title">
-          <div><h3>Wood</h3><span class="mono">Spring · 6 solar terms</span></div>
-          <span class="glyph" lang="zh">木</span>
-        </div>
-        <div class="media"><img src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></div>
-        <div class="wood-foot"><div class="feature-name serif"><span class="mono">No. 01</span>Sharon’s Bloom</div><div class="pair"><span class="tag">Wood · <span lang="zh">木</span></span><span class="tag"><span lang="zh">谷雨</span> · Grain Rain</span></div></div>
-      </a>
-      <a class="fire" href="almanac.html?element=Fire">
-        <div class="fire-head"><h3>Fire</h3><span class="glyph" lang="zh">火</span></div>
-        <div class="mono">Summer · 6 solar terms &nbsp; <span lang="zh">立夏 – 大暑</span></div>
-        <div class="season-preview"><p>Pieces for summer’s solar terms <span class="release-status">are coming soon · <span lang="zh">待上新</span></span></p></div>
-      </a>
-      <a class="earth" href="pdp.html?piece=03">
-        <div class="earth-top"><h3>Earth</h3><span lang="zh" class="glyph">土</span><span class="mono">12 – 14</span></div>
-        <div class="media"><img src="images/img-09-ai-ophir-light.png" alt="Golden threads inside quartz beads resting on pale stone and walnut"></div>
-        <div><div class="feature-name serif"><span class="mono">No. 03</span>Ophir Light</div><div class="pair"><span class="tag">Earth · <span lang="zh">土</span></span><span class="tag"><span lang="zh">长夏</span> · Late Summer</span></div></div>
-      </a>
-      <a class="metal" href="pdp.html?piece=02">
-        <div class="metal-copy">
-          <span lang="zh" class="glyph">金</span>
-          <div class="mono">Autumn · 6 solar terms</div><h3>Metal</h3>
-          <div class="pair"><span class="tag">Metal · <span lang="zh">金</span></span><span class="tag"><span lang="zh">白露</span> · White Dew</span></div><div class="feature-name serif"><span class="mono">No. 02</span>Lydia’s Thread</div>
-        </div>
-        <div class="media"><img src="images/img-07-ai-lydia-s-thread.png" alt="Amethyst and clear quartz bracelet on a carved walnut tray"></div>
-      </a>
-      <a class="water" href="almanac.html?element=Water">
-        <div><h3>Water</h3><div class="mono">Winter · 6 solar terms &nbsp; <span lang="zh">立冬 – 大寒</span></div>
-        <p>Pieces for winter’s solar terms <span class="release-status">are coming soon · <span lang="zh">待上新</span></span></p></div>
-        <span lang="zh" class="glyph">水</span>
-      </a>
-    </div>
-  </section>
-  <section id="shop" class="section wrap" aria-label="Bracelets">
-    <header class="section-title">
-      <div class="kicker" lang="zh">首辑三款</div>
-      <h2>The Opening Three</h2>
+      <div class="kicker" lang="zh">全部手串</div>
+      <h2>All Bracelets</h2>
       
     </header>
     <div class="filters">
@@ -604,10 +543,9 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         <span class="label">Filter by element</span><div class="options"><button data-element="all" aria-pressed="true">All</button><button data-element="Wood" aria-pressed="false">Wood <span lang="zh">木</span></button><button data-element="Fire" aria-pressed="false">Fire <span lang="zh">火</span></button><button data-element="Earth" aria-pressed="false">Earth <span lang="zh">土</span></button><button data-element="Metal" aria-pressed="false">Metal <span lang="zh">金</span></button><button data-element="Water" aria-pressed="false">Water <span lang="zh">水</span></button></div>
       </div>
       <div class="filter-line" role="group" aria-label="Filter by solar term">
-        <span class="label">Filter by solar term</span><div class="options"><button data-term="all" aria-pressed="true">All 24</button><button data-term="06" aria-pressed="false"><span lang="zh">谷雨</span> Grain Rain</button><button data-term="12" aria-pressed="false"><span lang="zh">长夏</span> Late Summer</button><button data-term="15" aria-pressed="false"><span lang="zh">白露</span> White Dew</button></div>
+        <span class="label">Filter by solar term</span><div class="options"><button data-term="all" aria-pressed="true">All 24</button><button data-term="06" aria-pressed="false"><span lang="zh">谷雨</span> Grain Rain</button><button data-term="12" aria-pressed="false" aria-label="大暑 Major Heat · 长夏 Late Summer"><span lang="zh">大暑</span> Major Heat</button><button data-term="15" aria-pressed="false"><span lang="zh">白露</span> White Dew</button></div>
       </div>
     </div>
-    <div class="results-state" role="status"></div>
     <div class="catalog">
       <article class="product" data-id="01">
         <a href="pdp.html">
@@ -647,64 +585,100 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </article>
       <div class="no-product" hidden>
         <h3></h3>
-        <p><span class="coming-soon">Coming soon · <span lang="zh">待上新</span></span> <span class="pending-copy"></span></p>
-        <div><button class="text-link" data-reset>See all three</button></div>
+        <p class="results-state" role="status"></p>
+        <div><button class="text-link" data-reset>See all bracelets</button></div>
       </div>
+    </div>
+  </section>
+  <section class="wrap section elements" id="elements" aria-label="Five Elements">
+    <header class="section-title">
+      <div class="kicker" lang="zh">五行</div>
+      <h2>The Five Elements</h2>
+      
+    </header>
+    <div class="folio">
+      <a class="wood" href="pdp.html">
+        <div class="wood-title">
+          <div><h3>Wood</h3><span class="mono">Spring · 6 solar terms</span></div>
+          <span class="glyph" lang="zh">木</span>
+        </div>
+        <div class="media"><img src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></div>
+        <div class="wood-foot"><div class="feature-name serif"><span class="mono">No. 01</span>Sharon’s Bloom</div><div class="pair"><span class="tag">Wood · <span lang="zh">木</span></span><span class="tag"><span lang="zh">谷雨</span> · Grain Rain</span></div></div>
+      </a>
+      <a class="fire" href="almanac.html?element=Fire">
+        <div class="fire-head"><h3>Fire</h3><span class="glyph" lang="zh">火</span></div>
+        <div class="mono">Summer · 6 solar terms &nbsp; <span lang="zh">立夏 – 大暑</span></div>
+        <div class="season-preview"><p>Summer light, from Beginning of Summer to Major Heat.</p></div>
+      </a>
+      <a class="earth" href="pdp.html?piece=03">
+        <div class="earth-top"><h3>Earth</h3><span lang="zh" class="glyph">土</span><span class="mono">12 – 14</span></div>
+        <div class="media"><img src="images/img-09-ai-ophir-light.png" alt="Golden threads inside quartz beads resting on pale stone and walnut"></div>
+        <div><div class="feature-name serif"><span class="mono">No. 03</span>Ophir Light</div><div class="pair"><span class="tag">Earth · <span lang="zh">土</span></span><span class="tag"><span lang="zh">长夏</span> · Late Summer</span></div></div>
+      </a>
+      <a class="metal" href="pdp.html?piece=02">
+        <div class="metal-copy">
+          <span lang="zh" class="glyph">金</span>
+          <div class="mono">Autumn · 6 solar terms</div><h3>Metal</h3>
+          <div class="pair"><span class="tag">Metal · <span lang="zh">金</span></span><span class="tag"><span lang="zh">白露</span> · White Dew</span></div><div class="feature-name serif"><span class="mono">No. 02</span>Lydia’s Thread</div>
+        </div>
+        <div class="media"><img src="images/img-07-ai-lydia-s-thread.png" alt="Amethyst and clear quartz bracelet on a carved walnut tray"></div>
+      </a>
+      <a class="water" href="almanac.html?element=Water">
+        <div><h3>Water</h3><div class="mono">Winter · 6 solar terms &nbsp; <span lang="zh">立冬 – 大寒</span></div>
+        <p>Still water and winter light, from Beginning of Winter to Major Cold.</p></div>
+        <span lang="zh" class="glyph">水</span>
+      </a>
     </div>
   </section>
   <section class="section wrap" id="calendar" aria-label="The 24 Solar Terms Series">
     <header class="section-title">
       <div class="kicker" lang="zh">二十四节气系列</div>
       <h2>The 24 Solar Terms Series</h2>
-      <p>Each of the 24 positions marks a solar term and can hold several pieces. We begin with three.</p>
+      <p>Each of the 24 positions marks a solar term and can hold several pieces.</p>
     </header>
-    <div class="legend">
-          <span><i class="caption-dot" aria-hidden="true"></i> In the series now</span>
-          <span><i class="open-square" aria-hidden="true"></i> <span><span lang="zh">待上新</span> · Coming soon</span></span>
-        </div>
     <div class="ledger">
       <section class="season" data-season="Wood">
       <div class="season-title"><h3>Spring <span lang="zh">春</span></h3><span class="mono">Wood · <span lang="zh">木</span></span></div>
       <ol start="1">
-        <li class="term-row" data-number="01"><a class="term-action" aria-label="01 立春 Beginning of Spring · 待上新 · Coming soon" href="almanac.html?term=01"><span class="term-num mono">01</span><span class="term-han" lang="zh">立春</span><span class="term-en">Beginning of Spring</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="02"><a class="term-action" aria-label="02 雨水 Rain Water · 待上新 · Coming soon" href="almanac.html?term=02"><span class="term-num mono">02</span><span class="term-han" lang="zh">雨水</span><span class="term-en">Rain Water</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="03"><a class="term-action" aria-label="03 惊蛰 Awakening of Insects · 待上新 · Coming soon" href="almanac.html?term=03"><span class="term-num mono">03</span><span class="term-han" lang="zh">惊蛰</span><span class="term-en">Awakening of Insects</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="04"><a class="term-action" aria-label="04 春分 Spring Equinox · 待上新 · Coming soon" href="almanac.html?term=04"><span class="term-num mono">04</span><span class="term-han" lang="zh">春分</span><span class="term-en">Spring Equinox</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="05"><a class="term-action" aria-label="05 清明 Pure Brightness · 待上新 · Coming soon" href="almanac.html?term=05"><span class="term-num mono">05</span><span class="term-han" lang="zh">清明</span><span class="term-en">Pure Brightness</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row issued" data-number="06"><a class="term-action" href="almanac.html?term=06"><span class="term-num mono">06</span><span class="term-han" lang="zh">谷雨</span><span class="term-en">Grain Rain</span></a><a class="term-product mono" aria-label="No. 01 Sharon’s Bloom, $52" href="pdp.html"><i class="caption-dot"></i>01 · $52</a></li>
+        <li class="term-row" data-number="01"><a class="term-action" aria-label="01 立春 Beginning of Spring · view bracelets for this solar term" href="home.html?term=01#shop"><span class="term-num mono">01</span><span class="term-han" lang="zh">立春</span><span class="term-en">Beginning of Spring</span></a></li>
+        <li class="term-row" data-number="02"><a class="term-action" aria-label="02 雨水 Rain Water · view bracelets for this solar term" href="home.html?term=02#shop"><span class="term-num mono">02</span><span class="term-han" lang="zh">雨水</span><span class="term-en">Rain Water</span></a></li>
+        <li class="term-row" data-number="03"><a class="term-action" aria-label="03 惊蛰 Awakening of Insects · view bracelets for this solar term" href="home.html?term=03#shop"><span class="term-num mono">03</span><span class="term-han" lang="zh">惊蛰</span><span class="term-en">Awakening of Insects</span></a></li>
+        <li class="term-row" data-number="04"><a class="term-action" aria-label="04 春分 Spring Equinox · view bracelets for this solar term" href="home.html?term=04#shop"><span class="term-num mono">04</span><span class="term-han" lang="zh">春分</span><span class="term-en">Spring Equinox</span></a></li>
+        <li class="term-row" data-number="05"><a class="term-action" aria-label="05 清明 Pure Brightness · view bracelets for this solar term" href="home.html?term=05#shop"><span class="term-num mono">05</span><span class="term-han" lang="zh">清明</span><span class="term-en">Pure Brightness</span></a></li>
+        <li class="term-row issued" data-number="06"><a class="term-action" aria-label="06 谷雨 Grain Rain · view bracelets for this solar term" href="home.html?term=06#shop"><span class="term-num mono">06</span><span class="term-han" lang="zh">谷雨</span><span class="term-en">Grain Rain</span></a></li>
       </ol>
     </section>
 <section class="season" data-season="Fire">
       <div class="season-title"><h3>Summer <span lang="zh">夏</span></h3><span class="mono">Fire · <span lang="zh">火</span></span></div>
       <ol start="7">
-        <li class="term-row" data-number="07"><a class="term-action" aria-label="07 立夏 Beginning of Summer · 待上新 · Coming soon" href="almanac.html?term=07"><span class="term-num mono">07</span><span class="term-han" lang="zh">立夏</span><span class="term-en">Beginning of Summer</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="08"><a class="term-action" aria-label="08 小满 Grain Buds · 待上新 · Coming soon" href="almanac.html?term=08"><span class="term-num mono">08</span><span class="term-han" lang="zh">小满</span><span class="term-en">Grain Buds</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="09"><a class="term-action" aria-label="09 芒种 Grain in Ear · 待上新 · Coming soon" href="almanac.html?term=09"><span class="term-num mono">09</span><span class="term-han" lang="zh">芒种</span><span class="term-en">Grain in Ear</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="10"><a class="term-action" aria-label="10 夏至 Summer Solstice · 待上新 · Coming soon" href="almanac.html?term=10"><span class="term-num mono">10</span><span class="term-han" lang="zh">夏至</span><span class="term-en">Summer Solstice</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="11"><a class="term-action" aria-label="11 小暑 Minor Heat · 待上新 · Coming soon" href="almanac.html?term=11"><span class="term-num mono">11</span><span class="term-han" lang="zh">小暑</span><span class="term-en">Minor Heat</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row issued" data-number="12"><a class="term-action" href="almanac.html?term=12"><span class="term-num mono">12</span><span class="term-han" lang="zh">大暑</span><span class="term-en">Major Heat<br><span class="also"><span lang="zh">长夏</span> Late Summer</span></span></a><a class="term-product mono" aria-label="No. 03 Ophir Light, $62" href="pdp.html?piece=03"><i class="caption-dot"></i>03 · $62</a></li>
+        <li class="term-row" data-number="07"><a class="term-action" aria-label="07 立夏 Beginning of Summer · view bracelets for this solar term" href="home.html?term=07#shop"><span class="term-num mono">07</span><span class="term-han" lang="zh">立夏</span><span class="term-en">Beginning of Summer</span></a></li>
+        <li class="term-row" data-number="08"><a class="term-action" aria-label="08 小满 Grain Buds · view bracelets for this solar term" href="home.html?term=08#shop"><span class="term-num mono">08</span><span class="term-han" lang="zh">小满</span><span class="term-en">Grain Buds</span></a></li>
+        <li class="term-row" data-number="09"><a class="term-action" aria-label="09 芒种 Grain in Ear · view bracelets for this solar term" href="home.html?term=09#shop"><span class="term-num mono">09</span><span class="term-han" lang="zh">芒种</span><span class="term-en">Grain in Ear</span></a></li>
+        <li class="term-row" data-number="10"><a class="term-action" aria-label="10 夏至 Summer Solstice · view bracelets for this solar term" href="home.html?term=10#shop"><span class="term-num mono">10</span><span class="term-han" lang="zh">夏至</span><span class="term-en">Summer Solstice</span></a></li>
+        <li class="term-row" data-number="11"><a class="term-action" aria-label="11 小暑 Minor Heat · view bracelets for this solar term" href="home.html?term=11#shop"><span class="term-num mono">11</span><span class="term-han" lang="zh">小暑</span><span class="term-en">Minor Heat</span></a></li>
+        <li class="term-row issued" data-number="12"><a class="term-action" aria-label="12 大暑 Major Heat · 长夏 Late Summer · view bracelets for this solar term" href="home.html?term=12#shop"><span class="term-num mono">12</span><span class="term-han" lang="zh">大暑</span><span class="term-en">Major Heat<br><span class="also"><span lang="zh">长夏</span> Late Summer</span></span></a></li>
       </ol>
     </section>
 <section class="season" data-season="Metal">
       <div class="season-title"><h3>Autumn <span lang="zh">秋</span></h3><span class="mono">Metal · <span lang="zh">金</span></span></div>
       <ol start="13">
-        <li class="term-row" data-number="13"><a class="term-action" aria-label="13 立秋 Beginning of Autumn · 待上新 · Coming soon" href="almanac.html?term=13"><span class="term-num mono">13</span><span class="term-han" lang="zh">立秋</span><span class="term-en">Beginning of Autumn</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="14"><a class="term-action" aria-label="14 处暑 End of Heat · 待上新 · Coming soon" href="almanac.html?term=14"><span class="term-num mono">14</span><span class="term-han" lang="zh">处暑</span><span class="term-en">End of Heat</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row issued" data-number="15"><a class="term-action" href="almanac.html?term=15"><span class="term-num mono">15</span><span class="term-han" lang="zh">白露</span><span class="term-en">White Dew</span></a><a class="term-product mono" aria-label="No. 02 Lydia’s Thread, $56" href="pdp.html?piece=02"><i class="caption-dot"></i>02 · $56</a></li>
-        <li class="term-row" data-number="16"><a class="term-action" aria-label="16 秋分 Autumn Equinox · 待上新 · Coming soon" href="almanac.html?term=16"><span class="term-num mono">16</span><span class="term-han" lang="zh">秋分</span><span class="term-en">Autumn Equinox</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="17"><a class="term-action" aria-label="17 寒露 Cold Dew · 待上新 · Coming soon" href="almanac.html?term=17"><span class="term-num mono">17</span><span class="term-han" lang="zh">寒露</span><span class="term-en">Cold Dew</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="18"><a class="term-action" aria-label="18 霜降 Frost’s Descent · 待上新 · Coming soon" href="almanac.html?term=18"><span class="term-num mono">18</span><span class="term-han" lang="zh">霜降</span><span class="term-en">Frost’s Descent</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="13"><a class="term-action" aria-label="13 立秋 Beginning of Autumn · view bracelets for this solar term" href="home.html?term=13#shop"><span class="term-num mono">13</span><span class="term-han" lang="zh">立秋</span><span class="term-en">Beginning of Autumn</span></a></li>
+        <li class="term-row" data-number="14"><a class="term-action" aria-label="14 处暑 End of Heat · view bracelets for this solar term" href="home.html?term=14#shop"><span class="term-num mono">14</span><span class="term-han" lang="zh">处暑</span><span class="term-en">End of Heat</span></a></li>
+        <li class="term-row issued" data-number="15"><a class="term-action" aria-label="15 白露 White Dew · view bracelets for this solar term" href="home.html?term=15#shop"><span class="term-num mono">15</span><span class="term-han" lang="zh">白露</span><span class="term-en">White Dew</span></a></li>
+        <li class="term-row" data-number="16"><a class="term-action" aria-label="16 秋分 Autumn Equinox · view bracelets for this solar term" href="home.html?term=16#shop"><span class="term-num mono">16</span><span class="term-han" lang="zh">秋分</span><span class="term-en">Autumn Equinox</span></a></li>
+        <li class="term-row" data-number="17"><a class="term-action" aria-label="17 寒露 Cold Dew · view bracelets for this solar term" href="home.html?term=17#shop"><span class="term-num mono">17</span><span class="term-han" lang="zh">寒露</span><span class="term-en">Cold Dew</span></a></li>
+        <li class="term-row" data-number="18"><a class="term-action" aria-label="18 霜降 Frost’s Descent · view bracelets for this solar term" href="home.html?term=18#shop"><span class="term-num mono">18</span><span class="term-han" lang="zh">霜降</span><span class="term-en">Frost’s Descent</span></a></li>
       </ol>
     </section>
 <section class="season" data-season="Water">
       <div class="season-title"><h3>Winter <span lang="zh">冬</span></h3><span class="mono">Water · <span lang="zh">水</span></span></div>
       <ol start="19">
-        <li class="term-row" data-number="19"><a class="term-action" aria-label="19 立冬 Beginning of Winter · 待上新 · Coming soon" href="almanac.html?term=19"><span class="term-num mono">19</span><span class="term-han" lang="zh">立冬</span><span class="term-en">Beginning of Winter</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="20"><a class="term-action" aria-label="20 小雪 Minor Snow · 待上新 · Coming soon" href="almanac.html?term=20"><span class="term-num mono">20</span><span class="term-han" lang="zh">小雪</span><span class="term-en">Minor Snow</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="21"><a class="term-action" aria-label="21 大雪 Major Snow · 待上新 · Coming soon" href="almanac.html?term=21"><span class="term-num mono">21</span><span class="term-han" lang="zh">大雪</span><span class="term-en">Major Snow</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="22"><a class="term-action" aria-label="22 冬至 Winter Solstice · 待上新 · Coming soon" href="almanac.html?term=22"><span class="term-num mono">22</span><span class="term-han" lang="zh">冬至</span><span class="term-en">Winter Solstice</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="23"><a class="term-action" aria-label="23 小寒 Minor Cold · 待上新 · Coming soon" href="almanac.html?term=23"><span class="term-num mono">23</span><span class="term-han" lang="zh">小寒</span><span class="term-en">Minor Cold</span><span class="pending" lang="zh">待上新</span></a></li>
-        <li class="term-row" data-number="24"><a class="term-action" aria-label="24 大寒 Major Cold · 待上新 · Coming soon" href="almanac.html?term=24"><span class="term-num mono">24</span><span class="term-han" lang="zh">大寒</span><span class="term-en">Major Cold</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="19"><a class="term-action" aria-label="19 立冬 Beginning of Winter · view bracelets for this solar term" href="home.html?term=19#shop"><span class="term-num mono">19</span><span class="term-han" lang="zh">立冬</span><span class="term-en">Beginning of Winter</span></a></li>
+        <li class="term-row" data-number="20"><a class="term-action" aria-label="20 小雪 Minor Snow · view bracelets for this solar term" href="home.html?term=20#shop"><span class="term-num mono">20</span><span class="term-han" lang="zh">小雪</span><span class="term-en">Minor Snow</span></a></li>
+        <li class="term-row" data-number="21"><a class="term-action" aria-label="21 大雪 Major Snow · view bracelets for this solar term" href="home.html?term=21#shop"><span class="term-num mono">21</span><span class="term-han" lang="zh">大雪</span><span class="term-en">Major Snow</span></a></li>
+        <li class="term-row" data-number="22"><a class="term-action" aria-label="22 冬至 Winter Solstice · view bracelets for this solar term" href="home.html?term=22#shop"><span class="term-num mono">22</span><span class="term-han" lang="zh">冬至</span><span class="term-en">Winter Solstice</span></a></li>
+        <li class="term-row" data-number="23"><a class="term-action" aria-label="23 小寒 Minor Cold · view bracelets for this solar term" href="home.html?term=23#shop"><span class="term-num mono">23</span><span class="term-han" lang="zh">小寒</span><span class="term-en">Minor Cold</span></a></li>
+        <li class="term-row" data-number="24"><a class="term-action" aria-label="24 大寒 Major Cold · view bracelets for this solar term" href="home.html?term=24#shop"><span class="term-num mono">24</span><span class="term-han" lang="zh">大寒</span><span class="term-en">Major Cold</span></a></li>
       </ol>
     </section>
       <div class="late-bracket"><span class="mono">12 – 14</span><span><span lang="zh">大暑 – 处暑</span></span><span>Late Summer <span lang="zh">长夏</span></span><span class="mono">Earth · <span lang="zh">土</span></span></div>
@@ -895,7 +869,6 @@ window.addEventListener('pageshow',readBag);
 window.addEventListener('storage',readBag);
 
 // Either axis starts a new selection. Each bracelet keeps both attributes.
-const almanac = $('.almanac');
 const calendarTerms = [
   [
     "立春",
@@ -1026,7 +999,7 @@ const elementNotes = {
   Water: 'From Beginning of Winter to Major Cold, the dark surface of still water reflects the changing light.'
 };
 const ranges = {Wood:[1,6],Fire:[7,12],Earth:[12,14],Metal:[13,18],Water:[19,24]};
-function selectBy(axis, value, move=false) {
+function selectBy(axis, value) {
   if (!(axis === 'element' && Object.hasOwn(ranges,value)) &&
       !(axis === 'term' && /^\d{2}$/.test(value) && +value>=1 && +value<=24)) {
     axis = 'all';
@@ -1042,12 +1015,7 @@ function selectBy(axis, value, move=false) {
   const matches = bracelets.filter(p => all || (axis==='term' ? p.n === value : p.element === value));
   $$('.product').forEach(el => {el.hidden = !matches.some(p => p.id === el.dataset.id)});
   $('.catalog').classList.toggle('filtered',!all && matches.length <= 1);
-  const none = $('.no-product');
-  none.hidden = matches.length !== 0;
-  $('.pending-copy',none).textContent = axis === 'term'
-    ? 'This position in the 24 Solar Terms Series is still open.'
-    : 'Pieces for this element will join the 24 Solar Terms Series.';
-  let label = 'The Opening Three';
+  let label = 'All Bracelets';
   let story = '';
   if (axis==='term') {
     const [han,english,note] = calendarTerms[Number(value) - 1];
@@ -1057,41 +1025,27 @@ function selectBy(axis, value, move=false) {
     label = value + ' · ' + ({Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'})[value];
     story = elementNotes[value];
   }
+  const none = $('.no-product');
+  none.hidden = matches.length !== 0;
   $('h3',none).textContent = label;
-  if (almanac) {
-    $('#match-name').textContent = label;
-    $('.match-title [data-reset]').hidden = all;
-    $$('.term-row').forEach(row => {
-      const number = Number(row.dataset.number);
-      row.classList.toggle('selected',axis==='term' && row.dataset.number === value);
-      row.classList.toggle('in-range',axis==='element' && number>=ranges[value][0] && number<=ranges[value][1]);
-    });
-    $('.late-bracket').classList.toggle('in-range',value==='Earth');
-    $('.results-state').textContent = story;
-    if (move) revealSelection();
-  } else {
-    $('.results-state').textContent = matches.length || all ? '' : story;
-  }
-}
-function revealSelection() {
-  const result = $('.matches');
-  if (result.getBoundingClientRect().bottom > window.innerHeight - 24)
-    result.scrollIntoView({block: result.clientHeight > window.innerHeight - 50 ? 'start' : 'nearest'});
+  $('.results-state',none).textContent = story;
+  return !all;
 }
 function loadSelection() {
   const params = new URLSearchParams(location.search);
-  if (params.has('term')) selectBy('term',params.get('term'));
-  else selectBy('element',params.get('element'));
+  const axis = params.has('term') ? 'term' : 'element';
+  return selectBy(axis,params.get(axis));
 }
 function changeSelection(axis,value) {
-  if (almanac) {
-    const url = new URL(location.href);
-    url.search = ''; url.hash = '';
-    if (value !== 'all') url.searchParams.set(axis,value);
-    try { history.pushState(null,'',url); } catch { /* Some file viewers disallow history changes. */ }
-  }
-  selectBy(axis,value, value !== 'all');
+  selectBy(axis,value);
+  const url = new URL(location.href);
+  url.searchParams.delete('term');
+  url.searchParams.delete('element');
+  if (value !== 'all') url.searchParams.set(axis,value);
+  url.hash = 'shop';
+  try { history.replaceState(null,'',url); } catch { /* Local file viewers may restrict history changes. */ }
 }
+$('.hero-page .primary').addEventListener('click',()=>changeSelection('all','all'));
 $$('button[data-element],button[data-term]').forEach(button => {
   const axis = button.hasAttribute('data-term') ? 'term' : 'element';
   button.addEventListener('click',()=>changeSelection(axis,button.dataset[axis]));
@@ -1102,9 +1056,15 @@ $$('[data-reset]').forEach(button => button.addEventListener('click',()=>{
   $('[data-element=all]').focus({preventScroll:true});
 }));
 window.addEventListener('popstate', loadSelection);
-loadSelection();
-if (almanac && location.search && !$('.match-title [data-reset]').hidden) {
-  document.fonts.ready.then(revealSelection);
+if (loadSelection()) {
+  window.addEventListener('load', async () => {
+    await document.fonts?.ready;
+    // After fragment navigation, keep the result in view even on short screens.
+    requestAnimationFrame(() => {
+      // Keep the catalog title and the solar-term filter in view, with the filtered bracelets below.
+      $('#shop').scrollIntoView({block:'start',behavior:'instant'});
+    });
+  }, {once:true});
 }
   </script>
 </body>
