@@ -41,7 +41,7 @@
 }
 * { box-sizing:border-box; border-radius:0 }
 html { scroll-behavior:smooth; scroll-padding-top:32px }
-body,h1,h2,h3,h4,p,figure,ul,blockquote,fieldset,legend { margin:0; padding:0 }
+body,h1,h2,h3,h4,p,figure,ul,fieldset,legend { margin:0; padding:0 }
 body { background:var(--linen); color:var(--ink); font:450 1rem/1.65 var(--sans); -webkit-font-smoothing:antialiased; font-synthesis:none }
 h1,h2,h3,h4,.serif { font:400 1em/1.12 var(--display); letter-spacing:-.036em }
 :lang(zh) { font-family:var(--chinese); font-weight:400; font-style:normal }
@@ -185,8 +185,10 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .thumb>span { display:block; aspect-ratio:4/5; overflow:hidden }
 .thumb img { height:100% }
 .studio { object-position:54.5% 50% }
-.sunlight { object-position:79.5% 50% }
-.daylight { transform:scale(1.5); transform-origin:50% 55% }
+.sunlight { object-position:77.5% 50% }
+.daylight { object-position:48% 74%; scale:1.87; translate:4% -7% }
+.gallery[data-piece="02"] .daylight { object-position:50% 83%; scale:1.16; translate:7% -8% }
+.gallery[data-piece="03"] .daylight { object-position:50% 31%; scale:1.26; translate:6% 5% }
 .main-plate { width:100%; display:block; aspect-ratio:4/5; overflow:hidden; position:relative; cursor:zoom-in; background:var(--vellum) }
 .main-plate img { height:100%; position:absolute; inset:0 }
 .plate-foot { display:flex; align-items:center; justify-content:space-between; padding-top:13px; color:var(--muted); font-size:.71rem }
@@ -215,7 +217,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .specs .mono { font-size:.82rem; letter-spacing:.04em; color:var(--clay) }
 .specs .subtle { font-size:.86rem; font-weight:450; margin-left:4px }
 .series-link { display:inline-block; margin-top:12px; color:var(--muted); font-size:.81rem; text-wrap:balance }
-.series-link :lang(zh) { white-space:nowrap; letter-spacing:.08em }
 .series-link:hover { color:var(--clay) }
 .size-select { min-inline-size:0; margin-top:26px }
 .size-label { display:flex; align-items:center; justify-content:space-between; width:100%; margin-bottom:14px }
@@ -233,13 +234,17 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .open-note { width:92%; display:grid; grid-template-columns:1fr 1fr; margin:auto; border:1px solid var(--sand); background:var(--paper); box-shadow:0 2px 0 var(--linen), 0 3px 0 var(--sand),0 9px 18px rgb(31 29 26 / .045) }
 .note-photo { position:relative; display:flex; flex-direction:column; padding:clamp(24px,3.3vw,56px); background:linear-gradient(to left,rgb(216 207 194 / .34),transparent 6%) }
 .note-photo .media { flex:1; min-height:320px }
-.note-photo img { position:absolute; inset:0; object-position:50% 54%; transform:scale(1.95); transform-origin:50% 54% }
+.note-photo img { position:absolute; inset:0; object-position:48% 70%; scale:1.85; translate:3% -5% }
+.note-photo[data-piece="02"] img { object-position:43% 80%; scale:1.34; translate:6% -5% }
+.note-photo[data-piece="03"] img { object-position:44% 32%; scale:1.4; translate:6% 4% }
 .note-photo figcaption { display:flex; justify-content:space-between; gap:10px; margin-top:16px; color:var(--muted); font-size:.7rem }
 .note-text { border-left:1px solid var(--sand); padding:clamp(32px,4vw,74px); align-content:center }
 .note-text .seal { width:76px; margin:0 0 26px }
 .note-text h3 { font-size:clamp(1.9rem,2.6vw,3rem); margin:9px 0 24px }
 .note-text .note-story { text-wrap:pretty; color:rgb(31 29 26 / .83); line-height:1.8 }
-.note-text blockquote { font-size:1.08rem; line-height:2; margin:25px 0 22px; letter-spacing:.05em; text-wrap:pretty; color:var(--clay); padding-top:21px; border-top:1px solid var(--sand) }
+.note-text .meaning { margin:22px 0 24px; border-top:1px solid var(--sand); padding-top:20px }
+.note-text .meaning h4 { margin-bottom:10px }
+.note-text .meaning p { line-height:1.75; text-wrap:pretty }
 .signature { font-size:1.25rem; letter-spacing:-.015em; font-style:italic }
 @media(max-width:1180px) {
   .detail { grid-template-columns:1.13fr 1fr; gap:4vw }
@@ -260,7 +265,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .thumb { width:72px }
   .specs .subtle { display:block; margin:4px 0 0 }
   .specs th { font-size:.66rem }
-  .note-photo img { transform:scale(1.5) }
 }
 @media(max-width:760px) {
   .detail,.open-note { display:block }
@@ -282,12 +286,11 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .note-section { padding-top:42px; max-width:535px }
   .note-photo { padding:21px; background:linear-gradient(to top,rgb(216 207 194 / .28),transparent 5%) }
   .note-photo .media { min-height:auto; flex:auto; aspect-ratio:1.15 }
-  .note-photo img { transform:scale(1.85) }
   .note-photo figcaption { font-size:.63rem; letter-spacing:.055em }
   .note-text { padding:28px 24px; border-top:1px solid var(--sand); border-left:0 }
   .note-text::after { width:100%; height:20px; background:linear-gradient(rgb(31 29 26 / .06),transparent) }
   .note-text .seal { width:64px; margin-bottom:20px }
-  .note-text p,.note-text blockquote { font-size:.93rem }
+  .note-text p { font-size:.93rem }
   .note-text .signature { font-size:1.12rem }
 }
   </style>
@@ -323,8 +326,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
     <nav class="wrap nav" aria-label="Main">
       <div class="navside">
         <button class="menu-button" aria-label="Open menu" data-panel="menu"></button>
-        <a href="home.html#shop">Shop</a>
-        <a href="almanac.html" >Almanac</a>
+        <a href="shop.html">Shop</a>
+        <a href="almanac.html">Almanac</a>
       </div>
       <a class="wordmark" href="home.html" aria-label="Cassia Fold home">CASSIA FOLD</a>
       <div class="navside">
@@ -341,16 +344,16 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
     <section class="detail wrap" aria-label="Bracelet details">
       <div class="gallery">
         <div class="rail" role="group" aria-label="Product photographs">
-          <button class="thumb" aria-pressed="true" aria-label="View studio photograph"><span><img class="studio" src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></span></button>
-          <button class="thumb" aria-pressed="false" aria-label="View daylight photograph"><span><img class="daylight" src="images/img-04.jpg" alt="Sharon’s Bloom in a hand in daylight"></span></button>
-          <button class="thumb" aria-pressed="false" aria-label="View sunlight photograph"><span><img class="sunlight" src="images/hero-sharon.png" alt="Sharon’s Bloom held in direct sunlight"></span></button>
+          <button class="thumb" data-view="Daylight" aria-pressed="true" aria-label="View daylight photograph"><span><img class="daylight" src="images/img-04.jpg" alt="Sharon’s Bloom in a hand in daylight"></span></button>
+          <button class="thumb" data-view="Sunlight" aria-pressed="false" aria-label="View sunlight photograph"><span><img class="sunlight" src="images/hero-sharon.png" alt="Sharon’s Bloom held in direct sunlight"></span></button>
+          <button class="thumb" data-view="Studio" aria-pressed="false" aria-label="View studio photograph"><span><img class="studio" src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></span></button>
         </div>
         <figure>
           <button class="main-plate" data-panel="lightbox" aria-label="Enlarge photograph">
-            <img class="studio" src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine" fetchpriority="high">
+            <img class="daylight" src="images/img-04.jpg" alt="Sharon’s Bloom in a hand in daylight" fetchpriority="high">
           </button>
           <figcaption class="plate-foot">
-            <span class="mono" id="plate-index" aria-live="polite">01 / 03 &nbsp; · &nbsp; Studio</span>
+            <span class="mono" id="plate-index" aria-live="polite">01 / 03 &nbsp; · &nbsp; Daylight</span>
             <button class="enlarge link" data-panel="lightbox">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5.3"/><path d="M10.4 10.4L15.2 15.2M6.5 3.5v6M3.5 6.5h6"/></svg>Enlarge
             </button>
@@ -359,22 +362,22 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </div>
       <div class="detail-info">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="home.html#shop" aria-label="Shop all bracelets">Shop</a><span class="sep">/</span>
-          <a class="element-link" href="almanac.html?element=Wood">Wood <span lang="zh">木</span></a><span class="sep">/</span>
-          <a class="term-link" href="almanac.html?term=06"><span lang="zh">谷雨</span> Grain Rain</a>
+          <a href="shop.html" aria-label="Shop all bracelets">Shop</a><span class="sep">/</span>
+          <a class="element-link" href="shop.html?element=Wood">Wood <span lang="zh">木</span></a><span class="sep">/</span>
+          <a class="term-link" href="shop.html?term=06"><span lang="zh">谷雨</span> Grain Rain</a>
         </nav>
         <h1 class="detail-title">Sharon’s Bloom</h1>
         <p class="detail-materials">Flower agate, amazonite &amp; garnet</p>
         <div class="price-row"><span class="detail-price">$52</span><span class="shipping">Free US shipping on orders $75+</span></div>
         <table class="specs" aria-label="24 Solar Terms Series details">
           <tbody>
-            <tr><th class="label" scope="row">Five Element</th>
-              <td><a class="element-spec" href="almanac.html?element=Wood">Wood · <span lang="zh">木</span> <span class="subtle">(Wood feeds Fire / <span lang="zh">木生火</span>)</span></a></td></tr>
+            <tr><th class="label" scope="row">Element</th>
+              <td><a class="element-spec" href="almanac.html?element=Wood">Wood · <span lang="zh">木</span></a></td></tr>
             <tr><th class="label" scope="row">Solar Term</th>
               <td><a class="term-spec" href="almanac.html?term=06"><span class="mono">06/24 · </span><span lang="zh">谷雨</span> Grain Rain <span class="subtle">(Late Spring)</span></a></td></tr>
           </tbody>
         </table>
-        <a class="series-link" href="almanac.html">Part of the 24 Solar Terms Series · <span lang="zh">二十四节气系列</span></a>
+        <a class="series-link" href="almanac.html">Part of the 24 Solar Terms Series</a>
         <form id="purchase">
           <fieldset class="size-select">
             <legend class="size-label"><span class="label">Wrist size</span>
@@ -393,10 +396,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
     </section>
     <section class="note-section wrap" id="note">
       <header class="section-title">
-      <div class="kicker" lang="zh">对折小笺</div>
-      <h2>The Folded Note</h2>
-      
-    </header>
+        <h2>The Folded Note</h2>
+      </header>
       <div class="open-note">
         <figure class="note-photo">
           <div class="media"><img src="images/img-04.jpg" alt="Sharon’s Bloom in the palm of a hand in daylight"></div>
@@ -404,24 +405,27 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         </figure>
         <div class="note-text shine">
           <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg>
-          <div class="eyebrow" lang="zh">谷雨 · 木生火</div>
-          <h3>Grain Rain</h3>
-          <p class="note-story">Grain Rain is the last solar term of spring. Turn the bracelet until you see a sliver of garnet beside the green amazonite. In the Five Elements, Wood feeds Fire. That little flash of red is the first sign of summer.</p>
-          <blockquote lang="zh">谷雨 · 木生火｜一抹青里透出一点红，夏天就快到了。</blockquote>
+          <div class="eyebrow">06/24 · <span lang="zh">谷雨</span> · Wood <span lang="zh">木</span></div>
+          <h3>Why Wood and Grain Rain</h3>
+          <p class="note-story">Grain Rain is the last solar term of spring. In the Five Elements, spring belongs to Wood. The cool green of amazonite carries spring’s color. Clouds of petal pink drift through the flower agate, and tiny red garnet spacers among the greens hint at the summer ahead.</p>
+          <div class="meaning">
+            <h4 class="eyebrow">What it means</h4>
+            <p>Sharon’s Bloom recalls a flower opening at the end of spring. It’s a fitting gift for someone starting a garden, taking on a new role or making a home in a new city.</p>
+          </div>
           <p class="serif signature">— Founder, Cassia Fold</p>
         </div>
       </div>
     </section>
     <dialog id="lightbox" aria-label="Enlarged photograph">
       <div class="panel"><button class="close" data-close aria-label="Close photograph"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg></button>
-      <img src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></div>
+      <img src="images/img-04.jpg" alt="Sharon’s Bloom in a hand in daylight"></div>
     </dialog>
   </main>
   <footer>
     <div class="wrap colophon">
       <div><a class="wordmark" href="home.html">CASSIA FOLD</a><p>A stone to keep. A note to unfold.</p></div>
       <nav class="colophon-links label" aria-label="Footer">
-        <a href="home.html#shop">Shop</a><a href="almanac.html">Almanac</a>
+        <a href="shop.html">Shop</a><a href="almanac.html">Almanac</a>
         <button data-panel="story">Our Story</button><button data-panel="faq">FAQ</button>
       </nav>
     </div>
@@ -433,7 +437,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
       </button>
       <div id="menu-title" class="wordmark">CASSIA FOLD</div>
-      <nav class="menu-list"><a data-close href="home.html#shop">Shop</a><a href="almanac.html">Almanac</a>
+      <nav class="menu-list"><a data-close href="shop.html">Shop</a><a href="almanac.html">Almanac</a>
         <button data-panel="story">Our Story</button><button data-panel="faq">FAQ</button></nav>
     </div>
   </dialog>
@@ -444,7 +448,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </button>
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg><span class="eyebrow">Our story</span><h2 id="story-title">Why Cassia Fold?</h2>
       <p>Look at the cut end of a piece of cassia bark. The edges curl toward each other, like a letter folded by hand. That fold gave us our name.</p>
-      <p>We choose natural stones for the way a color or a line inside them recalls a season. Our palette draws on the Five Elements of traditional Chinese medicine. The 24 Solar Terms Series gives each piece its place in the year.</p>
+      <p>We choose natural stones for the way a color or a line inside them recalls a season. The Five Elements and their seasonal colors guide our choices. The 24 Solar Terms Series gives each piece its place in the year.</p>
       <p>Inside every box is a folded linen card. We print a few words about the bracelet’s season on one side and leave room for your own on the other.</p>
       <p class="serif">— Founder, Cassia Fold</p><a class="secondary" href="almanac.html">Explore the series</a>
     </div>
@@ -478,7 +482,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </button>
       <span class="eyebrow">Cassia Fold</span><h2 id="bag-title">Your bag</h2>
       <div id="bag-contents" aria-live="polite"></div>
-      <a class="secondary" data-close href="home.html#shop">Continue shopping</a>
+      <a class="secondary" data-close href="shop.html">Continue shopping</a>
     </div>
   </dialog>
   <script>
@@ -495,11 +499,11 @@ const bracelets = [
     "n": "06",
     "season": "Late Spring",
     "materials": "Flower agate, amazonite & garnet",
-    "line": "Small garnets bring a hint of summer to the soft greens of spring.",
-    "image": "images/img-05-ai-sharon-s-bloom.png",
-    "real": "images/img-04.jpg",
+    "image": "images/img-04.jpg",
     "url": "pdp.html",
-    "alt": "Flower agate, green amazonite and garnet beads on linen and travertine"
+    "alt": "Sharon’s Bloom with flower agate, green amazonite and garnet in a palm in daylight",
+    "studio": "images/img-05-ai-sharon-s-bloom.png",
+    "studioAlt": "Flower agate, green amazonite and garnet beads on linen and travertine"
   },
   {
     "id": "02",
@@ -512,11 +516,13 @@ const bracelets = [
     "n": "15",
     "season": "Autumn",
     "materials": "Amethyst, clear quartz & silver-tone caps",
-    "line": "Light catches in the clear quartz like dew along the edge of a leaf.",
-    "image": "images/img-07-ai-lydia-s-thread.png",
-    "real": "images/img-06.jpg",
+    "image": "images/img-06.jpg",
     "url": "pdp.html?piece=02",
-    "alt": "Amethyst and clear quartz bracelet on a carved walnut tray"
+    "alt": "Lydia’s Thread with violet amethyst and clear quartz on a carved wooden tray beside quartz points",
+    "studio": "images/img-07-ai-lydia-s-thread.png",
+    "studioAlt": "Amethyst and clear quartz bracelet on a carved walnut tray",
+    "story": "White Dew marks the cooler mornings of early autumn. Autumn is a time of gathering in. In the Five Elements, it belongs to Metal. Beside deep violet amethyst, a thread of light in clear quartz looks like dew on the edge of a leaf. The fine edges of the silver-tone caps echo Metal’s clean lines.",
+    "meaning": "Lydia’s Thread captures the clear, quiet light of early autumn. Give it as a thank-you to someone who always finds room for one more at the table."
   },
   {
     "id": "03",
@@ -524,16 +530,18 @@ const bracelets = [
     "price": 62,
     "element": "Earth",
     "han": "土",
-    "term": "Late Summer",
-    "zh": "长夏",
+    "term": "Major Heat",
+    "zh": "大暑",
     "n": "12",
     "season": "Late Summer",
     "materials": "Golden rutilated quartz",
-    "line": "Fine strands of gold catch the light as you turn your wrist.",
-    "image": "images/img-09-ai-ophir-light.png",
-    "real": "images/img-08.jpg",
+    "image": "images/img-08.jpg",
     "url": "pdp.html?piece=03",
-    "alt": "Golden threads inside quartz beads resting on pale stone and walnut"
+    "alt": "Ophir Light with golden rutilated quartz beads on a wooden tray",
+    "studio": "images/img-09-ai-ophir-light.png",
+    "studioAlt": "Golden threads inside quartz beads resting on pale stone and walnut",
+    "story": "Major Heat opens Late Summer. In the Five Elements, this season belongs to Earth, whose color is yellow. Fine golden strands of rutile run through the large quartz beads like ripe grain in late-summer light. As you turn your wrist, the light shifts from bead to bead. The gold stays constant, a reminder of Earth’s steadiness.",
+    "meaning": "Ophir Light recalls the gold of late summer at harvest time. For a graduation gift, tuck in a note about a moment when the graduate made you proud."
   }
 ];
 
@@ -600,50 +608,40 @@ window.addEventListener('pageshow',readBag);
 window.addEventListener('storage',readBag);
 
 const piece = pieceById(new URLSearchParams(location.search).get('piece')) || bracelets[0];
-const thumbs = $$('.thumb');
-const han = value => `<span lang="zh">${value}</span>`;
-const photos = ['Studio','Daylight','Sunlight'];
-
-// The same detail template serves the other two direct catalogue links.
+const han = value => '<span lang="zh">' + value + '</span>';
+$('.gallery').dataset.piece = $('.note-photo').dataset.piece = piece.id;
 if (piece.id !== '01') {
-  const metal = piece.id === '02';
-  const elementPath = 'almanac.html?element=' + piece.element;
-  const termPath = 'almanac.html?term=' + piece.n;
-  const association = metal ? 'Autumn clarity / 金之收敛' : 'Late Summer / 土之守中';
-  const notes = metal
-    ? 'Amethyst and clear quartz, with silver-tone caps around a pale green focal bead. Metal is the element of autumn. The line of light through the quartz recalls White Dew.'
-    : 'Natural golden rutilated quartz. Fine strands of rutile give each bead a different pattern. In the Five Elements, gold ripening in the fields is a color of Earth.';
+  const term = han(piece.zh) + ' ' + piece.term;
+  const season = piece.id === '03' ? han('长夏') + ' Late Summer' : piece.season;
   document.title = piece.name + ' · Cassia Fold';
-  $('.element-link').href = $('.element-spec').href = elementPath;
-  $('.term-link').href = $('.term-spec').href = termPath;
+  $('.element-link').href = 'shop.html?element=' + piece.element;
+  $('.term-link').href = 'shop.html?term=' + piece.n;
+  $('.element-spec').href = 'almanac.html?element=' + piece.element;
+  $('.term-spec').href = 'almanac.html?term=' + piece.n;
   $('.element-link').innerHTML = piece.element + ' ' + han(piece.han);
-  $('.term-link').innerHTML = han(piece.zh) + ' ' + piece.term;
+  $('.term-link').innerHTML = term;
   $('.detail-title').textContent = piece.name;
   $('.detail-materials').textContent = piece.materials;
   $('.detail-price').textContent = '$' + piece.price;
   $('.add').textContent = 'Add to cart — $' + piece.price;
-  $('.element-spec').innerHTML = `${piece.element} · ${han(piece.han)} <span class="subtle">(${association})</span>`;
-  $('.term-spec').innerHTML = metal
-    ? `<span class="mono">${piece.n}/24 · </span>${han(piece.zh)} ${piece.term} <span class="subtle">(Autumn)</span>`
-    : `<span class="mono">${piece.n}/24 · </span>${han('大暑')} Major Heat<br>${han(piece.zh)} ${piece.term} <span class="subtle">(12–14 ${han('大暑–处暑')})</span>`;
-  $('.care details p').textContent = notes;
-  const studio = $('img',thumbs[0]);
-  studio.src = piece.image;
-  studio.alt = piece.alt;
-  const real = $('img',thumbs[1]);
-  real.src = $('.note-photo img').src = piece.real;
-  real.alt = $('.note-photo img').alt = piece.name + ' photographed in daylight';
-  $('.note-photo img').style.transform = 'scale(1.2)';
+  $('.element-spec').innerHTML = piece.element + ' · ' + han(piece.han);
+  $('.term-spec').innerHTML = '<span class="mono">' + piece.n + '/24 · </span>' + term +
+    ' <span class="subtle">(' + season + ')</span>';
+  $('.care details p').textContent = piece.id === '02'
+    ? 'Amethyst and clear quartz with silver-tone caps. Metal is the element of autumn. The line of light through the quartz recalls White Dew.'
+    : 'Golden rutilated quartz. Fine strands of rutile give each bead a different pattern. The color of ripe grain recalls Earth and Late Summer.';
+  $('.thumb .sunlight').closest('button').remove();
+  $('.thumb .studio').src = piece.studio;
+  $('.thumb .studio').alt = piece.studioAlt;
+  $('.thumb .daylight').src = $('.note-photo img').src = piece.image;
+  $('.thumb .daylight').alt = $('.note-photo img').alt = piece.alt;
   $('.note-photo figcaption span').textContent = 'No. ' + piece.id + ' · ' + piece.name;
-  $('.note-text .eyebrow').textContent = metal ? '白露 · 金之收敛' : '长夏 · 土之守中';
-  $('.note-text h3').textContent = piece.term;
-  $('.note-story').textContent = metal
-    ? 'At White Dew, the mornings turn cool. Follow the line of amethyst and you’ll see a glint in the clear quartz, as fine as the dew along a leaf. The silver-tone caps echo the crisp edges of autumn.'
-    : 'Between Major Heat and the End of Heat, the fields turn gold. We chose rutilated quartz for the same warm color. Turn one bead and the fine strands inside it catch the light like grain moving in the wind.';
-  $('.note-text blockquote').remove();
-  $('.signature').style.marginTop = '26px';
-  thumbs.pop().remove();
+  $('.note-text > .eyebrow').innerHTML = piece.n + '/24 · ' + han(piece.zh) + ' · ' + piece.element + ' ' + han(piece.han);
+  $('.note-text h3').textContent = 'Why ' + piece.element + ' and ' + piece.term;
+  $('.note-story').textContent = piece.story;
+  $('.meaning p').textContent = piece.meaning;
 }
+const thumbs = $$('.thumb');
 function showPhoto(index) {
   thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed',String(index===i)));
   const photo = $('img',thumbs[index]);
@@ -652,7 +650,7 @@ function showPhoto(index) {
     img.alt = photo.alt;
   }
   $('.main-plate img').className = photo.className;
-  $('#plate-index').textContent = `0${index+1} / 0${thumbs.length}  ·  ${photos[index]}`;
+  $('#plate-index').textContent = `0${index+1} / 0${thumbs.length}  ·  ${thumbs[index].dataset.view}`;
 }
 thumbs.forEach((thumb,i) => thumb.addEventListener('click',()=>showPhoto(i)));
 showPhoto(0);

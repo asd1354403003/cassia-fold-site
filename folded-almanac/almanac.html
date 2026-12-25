@@ -186,33 +186,89 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .options [aria-pressed=true],.options button:hover { color:var(--clay) }
 .options [aria-pressed=true] { font-weight:650 }
 .options [aria-pressed=true]::after { content:""; position:absolute; inset:auto 0 4px; height:1px; background:currentColor }
-.results-state:empty { display:none }
-.catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap) }
-.product a { display:block }
-.product .media { aspect-ratio:1.07 }
-.product-info { padding:23px 1px 0 }
-.product-title { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:6px 0 18px }
-.product-title h3 { font-size:clamp(1.68rem,2.45vw,2.65rem) }
-.product-title>span { font-size:1.12rem; font-weight:550 }
-.product a:hover h3 { color:var(--clay) }
-.materials { margin-top:21px; font-size:.94rem; font-weight:625 }
-.one-line { color:var(--muted); margin-top:7px; text-wrap:pretty; max-width:42ch; font-size:.94rem }
+/* Frame the bracelets in their original portrait photos. */
+.media .bloom { object-position:48% 72%; scale:1.92; translate:4% 0 }
+.media .thread { object-position:50% 83%; scale:1.15; translate:7% 0 }
+.media .ophir { object-position:50% 31%; scale:1.26; translate:6% 0 }
+
+/* Each row keeps the photographs, captions and two parts of the note aligned. */
+.catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap) }
+.product,.product a { display:grid; grid-row:span 4; grid-template-columns:minmax(0,1fr); grid-template-rows:subgrid; min-width:0 }
+.product .media { aspect-ratio:1; width:100% }
+.product .tag { position:absolute; inset:14px auto auto 14px; color:var(--ink); background:var(--linen); border:none; font-size:.75rem; padding:5px 10px }
+.product-info { padding-top:20px }
+.plate-id { display:flex; align-items:baseline; justify-content:space-between; gap:6px 10px; flex-wrap:wrap; color:var(--clay) }
+.plate-id :lang(zh) { font-size:.94rem }
+.product-title { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:8px 0 14px }
+.product-title :is(h2,h3) { font-size:clamp(1.52rem,2.45vw,2.65rem); font-variation-settings:"opsz" 11 }
+.product-title>span { font-size:1.1rem; font-weight:550 }
+.product a:hover .product-title { color:var(--clay) }
+.materials { font-weight:625 }
+.one-line { color:var(--muted); margin-top:6px }
+.product p { text-wrap:pretty }
+.piece-note { border-top:1px solid var(--sand); margin-top:21px; padding-top:20px }
+.piece-note :is(h3,h4) { font-size:clamp(1.28rem,1.65vw,1.85rem); margin-bottom:10px; text-wrap:balance }
+.meaning { margin-top:20px }
+.meaning .eyebrow { margin-bottom:8px }
+@media(max-width:1060px) {
+  .plate-id { font-size:.69rem; letter-spacing:.05em }
+  .product-title>span { font-size:1rem }
+  .product .tag { inset:10px auto auto 10px }
+}
+@media(max-width:760px) {
+  .catalog { grid-template-columns:1fr; row-gap:46px }
+  .product,.product a { display:block; grid-row:auto }
+  .product-info { padding-top:16px }
+  .product-title :is(h2,h3) { font-size:clamp(1.7rem,7.7vw,2.1rem) }
+  .piece-note :is(h3,h4) { font-size:1.45rem }
+}
+
+/* Collection controls and a single selected piece */
+.collection-bar { display:flex; align-items:center; justify-content:space-between; gap:4px 20px; flex-wrap:wrap; padding:9px 0; margin-bottom:var(--gap); border-block:1px solid var(--sand) }
+.sort-field { display:flex; align-items:center; gap:14px; margin-left:auto; position:relative }
+.sort-field label { color:var(--clay) }
+.sort-field select { appearance:none; font:inherit; font-size:.94rem; background:transparent; color:var(--ink); cursor:pointer; border:none; padding:10px 25px 10px 0 }
+.sort-field::after { content:""; position:absolute; right:4px; top:calc(50% - 6px); width:7px; height:7px; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg); pointer-events:none }
+.sort-field select:focus-visible { outline:2px solid var(--clay); outline-offset:3px }
+.no-product { text-align:center; padding:clamp(32px,5vw,76px) 0; background:var(--paper) }
+.results-state { max-width:min(52ch,86%); margin:0 auto 24px; text-wrap:balance; line-height:1.75 }
 .catalog.filtered { display:block }
-.catalog.filtered .product a { display:grid; grid-template-columns:42% 1fr; gap:6%; align-items:center; background:var(--paper) }
-.catalog.filtered .product .media { aspect-ratio:1.45 }
-.catalog.filtered .product-info { max-width:540px; padding:24px 36px 24px 0 }
-.catalog.filtered .product-title h3 { font-size:clamp(2rem,3vw,3rem) }
+.filtered .product { display:block; grid-row:auto }
+.filtered .product a { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto 1fr; column-gap:clamp(36px,5vw,82px); align-content:start; align-items:start }
+.filtered .product .media { grid-area:1/1/4/2 }
+.filtered .product-info { padding-top:0 }
+.filtered .product-title :is(h2,h3) { font-size:clamp(2rem,3.15vw,3.65rem) }
+@media(max-width:930px) {
+  .catalog.filtered { max-width:540px; margin-inline:auto }
+  .filtered .product a { display:block }
+  .filtered .product-info { padding-top:18px }
+}
+@media(max-width:760px) {
+  .collection-bar { gap:0 10px; font-size:.875rem; padding:6px 0 }
+  .sort-field { gap:8px }
+  .sort-field .label { letter-spacing:.08em }
+  .sort-field select { font-size:.875rem; padding-right:18px }
+  .filtered .product-title :is(h2,h3) { font-size:clamp(1.7rem,7.7vw,2.1rem) }
+}
+@media(max-width:400px) {
+  .collection-bar { font-size:.8125rem }
+  .sort-field select { font-size:.8125rem }
+}
+@media(max-width:350px) {
+  .collection-bar { display:grid; grid-template-columns:1fr auto }
+  #result-count { max-width:13ch; text-wrap:balance }
+}
 
 /* The four seasons and the shared Late Summer interval */
 .ledger { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:clamp(18px,2vw,38px) }
 .season { border-top:1px solid var(--ink) }
 .season-title { display:flex; align-items:baseline; justify-content:space-between; gap:6px; padding:19px 0 18px; border-bottom:1px solid var(--ink) }
 .season-title h3 { font-size:clamp(1.65rem,2.2vw,2.5rem) }
-.season-title h3 span { font-size:.6em; margin-left:4px }
 .season-title .mono { color:var(--clay); font-size:.71rem }
 .ledger ol { list-style:none; margin:0; padding:0 }
 .term-row { min-height:57px; display:flex; align-items:stretch; border-bottom:1px solid var(--sand); color:var(--muted) }
 .term-action { flex:1; display:grid; align-items:center; grid-auto-flow:column; grid-template-columns:24px 44px 1fr; gap:4px; font-size:.85rem; line-height:1.35; text-align:left; padding:6px 0 }
+.term-photo { width:36px; aspect-ratio:1; margin-left:3px }
 .term-han { font-size:1.01rem; letter-spacing:.06em }
 .term-num { font-size:.73rem; letter-spacing:.035em }
 .term-en { text-wrap:balance }
@@ -224,7 +280,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 /* Expanded almanac */
 .almanac-heading { display:grid; grid-template-columns:1fr 320px 94px; align-items:center; gap:36px; padding:46px 0 42px }
 .almanac-heading h1 { text-wrap:balance; font-size:clamp(2.2rem,3.82vw,4.5rem); margin-top:12px }
-.almanac-heading .eyebrow { font-size:1.08rem; letter-spacing:.28em }
+.almanac-heading .eyebrow { font-size:.8125rem; letter-spacing:.15em }
 .almanac-heading p { color:var(--muted); text-wrap:pretty }
 .almanac .filters { margin-bottom:0; border-top-color:var(--ink) }
 .almanac .options { gap:clamp(30px,4.7vw,85px) }
@@ -245,10 +301,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .series-slot:focus-visible { position:relative; outline-offset:-2px }
 .match-title { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:48px 0 24px }
 .match-title h2 { font-size:clamp(2rem,2.85vw,3.3rem); text-wrap:balance }
-.match-title h2:has(.position-count) { text-wrap:wrap }
-.position-count { display:inline-block; margin-left:8px; color:var(--clay); white-space:pre; font:500 .86rem/1.5 var(--sans); letter-spacing:0; vertical-align:middle }
 .match-title .text-link { flex:none }
-.results-state { color:var(--muted); margin:0 0 25px; max-width:76ch; text-wrap:pretty }
 @media(max-width:1240px) {
   .series-strip { grid-template-columns:repeat(8,minmax(0,1fr)) }
   .term-action { font-size:.79rem; grid-template-columns:21px 38px 1fr; gap:2px }
@@ -269,8 +322,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .options button { font-size:.875rem }
   .filter-line { gap:16px }
   .filter-line .label { width:180px }
-  .product .tag { font-size:.63rem; padding:3px 6px }
-  .product-title h3 { font-size:1.53rem }
 }
 @media(max-width:760px) {
   .series-strip { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:24px }
@@ -281,18 +332,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .options button { padding-block:7px; font-size:.87rem; min-height:38px }
   .options [aria-pressed=true]::after { bottom:2px }
   .filter-line .options:has([data-element]) { display:grid; grid-template-columns:repeat(3,1fr); justify-items:start; column-gap:8px }
-  #shop .options:has([data-term]) { display:grid; grid-template-columns:1fr 1.14fr; justify-items:start; column-gap:10px }
-  #shop,.almanac,.calendar,#calendar { max-width:540px }
-  .catalog { grid-template-columns:1fr; gap:42px }
-  .product .media,.catalog.filtered .product .media { aspect-ratio:1.15 }
-  .product-info { padding:18px 0 0 }
-  .product-title h3,.catalog.filtered .product-title h3 { font-size:1.85rem }
-  .product-title { margin:5px 0 13px }
-  .product .tag { padding:4px 8px; font-size:.68rem }
-  .materials { margin-top:17px }
-  .one-line,.materials { font-size:.9rem }
-  .catalog.filtered .product a { display:block; background:none }
-  .catalog.filtered .product-info { padding:18px 0 0 }
+  .almanac { max-width:540px }
   .ledger { display:flex; flex-direction:column; gap:30px }
   .season:nth-child(3),.season:nth-child(4) { order:1 }
   .late-bracket { gap:8px 10px; font-size:.73rem; margin-top:-14px; flex-wrap:wrap }
@@ -300,9 +340,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .season-title { padding:14px 0 }
   .season-title .mono { font-size:.7rem }
   .term-row { min-height:49px }
-  .term-action { font-size:.87rem }
+  .term-action { font-size:.87rem; grid-template-columns:24px 42px 1fr }
   .almanac-heading { display:block; padding:36px 0 30px }
-  .almanac-heading .eyebrow { font-size:.93rem }
   .almanac-heading h1 { font-size:clamp(2rem,8.6vw,3.1rem) }
   .almanac-heading p { font-size:.93rem; margin-top:16px }
   .browse-heading { display:block; margin:0 0 19px }
@@ -310,14 +349,13 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .browse-heading .label { margin:0 }
   .match-title { flex-wrap:wrap; margin:36px 0 18px }
   .match-title h2 { font-size:1.95rem }
-  .position-count { display:block; margin:8px 0 0; white-space:normal }
   .matches { scroll-margin-top:12px }
 }
 
 @media(max-width:359px) {
   .series-strip { grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
-/* The expanded ledger has its own compact index of pieces. */
+/* Condense the calendar on wider screens. */
 @media(min-width:1061px) {
   .almanac-heading { padding:28px 0; grid-template-columns:1fr 365px 84px }
   .almanac-heading h1 { font-size:clamp(2.35rem,3.5vw,4rem); margin-top:6px }
@@ -329,34 +367,10 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .matches { margin-top:32px }
   .match-title { margin:0 0 19px }
   .match-title h2 { font-size:clamp(1.88rem,2.2vw,2.7rem) }
-  .matches .catalog:not(.filtered) .product a { display:grid; grid-template-columns:30% 1fr; align-items:center; gap:5.5% }
-  .matches .catalog:not(.filtered) .media { aspect-ratio:1.09 }
-  .matches .catalog:not(.filtered) .product-info { padding:0 }
-  .matches .catalog:not(.filtered) .product-title { margin:6px 0 13px; gap:5px }
-  .matches .catalog:not(.filtered) .product-title h3 { font-size:clamp(1.2rem,1.8vw,2rem) }
-  .matches .catalog:not(.filtered) .product-title>span { font-size:.94rem }
-  .matches .catalog:not(.filtered) .pair { gap:5px }
-  .matches .catalog:not(.filtered) .tag { font-size:.65rem; padding:3px 6px }
-  .matches .catalog:not(.filtered) :is(.materials,.one-line) { display:none }
-  .matches:has(.filtered) { display:grid; grid-template-columns:1fr 1.25fr; column-gap:6%; padding:32px; background:var(--paper) }
-  .matches:has(.filtered) .match-title { grid-area:1/1; align-self:end; display:block }
-  .matches:has(.filtered) .results-state { grid-area:2/1; margin:0 }
-  .matches:has(.filtered) [data-reset] { margin-top:14px; font-size:.68rem }
-  .matches .catalog.filtered { grid-area:1/2/3/3; align-self:center }
-  .matches .filtered .product-info { padding:0 }
-  .matches .filtered .product-title { margin:6px 0 15px }
-  .matches .filtered .product-title h3 { font-size:clamp(1.6rem,2.2vw,2.35rem) }
-  .matches .filtered .product .media { aspect-ratio:1.28 }
-  .matches .filtered .one-line { display:none }
-  .matches .filtered .materials { margin-top:15px; font-size:.88rem }
-  .matches:has(.catalog[hidden]) .results-state { grid-area:1/2/3/3; align-self:center; border-left:1px solid var(--sand); padding:28px 0 28px 12%; max-width:55ch }
   body:has(.almanac) footer { margin-top:68px }
 }
 @media(min-width:1061px) and (max-width:1240px) {
   .almanac-heading { grid-template-columns:1fr 275px 74px }
-  .matches .catalog:not(.filtered) .tag { padding:2px 4px; font-size:.57rem }
-  .matches .catalog:not(.filtered) .tag :lang(zh) { font-size:.68rem }
-  .matches .catalog:not(.filtered) .product-title h3 { font-size:1.26rem }
 }
 .matches { scroll-margin-bottom:28px }
   </style>
@@ -392,7 +406,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
     <nav class="wrap nav" aria-label="Main">
       <div class="navside">
         <button class="menu-button" aria-label="Open menu" data-panel="menu"></button>
-        <a href="home.html#shop">Shop</a>
+        <a href="shop.html">Shop</a>
         <a href="almanac.html" aria-current="page">Almanac</a>
       </div>
       <a class="wordmark" href="home.html" aria-label="Cassia Fold home">CASSIA FOLD</a>
@@ -409,9 +423,9 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   <main>
     <div class="wrap almanac">
       <header class="almanac-heading">
-        <div><div class="eyebrow" lang="zh">按节气选</div>
+        <div><div class="eyebrow">The Folded Almanac</div>
         <h1>Shop by solar term</h1></div>
-        <p>The 24 solar terms mark the turning of the year. Choose a term, then find the bracelets for that time.</p>
+        <p>The 24 solar terms mark the turning of the year. Choose a term to read its note. A photo marks each term with a bracelet.</p>
         <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg>
       </header>
       <div class="filters">
@@ -426,40 +440,40 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </div>
       <div class="ledger">
       <section class="season" data-season="Wood">
-      <div class="season-title"><h3>Spring <span lang="zh">春</span></h3><span class="mono">Wood · <span lang="zh">木</span></span></div>
+      <div class="season-title"><h3>Spring</h3><span class="mono">Wood · <span lang="zh">木</span></span></div>
       <ol start="1">
         <li class="term-row" data-number="01"><button class="term-action" aria-label="01 立春 Beginning of Spring" data-term="01" aria-pressed="false"><span class="term-num mono">01</span><span class="term-han" lang="zh">立春</span><span class="term-en">Beginning of Spring</span></button></li>
         <li class="term-row" data-number="02"><button class="term-action" aria-label="02 雨水 Rain Water" data-term="02" aria-pressed="false"><span class="term-num mono">02</span><span class="term-han" lang="zh">雨水</span><span class="term-en">Rain Water</span></button></li>
         <li class="term-row" data-number="03"><button class="term-action" aria-label="03 惊蛰 Awakening of Insects" data-term="03" aria-pressed="false"><span class="term-num mono">03</span><span class="term-han" lang="zh">惊蛰</span><span class="term-en">Awakening of Insects</span></button></li>
         <li class="term-row" data-number="04"><button class="term-action" aria-label="04 春分 Spring Equinox" data-term="04" aria-pressed="false"><span class="term-num mono">04</span><span class="term-han" lang="zh">春分</span><span class="term-en">Spring Equinox</span></button></li>
         <li class="term-row" data-number="05"><button class="term-action" aria-label="05 清明 Pure Brightness" data-term="05" aria-pressed="false"><span class="term-num mono">05</span><span class="term-han" lang="zh">清明</span><span class="term-en">Pure Brightness</span></button></li>
-        <li class="term-row issued" data-number="06"><button class="term-action" aria-label="06 谷雨 Grain Rain" data-term="06" aria-pressed="false"><span class="term-num mono">06</span><span class="term-han" lang="zh">谷雨</span><span class="term-en">Grain Rain</span></button></li>
+        <li class="term-row issued" data-number="06"><button class="term-action" aria-label="06 谷雨 Grain Rain" data-term="06" aria-pressed="false"><span class="term-num mono">06</span><span class="term-han" lang="zh">谷雨</span><span class="term-en">Grain Rain</span><span class="media term-photo"><img class="bloom" src="images/img-04.jpg" alt=""></span></button></li>
       </ol>
     </section>
 <section class="season" data-season="Fire">
-      <div class="season-title"><h3>Summer <span lang="zh">夏</span></h3><span class="mono">Fire · <span lang="zh">火</span></span></div>
+      <div class="season-title"><h3>Summer</h3><span class="mono">Fire · <span lang="zh">火</span></span></div>
       <ol start="7">
         <li class="term-row" data-number="07"><button class="term-action" aria-label="07 立夏 Beginning of Summer" data-term="07" aria-pressed="false"><span class="term-num mono">07</span><span class="term-han" lang="zh">立夏</span><span class="term-en">Beginning of Summer</span></button></li>
         <li class="term-row" data-number="08"><button class="term-action" aria-label="08 小满 Grain Buds" data-term="08" aria-pressed="false"><span class="term-num mono">08</span><span class="term-han" lang="zh">小满</span><span class="term-en">Grain Buds</span></button></li>
         <li class="term-row" data-number="09"><button class="term-action" aria-label="09 芒种 Grain in Ear" data-term="09" aria-pressed="false"><span class="term-num mono">09</span><span class="term-han" lang="zh">芒种</span><span class="term-en">Grain in Ear</span></button></li>
         <li class="term-row" data-number="10"><button class="term-action" aria-label="10 夏至 Summer Solstice" data-term="10" aria-pressed="false"><span class="term-num mono">10</span><span class="term-han" lang="zh">夏至</span><span class="term-en">Summer Solstice</span></button></li>
         <li class="term-row" data-number="11"><button class="term-action" aria-label="11 小暑 Minor Heat" data-term="11" aria-pressed="false"><span class="term-num mono">11</span><span class="term-han" lang="zh">小暑</span><span class="term-en">Minor Heat</span></button></li>
-        <li class="term-row issued" data-number="12"><button class="term-action" aria-label="12 大暑 Major Heat · 长夏 Late Summer" data-term="12" aria-pressed="false"><span class="term-num mono">12</span><span class="term-han" lang="zh">大暑</span><span class="term-en">Major Heat<br><span class="also"><span lang="zh">长夏</span> Late Summer</span></span></button></li>
+        <li class="term-row issued" data-number="12"><button class="term-action" aria-label="12 大暑 Major Heat · 长夏 Late Summer" data-term="12" aria-pressed="false"><span class="term-num mono">12</span><span class="term-han" lang="zh">大暑</span><span class="term-en">Major Heat<br><span class="also"><span lang="zh">长夏</span> Late Summer</span></span><span class="media term-photo"><img class="ophir" src="images/img-08.jpg" alt=""></span></button></li>
       </ol>
     </section>
 <section class="season" data-season="Metal">
-      <div class="season-title"><h3>Autumn <span lang="zh">秋</span></h3><span class="mono">Metal · <span lang="zh">金</span></span></div>
+      <div class="season-title"><h3>Autumn</h3><span class="mono">Metal · <span lang="zh">金</span></span></div>
       <ol start="13">
         <li class="term-row" data-number="13"><button class="term-action" aria-label="13 立秋 Beginning of Autumn" data-term="13" aria-pressed="false"><span class="term-num mono">13</span><span class="term-han" lang="zh">立秋</span><span class="term-en">Beginning of Autumn</span></button></li>
         <li class="term-row" data-number="14"><button class="term-action" aria-label="14 处暑 End of Heat" data-term="14" aria-pressed="false"><span class="term-num mono">14</span><span class="term-han" lang="zh">处暑</span><span class="term-en">End of Heat</span></button></li>
-        <li class="term-row issued" data-number="15"><button class="term-action" aria-label="15 白露 White Dew" data-term="15" aria-pressed="false"><span class="term-num mono">15</span><span class="term-han" lang="zh">白露</span><span class="term-en">White Dew</span></button></li>
+        <li class="term-row issued" data-number="15"><button class="term-action" aria-label="15 白露 White Dew" data-term="15" aria-pressed="false"><span class="term-num mono">15</span><span class="term-han" lang="zh">白露</span><span class="term-en">White Dew</span><span class="media term-photo"><img class="thread" src="images/img-06.jpg" alt=""></span></button></li>
         <li class="term-row" data-number="16"><button class="term-action" aria-label="16 秋分 Autumn Equinox" data-term="16" aria-pressed="false"><span class="term-num mono">16</span><span class="term-han" lang="zh">秋分</span><span class="term-en">Autumn Equinox</span></button></li>
         <li class="term-row" data-number="17"><button class="term-action" aria-label="17 寒露 Cold Dew" data-term="17" aria-pressed="false"><span class="term-num mono">17</span><span class="term-han" lang="zh">寒露</span><span class="term-en">Cold Dew</span></button></li>
         <li class="term-row" data-number="18"><button class="term-action" aria-label="18 霜降 Frost’s Descent" data-term="18" aria-pressed="false"><span class="term-num mono">18</span><span class="term-han" lang="zh">霜降</span><span class="term-en">Frost’s Descent</span></button></li>
       </ol>
     </section>
 <section class="season" data-season="Water">
-      <div class="season-title"><h3>Winter <span lang="zh">冬</span></h3><span class="mono">Water · <span lang="zh">水</span></span></div>
+      <div class="season-title"><h3>Winter</h3><span class="mono">Water · <span lang="zh">水</span></span></div>
       <ol start="19">
         <li class="term-row" data-number="19"><button class="term-action" aria-label="19 立冬 Beginning of Winter" data-term="19" aria-pressed="false"><span class="term-num mono">19</span><span class="term-han" lang="zh">立冬</span><span class="term-en">Beginning of Winter</span></button></li>
         <li class="term-row" data-number="20"><button class="term-action" aria-label="20 小雪 Minor Snow" data-term="20" aria-pressed="false"><span class="term-num mono">20</span><span class="term-han" lang="zh">小雪</span><span class="term-en">Minor Snow</span></button></li>
@@ -473,46 +487,93 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
     </div>
       <div class="series-strip" role="group" aria-label="The 24 positions in the series"></div>
       <section class="matches" aria-label="Series selection">
-        <div class="match-title"><h2 id="match-name" tabindex="-1" aria-live="polite" aria-atomic="true">All Bracelets</h2><button class="text-link" data-reset hidden>See all bracelets</button></div>
-        <div class="results-state" role="status"></div>
+        <div class="match-title">
+          <h2 id="match-name" aria-live="polite" aria-atomic="true">All Bracelets</h2>
+          <a class="text-link show-all" href="shop.html" hidden>See all bracelets</a>
+        </div>
+        <div class="collection-bar">
+          <p id="result-count" role="status">Showing all 3 bracelets</p>
+          <div class="sort-field">
+            <label class="label" for="sort">Sort</label>
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+            </select>
+          </div>
+        </div>
+        <div class="no-product" hidden>
+          <p class="results-state"></p>
+          <a href="shop.html" class="text-link">See all bracelets</a>
+        </div>
         <div class="catalog">
-      <article class="product" data-id="01">
-        <a href="pdp.html">
-          <div class="media"><img src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></div>
-          <div class="product-info">
-            <div class="eyebrow">No. 01</div>
-            <div class="product-title"><h3>Sharon’s Bloom</h3><span>$52</span></div>
-            <div class="pair"><span class="tag">Wood · <span lang="zh">木</span></span><span class="tag"><span lang="zh">谷雨</span> · Grain Rain</span></div>
-            <p class="materials">Flower agate, amazonite &amp; garnet</p>
-            <p class="one-line">Small garnets bring a hint of summer to the soft greens of spring.</p>
-          </div>
-        </a>
-      </article>
-<article class="product" data-id="02">
-        <a href="pdp.html?piece=02">
-          <div class="media"><img src="images/img-07-ai-lydia-s-thread.png" alt="Amethyst and clear quartz bracelet on a carved walnut tray"></div>
-          <div class="product-info">
-            <div class="eyebrow">No. 02</div>
-            <div class="product-title"><h3>Lydia’s Thread</h3><span>$56</span></div>
-            <div class="pair"><span class="tag">Metal · <span lang="zh">金</span></span><span class="tag"><span lang="zh">白露</span> · White Dew</span></div>
-            <p class="materials">Amethyst, clear quartz &amp; silver-tone caps</p>
-            <p class="one-line">Light catches in the clear quartz like dew along the edge of a leaf.</p>
-          </div>
-        </a>
-      </article>
-<article class="product" data-id="03">
-        <a href="pdp.html?piece=03">
-          <div class="media"><img src="images/img-09-ai-ophir-light.png" alt="Golden threads inside quartz beads resting on pale stone and walnut"></div>
-          <div class="product-info">
-            <div class="eyebrow">No. 03</div>
-            <div class="product-title"><h3>Ophir Light</h3><span>$62</span></div>
-            <div class="pair"><span class="tag">Earth · <span lang="zh">土</span></span><span class="tag"><span lang="zh">长夏</span> · Late Summer</span></div>
-            <p class="materials">Golden rutilated quartz</p>
-            <p class="one-line">Fine strands of gold catch the light as you turn your wrist.</p>
-          </div>
-        </a>
-      </article>
-    </div>
+          <article class="product" data-id="01">
+            <a href="pdp.html" aria-labelledby="name-01 price-01">
+              <div class="media">
+                <img class="bloom" src="images/img-04.jpg" alt="Sharon’s Bloom with flower agate, green amazonite and garnet in a palm in daylight">
+                <span class="tag">Wood · <span lang="zh">木</span></span>
+              </div>
+              <div class="product-info">
+                <div class="plate-id mono"><span>No. 01</span><span>06/24 · <span lang="zh">谷雨</span> Grain Rain</span></div>
+                <div class="product-title"><h3 id="name-01">Sharon’s Bloom</h3><span id="price-01">$52</span></div>
+                <p class="materials">Flower agate, amazonite &amp; garnet</p>
+                <p class="one-line">Small garnets bring a hint of summer to the soft greens of spring.</p>
+              </div>
+              <div class="piece-note">
+                <h4>Why Wood and Grain Rain</h4>
+                <p>Grain Rain is the last solar term of spring. In the Five Elements, spring belongs to Wood. The cool green of amazonite carries spring’s color. Clouds of petal pink drift through the flower agate, and tiny red garnet spacers among the greens hint at the summer ahead.</p>
+              </div>
+              <div class="meaning">
+                <h4 class="eyebrow">What it means</h4>
+                <p>Sharon’s Bloom recalls a flower opening at the end of spring. It’s a fitting gift for someone starting a garden, taking on a new role or making a home in a new city.</p>
+              </div>
+            </a>
+          </article>
+          <article class="product" data-id="02">
+            <a href="pdp.html?piece=02" aria-labelledby="name-02 price-02">
+              <div class="media">
+                <img class="thread" src="images/img-06.jpg" alt="Lydia’s Thread with violet amethyst and clear quartz on a carved wooden tray beside quartz points">
+                <span class="tag">Metal · <span lang="zh">金</span></span>
+              </div>
+              <div class="product-info">
+                <div class="plate-id mono"><span>No. 02</span><span>15/24 · <span lang="zh">白露</span> White Dew</span></div>
+                <div class="product-title"><h3 id="name-02">Lydia’s Thread</h3><span id="price-02">$56</span></div>
+                <p class="materials">Amethyst, clear quartz &amp; silver-tone caps</p>
+                <p class="one-line">Light catches in the clear quartz like dew along the edge of a leaf.</p>
+              </div>
+              <div class="piece-note">
+                <h4>Why Metal and White Dew</h4>
+                <p>White Dew marks the cooler mornings of early autumn. Autumn is a time of gathering in. In the Five Elements, it belongs to Metal. Beside deep violet amethyst, a thread of light in clear quartz looks like dew on the edge of a leaf. The fine edges of the silver-tone caps echo Metal’s clean lines.</p>
+              </div>
+              <div class="meaning">
+                <h4 class="eyebrow">What it means</h4>
+                <p>Lydia’s Thread captures the clear, quiet light of early autumn. Give it as a thank-you to someone who always finds room for one more at the table.</p>
+              </div>
+            </a>
+          </article>
+          <article class="product" data-id="03">
+            <a href="pdp.html?piece=03" aria-labelledby="name-03 price-03">
+              <div class="media">
+                <img class="ophir" src="images/img-08.jpg" alt="Ophir Light with golden rutilated quartz beads on a wooden tray">
+                <span class="tag">Earth · <span lang="zh">土</span></span>
+              </div>
+              <div class="product-info">
+                <div class="plate-id mono"><span>No. 03</span><span>12/24 · <span lang="zh">大暑</span> Major Heat</span></div>
+                <div class="product-title"><h3 id="name-03">Ophir Light</h3><span id="price-03">$62</span></div>
+                <p class="materials">Golden rutilated quartz</p>
+                <p class="one-line">Fine strands of gold catch the light as you turn your wrist.</p>
+              </div>
+              <div class="piece-note">
+                <h4>Why Earth and Major Heat</h4>
+                <p>Major Heat opens Late Summer (<span lang="zh">长夏</span>). In the Five Elements, this season belongs to Earth, whose color is yellow. Fine golden strands of rutile run through the large quartz beads like ripe grain in late-summer light. As you turn your wrist, the light shifts from bead to bead. The gold stays constant, a reminder of Earth’s steadiness.</p>
+              </div>
+              <div class="meaning">
+                <h4 class="eyebrow">What it means</h4>
+                <p>Ophir Light recalls the gold of late summer at harvest time. For a graduation gift, tuck in a note about a moment when the graduate made you proud.</p>
+              </div>
+            </a>
+          </article>
+        </div>
       </section>
     </div>
   </main>
@@ -520,7 +581,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
     <div class="wrap colophon">
       <div><a class="wordmark" href="home.html">CASSIA FOLD</a><p>A stone to keep. A note to unfold.</p></div>
       <nav class="colophon-links label" aria-label="Footer">
-        <a href="home.html#shop">Shop</a><a href="almanac.html">Almanac</a>
+        <a href="shop.html">Shop</a><a href="almanac.html">Almanac</a>
         <button data-panel="story">Our Story</button><button data-panel="faq">FAQ</button>
       </nav>
     </div>
@@ -532,7 +593,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
       </button>
       <div id="menu-title" class="wordmark">CASSIA FOLD</div>
-      <nav class="menu-list"><a data-close href="home.html#shop">Shop</a><a href="almanac.html">Almanac</a>
+      <nav class="menu-list"><a data-close href="shop.html">Shop</a><a href="almanac.html">Almanac</a>
         <button data-panel="story">Our Story</button><button data-panel="faq">FAQ</button></nav>
     </div>
   </dialog>
@@ -543,7 +604,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </button>
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg><span class="eyebrow">Our story</span><h2 id="story-title">Why Cassia Fold?</h2>
       <p>Look at the cut end of a piece of cassia bark. The edges curl toward each other, like a letter folded by hand. That fold gave us our name.</p>
-      <p>We choose natural stones for the way a color or a line inside them recalls a season. Our palette draws on the Five Elements of traditional Chinese medicine. The 24 Solar Terms Series gives each piece its place in the year.</p>
+      <p>We choose natural stones for the way a color or a line inside them recalls a season. The Five Elements and their seasonal colors guide our choices. The 24 Solar Terms Series gives each piece its place in the year.</p>
       <p>Inside every box is a folded linen card. We print a few words about the bracelet’s season on one side and leave room for your own on the other.</p>
       <p class="serif">— Founder, Cassia Fold</p><a class="secondary" href="almanac.html">Explore the series</a>
     </div>
@@ -577,7 +638,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </button>
       <span class="eyebrow">Cassia Fold</span><h2 id="bag-title">Your bag</h2>
       <div id="bag-contents" aria-live="polite"></div>
-      <a class="secondary" data-close href="home.html#shop">Continue shopping</a>
+      <a class="secondary" data-close href="shop.html">Continue shopping</a>
     </div>
   </dialog>
   <script>
@@ -588,51 +649,27 @@ const bracelets = [
     "name": "Sharon’s Bloom",
     "price": 52,
     "element": "Wood",
-    "han": "木",
-    "term": "Grain Rain",
-    "zh": "谷雨",
     "n": "06",
-    "season": "Late Spring",
-    "materials": "Flower agate, amazonite & garnet",
-    "line": "Small garnets bring a hint of summer to the soft greens of spring.",
-    "image": "images/img-05-ai-sharon-s-bloom.png",
-    "real": "images/img-04.jpg",
-    "url": "pdp.html",
-    "alt": "Flower agate, green amazonite and garnet beads on linen and travertine"
+    "image": "images/img-04.jpg",
+    "url": "pdp.html"
   },
   {
     "id": "02",
     "name": "Lydia’s Thread",
     "price": 56,
     "element": "Metal",
-    "han": "金",
-    "term": "White Dew",
-    "zh": "白露",
     "n": "15",
-    "season": "Autumn",
-    "materials": "Amethyst, clear quartz & silver-tone caps",
-    "line": "Light catches in the clear quartz like dew along the edge of a leaf.",
-    "image": "images/img-07-ai-lydia-s-thread.png",
-    "real": "images/img-06.jpg",
-    "url": "pdp.html?piece=02",
-    "alt": "Amethyst and clear quartz bracelet on a carved walnut tray"
+    "image": "images/img-06.jpg",
+    "url": "pdp.html?piece=02"
   },
   {
     "id": "03",
     "name": "Ophir Light",
     "price": 62,
     "element": "Earth",
-    "han": "土",
-    "term": "Late Summer",
-    "zh": "长夏",
     "n": "12",
-    "season": "Late Summer",
-    "materials": "Golden rutilated quartz",
-    "line": "Fine strands of gold catch the light as you turn your wrist.",
-    "image": "images/img-09-ai-ophir-light.png",
-    "real": "images/img-08.jpg",
-    "url": "pdp.html?piece=03",
-    "alt": "Golden threads inside quartz beads resting on pale stone and walnut"
+    "image": "images/img-08.jpg",
+    "url": "pdp.html?piece=03"
   }
 ];
 
@@ -829,7 +866,50 @@ const elementNotes = {
   Water: 'From Beginning of Winter to Major Cold, the dark surface of still water reflects the changing light.'
 };
 const ranges = {Wood:[1,6],Fire:[7,12],Earth:[12,14],Metal:[13,18],Water:[19,24]};
-const pieceCount = count => count + (count === 1 ? ' piece' : ' pieces');
+const elementCharacters = {Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'};
+const catalog = $('.catalog');
+const sort = $('#sort');
+// Retain the original nodes so changing an almanac selection can restore any piece.
+const cards = new Map(Array.from(catalog.querySelectorAll('.product'), card => [card.dataset.id,card]));
+let matches = bracelets;
+function sortCards() {
+  const ordered = matches.slice();
+  if (sort.value === 'low') ordered.sort((a,b) => a.price - b.price);
+  if (sort.value === 'high') ordered.sort((a,b) => b.price - a.price);
+  catalog.replaceChildren(...ordered.map(item => cards.get(item.id)));
+}
+sort.addEventListener('change',sortCards);
+window.addEventListener('pageshow',sortCards);
+
+function showCollection(axis,value) {
+  let label = 'All Bracelets';
+  let note = '';
+  if (axis === 'term' && /^\d{2}$/.test(value) && calendarTerms[Number(value)-1]) {
+    const [han,english,description] = calendarTerms[Number(value)-1];
+    label = value + '/24 · ' + han + ' ' + english;
+    note = description;
+    matches = bracelets.filter(item => item.n === value);
+  } else if (axis === 'element' && Object.hasOwn(elementNotes,value)) {
+    label = value + ' · ' + elementCharacters[value];
+    note = elementNotes[value];
+    matches = bracelets.filter(item => item.element === value);
+  } else {
+    axis = 'all';
+    matches = bracelets;
+  }
+  const all = axis === 'all';
+  const count = matches.length;
+  $('#match-name').textContent = label;
+  $('#result-count').textContent = 'Showing ' + (all ? 'all ' : '') + count + (count === 1 ? ' bracelet' : ' bracelets');
+  $('.show-all').hidden = all || !count;
+  $('.no-product').hidden = count !== 0;
+  $('.results-state').textContent = count ? '' : note;
+  catalog.hidden = count === 0;
+  catalog.classList.toggle('filtered',count === 1);
+  sortCards();
+  return axis;
+}
+
 $('.series-strip').innerHTML = calendarTerms.map(([han,english], index) => {
   const number = String(index + 1).padStart(2,'0');
   return `<button class="series-slot" data-term="${number}" aria-pressed="false"
@@ -839,54 +919,25 @@ $('.series-strip').innerHTML = calendarTerms.map(([han,english], index) => {
 }).join('');
 
 function selectBy(axis, value, move=false) {
-  if (!(axis === 'element' && Object.hasOwn(ranges,value)) &&
-      !(axis === 'term' && /^\d{2}$/.test(value) && +value>=1 && +value<=24)) {
-    axis = 'all';
-    value = 'all';
-  }
+  axis = showCollection(axis,value);
   for (const key of ['element','term']) {
     const selected = key === axis ? value : 'all';
     $$(`button[data-${key}]`).forEach(button => {
       button.setAttribute('aria-pressed',String(button.dataset[key] === selected));
     });
   }
-  const all = value === 'all';
-  const matches = bracelets.filter(p => all || (axis==='term' ? p.n === value : p.element === value));
-  $$('.product').forEach(el => {el.hidden = !matches.some(p => p.id === el.dataset.id)});
-  const catalog = $('.catalog');
-  catalog.hidden = matches.length === 0;
-  catalog.classList.toggle('filtered',!all && matches.length <= 1);
-  let label = 'All Bracelets';
-  let story = '';
-  if (axis==='term') {
-    const [han,english,note] = calendarTerms[Number(value) - 1];
-    label = value + '/24 · ' + han + ' ' + english;
-    story = note;
-  } else if (axis==='element') {
-    label = value + ' · ' + ({Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'})[value];
-    story = elementNotes[value];
-  }
-  const title = $('#match-name');
-  title.textContent = label;
-  if (axis === 'term' && matches.length) {
-    const count = document.createElement('span');
-    count.className = 'position-count';
-    count.textContent = ' · ' + pieceCount(matches.length) + ' in this position';
-    title.append(count);
-  }
-  $('.match-title [data-reset]').hidden = all;
   $$('.term-row').forEach(row => {
     const number = Number(row.dataset.number);
     row.classList.toggle('selected',axis==='term' && row.dataset.number === value);
     row.classList.toggle('in-range',axis==='element' && number>=ranges[value][0] && number<=ranges[value][1]);
   });
   $('.late-bracket').classList.toggle('in-range',value==='Earth');
-  $('.results-state').textContent = story;
   if (move) revealSelection();
 }
 function revealSelection() {
   const result = $('.matches');
-  if (result.getBoundingClientRect().bottom > window.innerHeight - 24)
+  const bounds = result.getBoundingClientRect();
+  if (bounds.top < 0 || bounds.bottom > window.innerHeight - 24)
     result.scrollIntoView({block: result.clientHeight > window.innerHeight - 50 ? 'start' : 'nearest'});
 }
 function loadSelection() {
@@ -905,14 +956,9 @@ $$('button[data-element],button[data-term]').forEach(button => {
   const axis = button.hasAttribute('data-term') ? 'term' : 'element';
   button.addEventListener('click',()=>changeSelection(axis,button.dataset[axis]));
 });
-$('[data-reset]').addEventListener('click',()=>{
-  changeSelection('all','all');
-  $('.matches').scrollIntoView({block:'start'});
-  $('#match-name').focus({preventScroll:true});
-});
 window.addEventListener('popstate', loadSelection);
 loadSelection();
-if (location.search && !$('.match-title [data-reset]').hidden) {
+if (location.search && matches !== bracelets) {
   document.fonts.ready.then(revealSelection);
 }
   </script>
