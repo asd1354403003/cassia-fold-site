@@ -274,7 +274,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .folio .feature-name .mono { color:var(--clay) }
 .wood { grid-area:1/1/4/2; display:flex; flex-direction:column; border-left:2px solid var(--sage); padding-left:clamp(15px,1.6cqw,30px) }
 .wood-title { display:flex; align-items:center; justify-content:space-between; margin:2px 0 22px }
-.wood-title .mono { display:block; margin-top:10px }
 .wood .glyph { writing-mode:vertical-rl; overflow:clip; color:var(--sage); font-size:4rem }
 .wood .media { flex:1; min-height:24cqw; max-height:700px }
 /* Keep the amazonite and flower agate together in the tall crop. */
@@ -286,30 +285,24 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .fire-head { display:flex; justify-content:space-between; align-items:center; gap:8px }
 .fire .glyph { font-size:3.3rem }
 .fire-head h3 { font-style:italic }
-.fire .mono { letter-spacing:.08em }
-.fire p,.water p { font-size:.87rem; line-height:1.65 }
-.season-preview { display:grid; grid-template-columns:1fr 38%; gap:14px; align-items:center; border-top:1px solid rgb(246 242 234 / .5); padding-top:14px }
-.season-preview .media,.water .media { aspect-ratio:1; width:100% }
-.season-preview img,.water .media img { position:absolute; inset:0; object-position:58% 50% }
+.fire .media { align-self:center; width:80%; aspect-ratio:1.75 }
+.water .media { aspect-ratio:1; width:100% }
+.fire .media img,.water .media img { position:absolute; inset:0; object-position:58% 50% }
 .earth { grid-area:1/3/3/4; align-self:stretch; background:var(--earth); padding:20px 0 20px 9%; display:flex; flex-direction:column; justify-content:space-evenly; gap:16px }
 .earth-top { display:flex; align-items:center; justify-content:space-between; padding-right:9% }
 .earth h3 { font-size:2rem }
-.earth .glyph { position:absolute; left:50%; transform:translateX(-50%); font-size:2.2rem }
+.earth .glyph { font-size:2.2rem }
 .earth .media { margin-left:6%; width:94%; aspect-ratio:1.18; flex:0 0 auto; position:relative; border:6px solid var(--paper); border-right:0 }
 .earth .media img { position:absolute; inset:0 }
-.earth .feature-name { margin:0 0 12px; font-size:1.4rem }
-.earth .pair { gap:5px }
-.earth .tag { border-color:rgb(31 29 26 / .25); padding:3px 7px }
+.earth .feature-name { margin:0; font-size:1.4rem }
 .water { grid-area:2/2/3/3; display:grid; grid-template-columns:36% 1fr; align-items:center; gap:14px; padding:clamp(18px,1.6cqw,30px) 5%; border-block:4px double var(--sand) }
-.water-head { display:flex; align-items:center; justify-content:space-between; gap:4px; margin-bottom:8px }
+.water-head { display:flex; align-items:center; justify-content:space-evenly; gap:4px }
 .water .glyph { writing-mode:vertical-rl; overflow:clip; font-size:clamp(2.6rem,4cqw,4.6rem) }
 .water h3 { font-size:2.05rem }
-.water p { color:var(--muted); margin-top:12px }
 .metal { grid-area:3/2/4/4; display:grid; grid-template-columns:43fr 57fr; background:var(--ink); color:var(--linen) }
 .metal-copy { padding:clamp(22px,2.3cqw,42px); display:flex; flex-direction:column; justify-content:center; align-items:start }
 .metal .glyph { font-size:clamp(3.4rem,5cqw,5.8rem); margin-bottom:16px }
-.metal .mono { color:var(--sand) }
-.metal h3 { margin:4px 0 24px }
+.metal h3 { margin-bottom:24px }
 .metal .tag { border-color:rgb(216 207 194 / .5); padding:4px 7px }
 .metal .feature-name { font-size:1.4rem }
 .metal .feature-name .mono { color:var(--sand) }
@@ -321,8 +314,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .folio .mono { font-size:.65rem }
   .folio .feature-name { font-size:1.25rem; gap:10px }
   .water h3 { font-size:1.85rem }
-  .earth-top .mono { display:none }
-  .earth .glyph { position:static; transform:none }
   .metal { grid-template-columns:46fr 54fr }
   .hero-page p { font-size:.94rem; max-width:355px }
   .hero-page h1 { margin-block:20px }
@@ -379,12 +370,10 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .folio .mono { font-size:.69rem }
   .fire { padding:24px; gap:18px }
   .earth { width:100%; padding-left:8%; gap:17px }
-  .earth-top .mono { display:block }
-  .earth .glyph { position:absolute; transform:translateX(-50%) }
   .earth .media { min-height:100px }
   .metal { grid-template-columns:1fr; grid-template-rows:auto auto }
   .metal-copy { display:grid; grid-template-columns:auto 1fr; gap:7px 20px; align-items:center; padding:24px }
-  .metal-copy .glyph { grid-row:1/3; margin:0 }
+  .metal-copy .glyph { margin:0 }
   .metal-copy h3 { margin:0 }
   .metal-copy .pair,.metal .feature-name { grid-column:1/3 }
   .metal-copy .pair { margin-top:13px }
@@ -393,15 +382,11 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .water h3 { font-size:1.9rem }
   .water .glyph { font-size:3rem }
 }
-.water p,.season-preview p { text-wrap:balance }
 @container phone (min-width:961px) {
   .folio { grid-template-columns:36fr 31fr 33fr }
   .earth { width:100% }
-  .water p { max-width:245px }
   .fire { padding:clamp(18px,1.8cqw,32px); gap:10px }
   .water { padding-block:16px }
-  .season-preview { padding-top:11px }
-  .fire .mono,.water .mono { letter-spacing:.05em }
 }
 
 /* Center the bracelets in the square plates and calendar thumbnails. */
@@ -599,40 +584,32 @@ dialog { width:min(366px,94vw) }
     <div class="folio">
       <a class="wood" href="pdp.html">
         <div class="wood-title">
-          <div><h3>Wood</h3><span class="mono">Spring · 6 solar terms</span></div>
+          <h3>Wood</h3>
           <span class="glyph" lang="zh">木</span>
         </div>
         <div class="media"><img class="bloom" src="images/lux-sharon-s-bloom.jpg" alt="Sharon’s Bloom with flower agate, green amazonite and garnet on ivory silk"></div>
-        <div class="wood-foot"><div class="feature-name serif"><span class="mono">No. 01</span>Sharon’s Bloom</div><div class="pair"><span class="tag">Wood · <span lang="zh">木</span></span><span class="tag"><span lang="zh">谷雨</span> · Grain Rain</span></div></div>
+        <div class="wood-foot"><div class="feature-name serif"><span class="mono">No. 01</span>Sharon’s Bloom</div><div class="pair"><span class="tag">Wood · <span lang="zh">木</span></span></div></div>
       </a>
       <a class="fire" href="shop.html?element=Fire">
         <div class="fire-head"><h3>Fire</h3><span class="glyph" lang="zh">火</span></div>
-        <div class="mono">Summer · 6 solar terms &nbsp; <span lang="zh">立夏 – 大暑</span></div>
-        <div class="season-preview">
-          <p>Summer light, from Beginning of Summer to Major Heat.</p>
-          <div class="media"><img src="images/lux-fire-red.jpg" alt="Deep red crystal bracelet" loading="lazy"></div>
-        </div>
+        <div class="media"><img src="images/lux-fire-red.jpg" alt="Deep red crystal bracelet" loading="lazy"></div>
       </a>
       <a class="earth" href="pdp.html?piece=03">
-        <div class="earth-top"><h3>Earth</h3><span lang="zh" class="glyph">土</span><span class="mono">12 – 14</span></div>
+        <div class="earth-top"><h3>Earth</h3><span lang="zh" class="glyph">土</span></div>
         <div class="media"><img class="ophir" src="images/lux-ophir-light.jpg" alt="Ophir Light with golden rutilated quartz beads on ivory silk"></div>
-        <div><div class="feature-name serif"><span class="mono">No. 03</span>Ophir Light</div><div class="pair"><span class="tag"><span lang="zh">大暑</span> · Major Heat</span><span class="tag">Late Summer</span></div></div>
+        <div class="feature-name serif"><span class="mono">No. 03</span>Ophir Light</div>
       </a>
       <a class="metal" href="pdp.html?piece=02">
         <div class="metal-copy">
           <span lang="zh" class="glyph">金</span>
-          <div class="mono">Autumn · 6 solar terms</div><h3>Metal</h3>
-          <div class="pair"><span class="tag">Metal · <span lang="zh">金</span></span><span class="tag"><span lang="zh">白露</span> · White Dew</span></div><div class="feature-name serif"><span class="mono">No. 02</span>Lydia’s Thread</div>
+          <h3>Metal</h3>
+          <div class="pair"><span class="tag">Metal · <span lang="zh">金</span></span></div><div class="feature-name serif"><span class="mono">No. 02</span>Lydia’s Thread</div>
         </div>
         <div class="media"><img class="thread" src="images/lux-lydia-s-thread.jpg" alt="Lydia’s Thread with violet amethyst, clear quartz and silver-tone caps on ivory silk"></div>
       </a>
       <a class="water" href="shop.html?element=Water">
         <div class="media"><img src="images/lux-water-aquamarine.jpg" alt="Pale aquamarine bracelet" loading="lazy"></div>
-        <div>
-          <div class="water-head"><h3>Water</h3><span lang="zh" class="glyph">水</span></div>
-          <div class="mono">Winter · 6 solar terms &nbsp; <span lang="zh">立冬 – 大寒</span></div>
-          <p>Still water and winter light, from Beginning of Winter to Major Cold.</p>
-        </div>
+        <div class="water-head"><h3>Water</h3><span lang="zh" class="glyph">水</span></div>
       </a>
     </div>
   </section>
