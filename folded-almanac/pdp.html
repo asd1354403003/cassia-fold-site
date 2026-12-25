@@ -128,7 +128,7 @@ summary::after { content:""; display:block; width:14px; height:14px; flex:none; 
 details[open] summary::after { background-size:100% 1px,0 0 }
 details p { padding:0 18px 20px 0; font-size:.94rem; color:var(--muted) }
 .bag-item { display:grid; grid-template-columns:96px 1fr auto; gap:16px; padding-block:22px; border-top:1px solid var(--sand) }
-.bag-item img { height:100%; max-height:132px }
+.bag-item img { align-self:start; aspect-ratio:1; object-position:55% 50% }
 .bag-item h3 { font-size:1.32rem }
 .bag-item .mono { display:block; margin:8px 0 }
 .qty { display:flex; align-items:center; gap:14px; font-size:.87rem }
@@ -182,22 +182,23 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .thumb { padding:4px; border:1px solid transparent; width:100% }
 .thumb[aria-pressed=true] { border-color:var(--ink) }
 .thumb:hover { border-color:var(--clay) }
-.thumb>span { display:block; aspect-ratio:4/5; overflow:hidden }
+.thumb>span { display:block; aspect-ratio:1; overflow:hidden }
 .thumb img { height:100% }
-.studio { object-position:54.5% 50% }
-.sunlight { object-position:77.5% 50% }
-.daylight { object-position:48% 74%; scale:1.87; translate:4% -7% }
-.gallery[data-piece="02"] .daylight { object-position:50% 83%; scale:1.16; translate:7% -8% }
-.gallery[data-piece="03"] .daylight { object-position:50% 31%; scale:1.26; translate:6% 5% }
-.main-plate { width:100%; display:block; aspect-ratio:4/5; overflow:hidden; position:relative; cursor:zoom-in; background:var(--vellum) }
+.gallery img,#lightbox img,.note-photo img { object-position:56% 50% }
+/* Each detail view frames a different cluster of beads in the same studio image. */
+.bead-detail { transform:scale(2.15); transform-origin:100% 12% }
+body[data-piece="02"] .bead-detail { transform-origin:6% 10% }
+body[data-piece="03"] .bead-detail { transform-origin:90% 72% }
+.main-plate { width:100%; display:block; aspect-ratio:1; overflow:hidden; position:relative; cursor:zoom-in; background:var(--vellum) }
 .main-plate img { height:100%; position:absolute; inset:0 }
 .plate-foot { display:flex; align-items:center; justify-content:space-between; padding-top:13px; color:var(--muted); font-size:.71rem }
 .plate-foot .mono { font-size:.69rem }
 .plate-foot .enlarge { display:flex; align-items:center; gap:8px; font-size:.78rem }
 #lightbox { background:var(--paper); width:fit-content; max-width:96vw; max-height:96dvh; margin:auto }
-#lightbox .panel { padding:0 }
+#lightbox .panel { padding:0; overflow:hidden }
 #lightbox .close { background:var(--paper); z-index:1 }
 #lightbox img { max-width:96vw; max-height:92dvh; width:auto; object-fit:contain }
+#lightbox img.bead-detail { width:min(96vw,92dvh); aspect-ratio:1; object-fit:cover }
 .breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:12px; color:var(--clay); letter-spacing:.12em; font-size:.71rem }
 .breadcrumb a:hover { text-decoration:underline; text-underline-offset:4px }
 .breadcrumb .sep { color:var(--sand) }
@@ -234,9 +235,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .open-note { width:92%; display:grid; grid-template-columns:1fr 1fr; margin:auto; border:1px solid var(--sand); background:var(--paper); box-shadow:0 2px 0 var(--linen), 0 3px 0 var(--sand),0 9px 18px rgb(31 29 26 / .045) }
 .note-photo { position:relative; display:flex; flex-direction:column; padding:clamp(24px,3.3vw,56px); background:linear-gradient(to left,rgb(216 207 194 / .34),transparent 6%) }
 .note-photo .media { flex:1; min-height:320px }
-.note-photo img { position:absolute; inset:0; object-position:48% 70%; scale:1.85; translate:3% -5% }
-.note-photo[data-piece="02"] img { object-position:43% 80%; scale:1.34; translate:6% -5% }
-.note-photo[data-piece="03"] img { object-position:44% 32%; scale:1.4; translate:6% 4% }
+.note-photo img { position:absolute; inset:0 }
 .note-photo figcaption { display:flex; justify-content:space-between; gap:10px; margin-top:16px; color:var(--muted); font-size:.7rem }
 .note-text { border-left:1px solid var(--sand); padding:clamp(32px,4vw,74px); align-content:center }
 .note-text .seal { width:76px; margin:0 0 26px }
@@ -343,17 +342,16 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   <main>
     <section class="detail wrap" aria-label="Bracelet details">
       <div class="gallery">
-        <div class="rail" role="group" aria-label="Product photographs">
-          <button class="thumb" data-view="Daylight" aria-pressed="true" aria-label="View daylight photograph"><span><img class="daylight" src="images/img-04.jpg" alt="Sharon’s Bloom in a hand in daylight"></span></button>
-          <button class="thumb" data-view="Sunlight" aria-pressed="false" aria-label="View sunlight photograph"><span><img class="sunlight" src="images/hero-sharon.png" alt="Sharon’s Bloom held in direct sunlight"></span></button>
-          <button class="thumb" data-view="Studio" aria-pressed="false" aria-label="View studio photograph"><span><img class="studio" src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></span></button>
+        <div class="rail" role="group" aria-label="Product views">
+          <button class="thumb" data-view="Studio" aria-pressed="true" aria-label="View full bracelet"><span><img class="studio" src="images/img-05-ai-sharon-s-bloom.png" alt=""></span></button>
+          <button class="thumb" data-view="Bead detail" aria-pressed="false" aria-label="View bead detail"><span><img class="bead-detail" src="images/img-05-ai-sharon-s-bloom.png" alt=""></span></button>
         </div>
         <figure>
-          <button class="main-plate" data-panel="lightbox" aria-label="Enlarge photograph">
-            <img class="daylight" src="images/img-04.jpg" alt="Sharon’s Bloom in a hand in daylight" fetchpriority="high">
+          <button class="main-plate" data-panel="lightbox" aria-label="Enlarge image">
+            <img class="studio" src="images/img-05-ai-sharon-s-bloom.png" alt="Sharon’s Bloom with flower agate, green amazonite and garnet on linen and pale stone" fetchpriority="high">
           </button>
           <figcaption class="plate-foot">
-            <span class="mono" id="plate-index" aria-live="polite">01 / 03 &nbsp; · &nbsp; Daylight</span>
+            <span class="mono" id="plate-index" aria-live="polite">01 / 02 &nbsp; · &nbsp; Studio</span>
             <button class="enlarge link" data-panel="lightbox">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5.3"/><path d="M10.4 10.4L15.2 15.2M6.5 3.5v6M3.5 6.5h6"/></svg>Enlarge
             </button>
@@ -372,9 +370,9 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         <table class="specs" aria-label="24 Solar Terms Series details">
           <tbody>
             <tr><th class="label" scope="row">Element</th>
-              <td><a class="element-spec" href="almanac.html?element=Wood">Wood · <span lang="zh">木</span></a></td></tr>
+              <td><a class="element-spec" href="shop.html?element=Wood">Wood · <span lang="zh">木</span></a></td></tr>
             <tr><th class="label" scope="row">Solar Term</th>
-              <td><a class="term-spec" href="almanac.html?term=06"><span class="mono">06/24 · </span><span lang="zh">谷雨</span> Grain Rain <span class="subtle">(Late Spring)</span></a></td></tr>
+              <td><a class="term-spec" href="shop.html?term=06"><span class="mono">06/24 · </span><span lang="zh">谷雨</span> Grain Rain <span class="subtle">(Late Spring)</span></a></td></tr>
           </tbody>
         </table>
         <a class="series-link" href="almanac.html">Part of the 24 Solar Terms Series</a>
@@ -400,8 +398,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </header>
       <div class="open-note">
         <figure class="note-photo">
-          <div class="media"><img src="images/img-04.jpg" alt="Sharon’s Bloom in the palm of a hand in daylight"></div>
-          <figcaption class="mono"><span>No. 01 · Sharon’s Bloom</span><span>Daylight</span></figcaption>
+          <div class="media"><img src="images/img-05-ai-sharon-s-bloom.png" alt="Sharon’s Bloom with flower agate, green amazonite and garnet on linen and pale stone"></div>
+          <figcaption class="mono"><span>No. 01 · Sharon’s Bloom</span><span>Studio</span></figcaption>
         </figure>
         <div class="note-text shine">
           <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg>
@@ -416,9 +414,9 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         </div>
       </div>
     </section>
-    <dialog id="lightbox" aria-label="Enlarged photograph">
-      <div class="panel"><button class="close" data-close aria-label="Close photograph"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg></button>
-      <img src="images/img-04.jpg" alt="Sharon’s Bloom in a hand in daylight"></div>
+    <dialog id="lightbox" aria-label="Enlarged image">
+      <div class="panel"><button class="close" data-close aria-label="Close image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg></button>
+      <img src="images/img-05-ai-sharon-s-bloom.png" alt="Sharon’s Bloom with flower agate, green amazonite and garnet on linen and pale stone"></div>
     </dialog>
   </main>
   <footer>
@@ -460,7 +458,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </button>
       <span class="eyebrow">Cassia Fold</span><h2 id="faq-title">Frequently asked questions</h2>
       <details><summary>How do I find my size?</summary><p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in centimeters. If you’re between sizes, choose the larger one for a looser fit.</p></details>
-<details><summary>Will the stones look exactly like the photo?</summary><p>Natural stone varies in color, pattern and translucency. Look through the gallery to see the beads in different light.</p></details>
+<details><summary>Will the stones look exactly like the image?</summary><p>Our studio images are AI-generated. Natural stones vary in color, pattern and translucency.</p></details>
 <details><summary>What comes in the box?</summary><p>Each bracelet comes with a folded linen card bearing a letterpress note about its element and season.</p></details>
 <details><summary>How do shipping and returns work?</summary><p>US shipping is free on orders of $75 or more. Returns and exchanges are available within 30 days. We offer complimentary restringing for the first 90 days.</p></details>
     </div>
@@ -499,11 +497,9 @@ const bracelets = [
     "n": "06",
     "season": "Late Spring",
     "materials": "Flower agate, amazonite & garnet",
-    "image": "images/img-04.jpg",
+    "image": "images/img-05-ai-sharon-s-bloom.png",
     "url": "pdp.html",
-    "alt": "Sharon’s Bloom with flower agate, green amazonite and garnet in a palm in daylight",
-    "studio": "images/img-05-ai-sharon-s-bloom.png",
-    "studioAlt": "Flower agate, green amazonite and garnet beads on linen and travertine"
+    "alt": "Sharon’s Bloom with flower agate, green amazonite and garnet on linen and pale stone"
   },
   {
     "id": "02",
@@ -516,11 +512,9 @@ const bracelets = [
     "n": "15",
     "season": "Autumn",
     "materials": "Amethyst, clear quartz & silver-tone caps",
-    "image": "images/img-06.jpg",
+    "image": "images/img-07-ai-lydia-s-thread.png",
     "url": "pdp.html?piece=02",
-    "alt": "Lydia’s Thread with violet amethyst and clear quartz on a carved wooden tray beside quartz points",
-    "studio": "images/img-07-ai-lydia-s-thread.png",
-    "studioAlt": "Amethyst and clear quartz bracelet on a carved walnut tray",
+    "alt": "Lydia’s Thread with violet amethyst, clear quartz and silver-tone caps on walnut and linen",
     "story": "White Dew marks the cooler mornings of early autumn. Autumn is a time of gathering in. In the Five Elements, it belongs to Metal. Beside deep violet amethyst, a thread of light in clear quartz looks like dew on the edge of a leaf. The fine edges of the silver-tone caps echo Metal’s clean lines.",
     "meaning": "Lydia’s Thread captures the clear, quiet light of early autumn. Give it as a thank-you to someone who always finds room for one more at the table."
   },
@@ -535,11 +529,9 @@ const bracelets = [
     "n": "12",
     "season": "Late Summer",
     "materials": "Golden rutilated quartz",
-    "image": "images/img-08.jpg",
+    "image": "images/img-09-ai-ophir-light.png",
     "url": "pdp.html?piece=03",
-    "alt": "Ophir Light with golden rutilated quartz beads on a wooden tray",
-    "studio": "images/img-09-ai-ophir-light.png",
-    "studioAlt": "Golden threads inside quartz beads resting on pale stone and walnut",
+    "alt": "Ophir Light with golden rutilated quartz beads on pale stone and walnut",
     "story": "Major Heat opens Late Summer. In the Five Elements, this season belongs to Earth, whose color is yellow. Fine golden strands of rutile run through the large quartz beads like ripe grain in late-summer light. As you turn your wrist, the light shifts from bead to bead. The gold stays constant, a reminder of Earth’s steadiness.",
     "meaning": "Ophir Light recalls the gold of late summer at harvest time. For a graduation gift, tuck in a note about a moment when the graduate made you proud."
   }
@@ -609,15 +601,15 @@ window.addEventListener('storage',readBag);
 
 const piece = pieceById(new URLSearchParams(location.search).get('piece')) || bracelets[0];
 const han = value => '<span lang="zh">' + value + '</span>';
-$('.gallery').dataset.piece = $('.note-photo').dataset.piece = piece.id;
+document.body.dataset.piece = piece.id;
 if (piece.id !== '01') {
   const term = han(piece.zh) + ' ' + piece.term;
   const season = piece.id === '03' ? han('长夏') + ' Late Summer' : piece.season;
   document.title = piece.name + ' · Cassia Fold';
   $('.element-link').href = 'shop.html?element=' + piece.element;
   $('.term-link').href = 'shop.html?term=' + piece.n;
-  $('.element-spec').href = 'almanac.html?element=' + piece.element;
-  $('.term-spec').href = 'almanac.html?term=' + piece.n;
+  $('.element-spec').href = 'shop.html?element=' + piece.element;
+  $('.term-spec').href = 'shop.html?term=' + piece.n;
   $('.element-link').innerHTML = piece.element + ' ' + han(piece.han);
   $('.term-link').innerHTML = term;
   $('.detail-title').textContent = piece.name;
@@ -630,11 +622,6 @@ if (piece.id !== '01') {
   $('.care details p').textContent = piece.id === '02'
     ? 'Amethyst and clear quartz with silver-tone caps. Metal is the element of autumn. The line of light through the quartz recalls White Dew.'
     : 'Golden rutilated quartz. Fine strands of rutile give each bead a different pattern. The color of ripe grain recalls Earth and Late Summer.';
-  $('.thumb .sunlight').closest('button').remove();
-  $('.thumb .studio').src = piece.studio;
-  $('.thumb .studio').alt = piece.studioAlt;
-  $('.thumb .daylight').src = $('.note-photo img').src = piece.image;
-  $('.thumb .daylight').alt = $('.note-photo img').alt = piece.alt;
   $('.note-photo figcaption span').textContent = 'No. ' + piece.id + ' · ' + piece.name;
   $('.note-text > .eyebrow').innerHTML = piece.n + '/24 · ' + han(piece.zh) + ' · ' + piece.element + ' ' + han(piece.han);
   $('.note-text h3').textContent = 'Why ' + piece.element + ' and ' + piece.term;
@@ -642,18 +629,21 @@ if (piece.id !== '01') {
   $('.meaning p').textContent = piece.meaning;
 }
 const thumbs = $$('.thumb');
-function showPhoto(index) {
-  thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed',String(index===i)));
-  const photo = $('img',thumbs[index]);
-  for (const img of [$('.main-plate img'), $('#lightbox img')]) {
-    img.src = photo.getAttribute('src');
-    img.alt = photo.alt;
-  }
-  $('.main-plate img').className = photo.className;
-  $('#plate-index').textContent = `0${index+1} / 0${thumbs.length}  ·  ${thumbs[index].dataset.view}`;
+for (const img of $$('.gallery img, .note-photo img, #lightbox img')) {
+  img.src = piece.image;
+  if (!img.closest('.thumb')) img.alt = piece.alt;
 }
-thumbs.forEach((thumb,i) => thumb.addEventListener('click',()=>showPhoto(i)));
-showPhoto(0);
+function showView(index) {
+  thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed',String(index===i)));
+  const view = thumbs[index];
+  for (const img of [$('.main-plate img'), $('#lightbox img')]) {
+    img.className = $('img',view).className;
+    img.alt = index === 0 ? piece.alt : 'Bead detail of ' + piece.name;
+  }
+  $('#plate-index').textContent = `0${index+1} / 0${thumbs.length}  ·  ${view.dataset.view}`;
+}
+thumbs.forEach((thumb,i) => thumb.addEventListener('click',()=>showView(i)));
+showView(0);
 $('#purchase').addEventListener('submit',event => {
   event.preventDefault();
   const size = Number(new FormData(event.currentTarget).get('wrist'));

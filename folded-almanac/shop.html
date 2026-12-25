@@ -127,7 +127,7 @@ summary::after { content:""; display:block; width:14px; height:14px; flex:none; 
 details[open] summary::after { background-size:100% 1px,0 0 }
 details p { padding:0 18px 20px 0; font-size:.94rem; color:var(--muted) }
 .bag-item { display:grid; grid-template-columns:96px 1fr auto; gap:16px; padding-block:22px; border-top:1px solid var(--sand) }
-.bag-item img { height:100%; max-height:132px }
+.bag-item img { align-self:start; aspect-ratio:1; object-position:55% 50% }
 .bag-item h3 { font-size:1.32rem }
 .bag-item .mono { display:block; margin:8px 0 }
 .qty { display:flex; align-items:center; gap:14px; font-size:.87rem }
@@ -174,12 +174,10 @@ h1,h2 { font-variation-settings:"opsz" 14 }
 h3,.wordmark { font-variation-settings:"opsz" 11 }
 .serif,.colophon p { font-variation-settings:"opsz" 9 }
 
-/* Frame the bracelets in their original portrait photos. */
-.media .bloom { object-position:48% 72%; scale:1.92; translate:4% 0 }
-.media .thread { object-position:50% 83%; scale:1.15; translate:7% 0 }
-.media .ophir { object-position:50% 31%; scale:1.26; translate:6% 0 }
+/* Center the bracelets in the square plates and calendar thumbnails. */
+.media .bloom,.media .ophir { object-position:56% 50% }
 
-/* Each row keeps the photographs, captions and two parts of the note aligned. */
+/* Each row keeps the images, captions and two parts of the note aligned. */
 .catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap) }
 .product,.product a { display:grid; grid-row:span 4; grid-template-columns:minmax(0,1fr); grid-template-rows:subgrid; min-width:0 }
 .product .media { aspect-ratio:1; width:100% }
@@ -220,8 +218,11 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .sort-field select { appearance:none; font:inherit; font-size:.94rem; background:transparent; color:var(--ink); cursor:pointer; border:none; padding:10px 25px 10px 0 }
 .sort-field::after { content:""; position:absolute; right:4px; top:calc(50% - 6px); width:7px; height:7px; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg); pointer-events:none }
 .sort-field select:focus-visible { outline:2px solid var(--clay); outline-offset:3px }
-.no-product { text-align:center; padding:clamp(32px,5vw,76px) 0; background:var(--paper) }
-.results-state { max-width:min(52ch,86%); margin:0 auto 24px; text-wrap:balance; line-height:1.75 }
+.series-preview { display:grid; grid-template-columns:54% 1fr; background:var(--paper); align-items:center; border-block:1px solid var(--sand) }
+.series-preview .media { width:100%; aspect-ratio:4/3 }
+.series-preview img { position:absolute; inset:0 }
+.series-preview figcaption { padding:clamp(28px,4vw,66px); text-align:center }
+.results-state { max-width:40ch; margin:0 auto 24px; text-wrap:balance; line-height:1.75 }
 .catalog.filtered { display:block }
 .filtered .product { display:block; grid-row:auto }
 .filtered .product a { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto 1fr; column-gap:clamp(36px,5vw,82px); align-content:start; align-items:start }
@@ -229,7 +230,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .filtered .product-info { padding-top:0 }
 .filtered .product-title :is(h2,h3) { font-size:clamp(2rem,3.15vw,3.65rem) }
 @media(max-width:930px) {
-  .catalog.filtered { max-width:540px; margin-inline:auto }
+  .catalog.filtered,.series-preview { max-width:540px; margin-inline:auto }
+  .series-preview { grid-template-columns:1fr }
   .filtered .product a { display:block }
   .filtered .product-info { padding-top:18px }
 }
@@ -321,15 +323,18 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         </select>
       </div>
     </div>
-    <div class="no-product" hidden>
-      <p class="results-state"></p>
-      <a href="shop.html" class="text-link">See all bracelets</a>
-    </div>
+    <figure class="series-preview" hidden>
+      <div class="media"></div>
+      <figcaption>
+        <p class="results-state"></p>
+        <a href="shop.html" class="text-link">See all bracelets</a>
+      </figcaption>
+    </figure>
     <div class="catalog">
       <article class="product" data-id="01">
         <a href="pdp.html" aria-labelledby="name-01 price-01">
           <div class="media">
-            <img class="bloom" src="images/img-04.jpg" alt="Sharon’s Bloom with flower agate, green amazonite and garnet in a palm in daylight">
+            <img class="bloom" src="images/img-05-ai-sharon-s-bloom.png" alt="Sharon’s Bloom with flower agate, green amazonite and garnet on linen and pale stone">
             <span class="tag">Wood · <span lang="zh">木</span></span>
           </div>
           <div class="product-info">
@@ -351,7 +356,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       <article class="product" data-id="02">
         <a href="pdp.html?piece=02" aria-labelledby="name-02 price-02">
           <div class="media">
-            <img class="thread" src="images/img-06.jpg" alt="Lydia’s Thread with violet amethyst and clear quartz on a carved wooden tray beside quartz points">
+            <img class="thread" src="images/img-07-ai-lydia-s-thread.png" alt="Lydia’s Thread with violet amethyst, clear quartz and silver-tone caps on walnut and linen">
             <span class="tag">Metal · <span lang="zh">金</span></span>
           </div>
           <div class="product-info">
@@ -373,7 +378,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       <article class="product" data-id="03">
         <a href="pdp.html?piece=03" aria-labelledby="name-03 price-03">
           <div class="media">
-            <img class="ophir" src="images/img-08.jpg" alt="Ophir Light with golden rutilated quartz beads on a wooden tray">
+            <img class="ophir" src="images/img-09-ai-ophir-light.png" alt="Ophir Light with golden rutilated quartz beads on pale stone and walnut">
             <span class="tag">Earth · <span lang="zh">土</span></span>
           </div>
           <div class="product-info">
@@ -433,7 +438,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </button>
       <span class="eyebrow">Cassia Fold</span><h2 id="faq-title">Frequently asked questions</h2>
       <details><summary>How do I find my size?</summary><p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in centimeters. If you’re between sizes, choose the larger one for a looser fit.</p></details>
-<details><summary>Will the stones look exactly like the photo?</summary><p>Natural stone varies in color, pattern and translucency. Look through the gallery to see the beads in different light.</p></details>
+<details><summary>Will the stones look exactly like the image?</summary><p>Our studio images are AI-generated. Natural stones vary in color, pattern and translucency.</p></details>
 <details><summary>What comes in the box?</summary><p>Each bracelet comes with a folded linen card bearing a letterpress note about its element and season.</p></details>
 <details><summary>How do shipping and returns work?</summary><p>US shipping is free on orders of $75 or more. Returns and exchanges are available within 30 days. We offer complimentary restringing for the first 90 days.</p></details>
     </div>
@@ -467,7 +472,7 @@ const bracelets = [
     "price": 52,
     "element": "Wood",
     "n": "06",
-    "image": "images/img-04.jpg",
+    "image": "images/img-05-ai-sharon-s-bloom.png",
     "url": "pdp.html"
   },
   {
@@ -476,7 +481,7 @@ const bracelets = [
     "price": 56,
     "element": "Metal",
     "n": "15",
-    "image": "images/img-06.jpg",
+    "image": "images/img-07-ai-lydia-s-thread.png",
     "url": "pdp.html?piece=02"
   },
   {
@@ -485,7 +490,7 @@ const bracelets = [
     "price": 62,
     "element": "Earth",
     "n": "12",
-    "image": "images/img-08.jpg",
+    "image": "images/img-09-ai-ophir-light.png",
     "url": "pdp.html?piece=03"
   }
 ];
@@ -681,9 +686,26 @@ const elementNotes = {
   Water: 'From Beginning of Winter to Major Cold, the dark surface of still water reflects the changing light.'
 };
 const elementCharacters = {Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'};
+// Seasonal illustrations have no catalog IDs or prices.
+const seriesImages = [
+  { terms: ['01', '03'], src: 'images/ai-wood-green.jpg', alt: 'Green crystal bracelet' },
+  { terms: ['02', '04'], src: 'images/ai-wood-spring.jpg', alt: 'Pale green and blush pink crystal bracelet' },
+  { terms: ['05', '08'], src: 'images/ai-fire-pink.jpg', alt: 'Pale pink crystal bracelet' },
+  { terms: ['07', '09'], src: 'images/ai-fire-amber.jpg', alt: 'Amber-orange crystal bracelet' },
+  { terms: ['10', '11'], element: 'Fire', src: 'images/ai-fire-red.jpg', alt: 'Deep red crystal bracelet' },
+  { terms: ['13'], src: 'images/ai-earth-yellow.jpg', alt: 'Golden yellow crystal bracelet' },
+  { terms: ['14'], src: 'images/ai-earth-smoky.jpg', alt: 'Smoky brown crystal bracelet' },
+  { terms: ['16'], src: 'images/ai-metal-clear.jpg', alt: 'Clear and white crystal bracelet' },
+  { terms: ['17'], src: 'images/ai-metal-lavender.jpg', alt: 'Pale lavender crystal bracelet' },
+  { terms: ['18'], src: 'images/ai-metal-amethyst.jpg', alt: 'Deep purple amethyst bracelet' },
+  { terms: ['19'], element: 'Water', src: 'images/ai-water-aquamarine.jpg', alt: 'Pale aquamarine bracelet' },
+  { terms: ['20', '21'], src: 'images/ai-water-white.jpg', alt: 'Milky white crystal bracelet' },
+  { terms: ['22', '24'], src: 'images/ai-water-black.jpg', alt: 'Black crystal bracelet' },
+  { terms: ['23'], src: 'images/ai-water-blue.jpg', alt: 'Deep and pale blue crystal bracelet' }
+];
+
 const catalog = $('.catalog');
 const sort = $('#sort');
-// Retain the original nodes so changing an almanac selection can restore any piece.
 const cards = new Map(Array.from(catalog.querySelectorAll('.product'), card => [card.dataset.id,card]));
 let matches = bracelets;
 function sortCards() {
@@ -714,14 +736,25 @@ function showCollection(axis,value) {
   const all = axis === 'all';
   const count = matches.length;
   $('#match-name').textContent = label;
-  $('#result-count').textContent = 'Showing ' + (all ? 'all ' : '') + count + (count === 1 ? ' bracelet' : ' bracelets');
+  $('#result-count').textContent = count
+    ? 'Showing ' + (all ? 'all ' : '') + count + (count === 1 ? ' bracelet' : ' bracelets')
+    : label;
+  $('.collection-bar').hidden = !count;
   $('.show-all').hidden = all || !count;
-  $('.no-product').hidden = count !== 0;
-  $('.results-state').textContent = count ? '' : note;
+  const preview = $('.series-preview');
+  preview.hidden = count !== 0;
+  if (!count) {
+    const series = seriesImages.find(item =>
+      axis === 'term' ? item.terms.includes(value) : item.element === value);
+    const image = new Image();
+    image.src = series.src;
+    image.alt = series.alt;
+    $('.media',preview).replaceChildren(image);
+    $('.results-state',preview).textContent = note;
+  }
   catalog.hidden = count === 0;
   catalog.classList.toggle('filtered',count === 1);
   sortCards();
-  return axis;
 }
 
 const params = new URLSearchParams(location.search);
