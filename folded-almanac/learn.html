@@ -270,6 +270,15 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 @media (max-width:900px) { .term-learn-grid { grid-template-columns:1fr 1fr; } }
 @media (max-width:620px) { .term-learn-grid, .element-guide { grid-template-columns:1fr; } }
 
+
+.element-intro { max-width:46rem; margin:0 auto 42px; text-align:center; }
+.element-intro h2 { font-size:clamp(2rem,3vw,3rem); margin-bottom:14px; }
+.element-intro p { margin:0 0 12px; }
+.term-item { margin:0 0 16px; }
+.term-item h4 { font-size:1.15rem; margin:0 0 4px; font-weight:500; }
+.term-item p { margin:0; color:inherit; }
+.late-summer-note { margin-top:28px; text-align:center; }
+
 </style>
 </head>
 <body>
@@ -363,7 +372,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="learn-links">Learn</button>
           <div class="nav-panel" id="learn-links" hidden>
             <a href="learn.html">The Five Elements</a>
-            <a href="almanac.html">The 24 Solar Terms</a>
+            <a href="learn.html#solar-terms">The 24 Solar Terms</a>
           </div>
         </div>
       </div>
@@ -378,79 +387,159 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   <main class="guide wrap">
     <header class="guide-intro">
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg>
-      <h1>The Five Elements</h1>
-      <p>In Chinese tradition, the Five Elements describe the seasons and the turning of the year. At Cassia Fold, we draw our seasonal colors from Wood, Fire, Earth, Metal and Water, along with the 24 solar terms.</p>
+      <h1>Learn</h1>
+      <p>Two ideas sit behind Cassia Fold. The Five Elements describe how the year changes. The 24 solar terms divide that year into shorter seasons, each with its own meaning.</p>
     </header>
+
+    <section class="element-intro" aria-label="What the Five Elements are">
+      <h2>What are the Five Elements?</h2>
+      <p>The Five Elements, called Wu Xing in Chinese, are Wood, Fire, Earth, Metal and Water. They are not only materials. They are five ways of describing change: growing, warming, ripening, gathering in, and resting.</p>
+      <p>In this tradition, each element belongs to a season and is linked with a color. Wood belongs to spring and green. Fire belongs to summer and red. Earth belongs to late summer and yellow. Metal belongs to autumn and white. Water belongs to winter and deep blue or black.</p>
+    </section>
     <div class="element-guide">
       <section class="guide-entry" style="--accent:#526B52">
         <h2>Wood <span lang="zh">木</span></h2>
-        <div class="eyebrow">Spring</div>
-        <p>Wood is the fresh green of spring growth, when the first leaves unfold. It belongs to the opening of the year, from Beginning of Spring through Grain Rain.</p>
+        <div class="eyebrow">Spring · Green</div>
+        <p>Wood is growth. It is the season when plants push upward and leaves unfold. Its color is green, the color of new shoots.</p>
       </section>
       <section class="guide-entry" style="--accent:#8C3D32">
         <h2>Fire <span lang="zh">火</span></h2>
-        <div class="eyebrow">Summer</div>
-        <p>Fire takes its red from the warmth of summer, like the last light on a garden wall. It belongs to summer, from Beginning of Summer through Major Heat.</p>
+        <div class="eyebrow">Summer · Red</div>
+        <p>Fire is warmth and fullness. It is the height of summer, when light and heat are strongest. Its color is red.</p>
       </section>
       <section class="guide-entry" style="--accent:#895C22">
         <h2>Earth <span lang="zh">土</span></h2>
-        <div class="eyebrow">Late summer</div>
-        <p>Earth marks the transition between seasons. Its yellow and warm ochre recall ripe grain in late summer, the stretch from Major Heat through End of Heat.</p>
+        <div class="eyebrow">Late summer · Yellow</div>
+        <p>Earth is the center and the turning point between seasons. In late summer it is linked with ripeness and harvest. Its color is yellow, like ripe grain.</p>
       </section>
       <section class="guide-entry" style="--accent:#69645C">
         <h2>Metal <span lang="zh">金</span></h2>
-        <div class="eyebrow">Autumn</div>
-        <p>Metal reflects the clarity of autumn light in white and pale tones. It belongs to autumn, from Beginning of Autumn through Frost’s Descent.</p>
+        <div class="eyebrow">Autumn · White</div>
+        <p>Metal is gathering in. Autumn clears the air and draws the year inward. Its colors are white and pale, like clear autumn light.</p>
       </section>
       <section class="guide-entry" style="--accent:#314860">
         <h2>Water <span lang="zh">水</span></h2>
-        <div class="eyebrow">Winter</div>
-        <p>Water brings the stillness of winter to mind in shades of deep blue and black. It belongs to winter, from Beginning of Winter through Major Cold.</p>
+        <div class="eyebrow">Winter · Deep blue and black</div>
+        <p>Water is stillness and rest. Winter stores what the year has grown, before spring begins again. Its colors are deep blue and black.</p>
       </section>
     </div>
-    <section class="term-learn" aria-label="The 24 Solar Terms">
+
+    <section class="term-learn" id="solar-terms" aria-label="The 24 Solar Terms">
       <header class="learn-heading">
-        <h2>The 24 Solar Terms</h2>
-        <p>The solar terms divide the year into twenty-four short seasons. Each one marks a change in light, weather, or the growth of plants.</p>
+        <h2>What do the 24 solar terms mean?</h2>
+        <p>The 24 solar terms are a traditional Chinese calendar of the seasons. The year is divided into twenty-four parts, about fifteen days each. Each term names a change in sunlight, temperature, rain, or the growth of plants.</p>
       </header>
       <div class="term-learn-grid">
-        <section>
-          <h3>Spring <span class="mono">Wood · <span lang="zh">木</span></span></h3>
-          <p><span class="mono">01</span> <span lang="zh">立春</span> Beginning of Spring</p>
-          <p><span class="mono">02</span> <span lang="zh">雨水</span> Rain Water</p>
-          <p><span class="mono">03</span> <span lang="zh">惊蛰</span> Awakening of Insects</p>
-          <p><span class="mono">04</span> <span lang="zh">春分</span> Spring Equinox</p>
-          <p><span class="mono">05</span> <span lang="zh">清明</span> Pure Brightness</p>
-          <p><span class="mono">06</span> <span lang="zh">谷雨</span> Grain Rain</p>
+        <section class="term-season">
+          <h3>Spring <span class="mono">Wood · <span lang='zh'>木</span></span></h3>
+          <article class="term-item">
+            <h4><span class="mono">01</span> <span lang="zh">立春</span> Beginning of Spring</h4>
+            <p>The start of spring. The cold begins to loosen, and the first signs of new growth appear.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">02</span> <span lang="zh">雨水</span> Rain Water</h4>
+            <p>Rainfall increases and ice begins to melt. The air turns damper, and the soil softens.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">03</span> <span lang="zh">惊蛰</span> Awakening of Insects</h4>
+            <p>The first spring thunder is said to wake insects that have been still through winter.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">04</span> <span lang="zh">春分</span> Spring Equinox</h4>
+            <p>Day and night are nearly equal. This is the middle of spring.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">05</span> <span lang="zh">清明</span> Pure Brightness</h4>
+            <p>The weather turns clear and bright. Plants grow quickly, and the season feels fresh.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">06</span> <span lang="zh">谷雨</span> Grain Rain</h4>
+            <p>The last solar term of spring. Rain at this time helps grain and other crops grow.</p>
+          </article>
         </section>
-        <section>
-          <h3>Summer <span class="mono">Fire · <span lang="zh">火</span></span></h3>
-          <p><span class="mono">07</span> <span lang="zh">立夏</span> Beginning of Summer</p>
-          <p><span class="mono">08</span> <span lang="zh">小满</span> Grain Buds</p>
-          <p><span class="mono">09</span> <span lang="zh">芒种</span> Grain in Ear</p>
-          <p><span class="mono">10</span> <span lang="zh">夏至</span> Summer Solstice</p>
-          <p><span class="mono">11</span> <span lang="zh">小暑</span> Minor Heat</p>
-          <p><span class="mono">12</span> <span lang="zh">大暑</span> Major Heat</p>
+        <section class="term-season">
+          <h3>Summer <span class="mono">Fire · <span lang='zh'>火</span></span></h3>
+          <article class="term-item">
+            <h4><span class="mono">07</span> <span lang="zh">立夏</span> Beginning of Summer</h4>
+            <p>Summer begins. Days grow longer, and the weather turns warmer.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">08</span> <span lang="zh">小满</span> Grain Buds</h4>
+            <p>Grains begin to fill out, but they are not yet ripe.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">09</span> <span lang="zh">芒种</span> Grain in Ear</h4>
+            <p>Named for grain that has awns, the fine bristles on the ear. It is a busy time of planting and harvest.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">10</span> <span lang="zh">夏至</span> Summer Solstice</h4>
+            <p>The longest day of the year. Sunlight is at its strongest.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">11</span> <span lang="zh">小暑</span> Minor Heat</h4>
+            <p>The heat begins in earnest, though it has not yet reached its peak.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">12</span> <span lang="zh">大暑</span> Major Heat</h4>
+            <p>The hottest part of the year.</p>
+          </article>
         </section>
-        <section>
-          <h3>Autumn <span class="mono">Metal · <span lang="zh">金</span></span></h3>
-          <p><span class="mono">13</span> <span lang="zh">立秋</span> Beginning of Autumn</p>
-          <p><span class="mono">14</span> <span lang="zh">处暑</span> End of Heat</p>
-          <p><span class="mono">15</span> <span lang="zh">白露</span> White Dew</p>
-          <p><span class="mono">16</span> <span lang="zh">秋分</span> Autumn Equinox</p>
-          <p><span class="mono">17</span> <span lang="zh">寒露</span> Cold Dew</p>
-          <p><span class="mono">18</span> <span lang="zh">霜降</span> Frost’s Descent</p>
+        <section class="term-season">
+          <h3>Autumn <span class="mono">Metal · <span lang='zh'>金</span></span></h3>
+          <article class="term-item">
+            <h4><span class="mono">13</span> <span lang="zh">立秋</span> Beginning of Autumn</h4>
+            <p>Autumn begins. The heat starts to ease, even if warm days remain.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">14</span> <span lang="zh">处暑</span> End of Heat</h4>
+            <p>The summer heat comes to an end.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">15</span> <span lang="zh">白露</span> White Dew</h4>
+            <p>The air cools, and dew appears on grass and leaves in the morning.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">16</span> <span lang="zh">秋分</span> Autumn Equinox</h4>
+            <p>Day and night are nearly equal again. This is the middle of autumn.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">17</span> <span lang="zh">寒露</span> Cold Dew</h4>
+            <p>Dew grows colder. The season moves deeper into autumn.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">18</span> <span lang="zh">霜降</span> Frost’s Descent</h4>
+            <p>The first frost appears. This is the last solar term of autumn.</p>
+          </article>
         </section>
-        <section>
-          <h3>Winter <span class="mono">Water · <span lang="zh">水</span></span></h3>
-          <p><span class="mono">19</span> <span lang="zh">立冬</span> Beginning of Winter</p>
-          <p><span class="mono">20</span> <span lang="zh">小雪</span> Minor Snow</p>
-          <p><span class="mono">21</span> <span lang="zh">大雪</span> Major Snow</p>
-          <p><span class="mono">22</span> <span lang="zh">冬至</span> Winter Solstice</p>
-          <p><span class="mono">23</span> <span lang="zh">小寒</span> Minor Cold</p>
-          <p><span class="mono">24</span> <span lang="zh">大寒</span> Major Cold</p>
+        <section class="term-season">
+          <h3>Winter <span class="mono">Water · <span lang='zh'>水</span></span></h3>
+          <article class="term-item">
+            <h4><span class="mono">19</span> <span lang="zh">立冬</span> Beginning of Winter</h4>
+            <p>Winter begins. The air turns cold, and plants settle into rest.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">20</span> <span lang="zh">小雪</span> Minor Snow</h4>
+            <p>The first light snow may fall.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">21</span> <span lang="zh">大雪</span> Major Snow</h4>
+            <p>Snow becomes heavier and more frequent.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">22</span> <span lang="zh">冬至</span> Winter Solstice</h4>
+            <p>The shortest day of the year. From here, daylight slowly returns.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">23</span> <span lang="zh">小寒</span> Minor Cold</h4>
+            <p>The cold deepens, though the coldest days are still ahead.</p>
+          </article>
+          <article class="term-item">
+            <h4><span class="mono">24</span> <span lang="zh">大寒</span> Major Cold</h4>
+            <p>The coldest part of the year, and the last solar term before spring begins again.</p>
+          </article>
         </section>
       </div>
+      <p class="late-summer-note">Late summer, the season of Earth, falls across Major Heat, Beginning of Autumn and End of Heat.</p>
     </section>
   </main>
   <footer>
@@ -529,7 +618,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           <summary>Learn</summary>
           <div class="menu-links">
             <a href="learn.html">The Five Elements</a>
-            <a href="almanac.html">The 24 Solar Terms</a>
+            <a href="learn.html#solar-terms">The 24 Solar Terms</a>
           </div>
         </details>
       </nav>
