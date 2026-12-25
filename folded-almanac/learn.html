@@ -258,7 +258,19 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .guide-entry .text-link { margin-top:10px }
   .guide-intro p { text-wrap:pretty }
 }
-  </style>
+  
+.term-learn { margin-top:72px; }
+.term-learn .learn-heading { text-align:center; margin-bottom:36px; }
+.term-learn .learn-heading h2 { font-size:clamp(2.2rem,3.4vw,3.4rem); margin-bottom:12px; }
+.term-learn .learn-heading p { max-width:42rem; margin:0 auto; }
+.term-learn-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px; }
+.term-learn-grid h3 { font-size:1.6rem; margin-bottom:14px; display:flex; justify-content:space-between; gap:12px; align-items:baseline; border-top:1px solid var(--sand); padding-top:14px; }
+.term-learn-grid p { margin:0 0 8px; }
+.term-learn-grid .mono { color:var(--clay); margin-right:6px; }
+@media (max-width:900px) { .term-learn-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:620px) { .term-learn-grid, .element-guide { grid-template-columns:1fr; } }
+
+</style>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -293,15 +305,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       <a class="wordmark" href="home.html" aria-label="Cassia Fold home">CASSIA FOLD</a>
       <div class="nav-main">
         <a href="shop.html">All</a>
-        <div class="nav-dropdown nav-shop">
-          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="shop-links">Shop</button>
-          <div class="nav-panel" id="shop-links" hidden>
-            <a href="shop.html">All bracelets</a>
-            <a href="pdp.html"><span class="mono">No. 01</span> Sharon’s Bloom</a>
-            <a href="pdp.html?piece=02"><span class="mono">No. 02</span> Lydia’s Thread</a>
-            <a href="pdp.html?piece=03"><span class="mono">No. 03</span> Ophir Light</a>
-          </div>
-        </div>
         <div class="nav-dropdown nav-intention">
           <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="intention-links">By Intention</button>
           <div class="nav-panel" id="intention-links" hidden>
@@ -361,13 +364,10 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           <div class="nav-panel" id="learn-links" hidden>
             <a href="learn.html">The Five Elements</a>
             <a href="almanac.html">The 24 Solar Terms</a>
-            <button type="button" data-panel="story">Our Story</button>
-            <button type="button" data-panel="faq">FAQ</button>
           </div>
         </div>
       </div>
       <div class="nav-utilities">
-        <a href="almanac.html">Almanac</a>
         <button class="bag-link" data-panel="bag">
           <svg viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M2 6h14l1 13H1zM5.4 8V4.7a3.6 3.6 0 0 1 7.2 0V8"/></svg>
           <span>Bag (<span id="bag-count">0</span>)</span>
@@ -379,55 +379,79 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
     <header class="guide-intro">
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg>
       <h1>The Five Elements</h1>
-      <p>In Chinese tradition, the Five Elements describe the seasons and the turning of the year. At Cassia Fold, we draw our seasonal colors from Wood, Fire, Earth, Metal and Water, along with the <a class="rule-link" href="almanac.html">24 solar terms</a>.</p>
+      <p>In Chinese tradition, the Five Elements describe the seasons and the turning of the year. At Cassia Fold, we draw our seasonal colors from Wood, Fire, Earth, Metal and Water, along with the 24 solar terms.</p>
     </header>
     <div class="element-guide">
       <section class="guide-entry" style="--accent:#526B52">
-        <a href="shop.html?element=Wood">
-          <div class="media"><img src="images/lux-wood-green.jpg" alt="Green beads on ivory silk"></div>
-          <h2>Wood <span lang="zh">木</span></h2>
-          <div class="eyebrow">Spring</div>
-          <p>Wood is the fresh green of spring growth, when the first leaves unfold.</p>
-          <span class="text-link">Shop Wood</span>
-        </a>
+        <h2>Wood <span lang="zh">木</span></h2>
+        <div class="eyebrow">Spring</div>
+        <p>Wood is the fresh green of spring growth, when the first leaves unfold. It belongs to the opening of the year, from Beginning of Spring through Grain Rain.</p>
       </section>
       <section class="guide-entry" style="--accent:#8C3D32">
-        <a href="shop.html?element=Fire">
-          <div class="media"><img src="images/lux-fire-red.jpg" alt="Deep red beads on ivory silk"></div>
-          <h2>Fire <span lang="zh">火</span></h2>
-          <div class="eyebrow">Summer</div>
-          <p>Fire takes its red from the warmth of summer, like the last light on a garden wall.</p>
-          <span class="text-link">Shop Fire</span>
-        </a>
+        <h2>Fire <span lang="zh">火</span></h2>
+        <div class="eyebrow">Summer</div>
+        <p>Fire takes its red from the warmth of summer, like the last light on a garden wall. It belongs to summer, from Beginning of Summer through Major Heat.</p>
       </section>
       <section class="guide-entry" style="--accent:#895C22">
-        <a href="shop.html?element=Earth">
-          <div class="media"><img src="images/lux-earth-yellow.jpg" alt="Golden yellow beads on ivory silk"></div>
-          <h2>Earth <span lang="zh">土</span></h2>
-          <div class="eyebrow">Late summer</div>
-          <p>Earth marks the transition between seasons. Its yellow and warm ochre recall ripe grain in late summer.</p>
-          <span class="text-link">Shop Earth</span>
-        </a>
+        <h2>Earth <span lang="zh">土</span></h2>
+        <div class="eyebrow">Late summer</div>
+        <p>Earth marks the transition between seasons. Its yellow and warm ochre recall ripe grain in late summer, the stretch from Major Heat through End of Heat.</p>
       </section>
       <section class="guide-entry" style="--accent:#69645C">
-        <a href="shop.html?element=Metal">
-          <div class="media"><img src="images/lux-metal-clear.jpg" alt="Clear and white beads on ivory silk"></div>
-          <h2>Metal <span lang="zh">金</span></h2>
-          <div class="eyebrow">Autumn</div>
-          <p>Metal reflects the clarity of autumn light in white and pale tones.</p>
-          <span class="text-link">Shop Metal</span>
-        </a>
+        <h2>Metal <span lang="zh">金</span></h2>
+        <div class="eyebrow">Autumn</div>
+        <p>Metal reflects the clarity of autumn light in white and pale tones. It belongs to autumn, from Beginning of Autumn through Frost’s Descent.</p>
       </section>
       <section class="guide-entry" style="--accent:#314860">
-        <a href="shop.html?element=Water">
-          <div class="media"><img src="images/lux-water-blue.jpg" alt="Blue beads on ivory silk"></div>
-          <h2>Water <span lang="zh">水</span></h2>
-          <div class="eyebrow">Winter</div>
-          <p>Water brings the stillness of winter to mind in shades of deep blue and black.</p>
-          <span class="text-link">Shop Water</span>
-        </a>
+        <h2>Water <span lang="zh">水</span></h2>
+        <div class="eyebrow">Winter</div>
+        <p>Water brings the stillness of winter to mind in shades of deep blue and black. It belongs to winter, from Beginning of Winter through Major Cold.</p>
       </section>
     </div>
+    <section class="term-learn" aria-label="The 24 Solar Terms">
+      <header class="learn-heading">
+        <h2>The 24 Solar Terms</h2>
+        <p>The solar terms divide the year into twenty-four short seasons. Each one marks a change in light, weather, or the growth of plants.</p>
+      </header>
+      <div class="term-learn-grid">
+        <section>
+          <h3>Spring <span class="mono">Wood · <span lang="zh">木</span></span></h3>
+          <p><span class="mono">01</span> <span lang="zh">立春</span> Beginning of Spring</p>
+          <p><span class="mono">02</span> <span lang="zh">雨水</span> Rain Water</p>
+          <p><span class="mono">03</span> <span lang="zh">惊蛰</span> Awakening of Insects</p>
+          <p><span class="mono">04</span> <span lang="zh">春分</span> Spring Equinox</p>
+          <p><span class="mono">05</span> <span lang="zh">清明</span> Pure Brightness</p>
+          <p><span class="mono">06</span> <span lang="zh">谷雨</span> Grain Rain</p>
+        </section>
+        <section>
+          <h3>Summer <span class="mono">Fire · <span lang="zh">火</span></span></h3>
+          <p><span class="mono">07</span> <span lang="zh">立夏</span> Beginning of Summer</p>
+          <p><span class="mono">08</span> <span lang="zh">小满</span> Grain Buds</p>
+          <p><span class="mono">09</span> <span lang="zh">芒种</span> Grain in Ear</p>
+          <p><span class="mono">10</span> <span lang="zh">夏至</span> Summer Solstice</p>
+          <p><span class="mono">11</span> <span lang="zh">小暑</span> Minor Heat</p>
+          <p><span class="mono">12</span> <span lang="zh">大暑</span> Major Heat</p>
+        </section>
+        <section>
+          <h3>Autumn <span class="mono">Metal · <span lang="zh">金</span></span></h3>
+          <p><span class="mono">13</span> <span lang="zh">立秋</span> Beginning of Autumn</p>
+          <p><span class="mono">14</span> <span lang="zh">处暑</span> End of Heat</p>
+          <p><span class="mono">15</span> <span lang="zh">白露</span> White Dew</p>
+          <p><span class="mono">16</span> <span lang="zh">秋分</span> Autumn Equinox</p>
+          <p><span class="mono">17</span> <span lang="zh">寒露</span> Cold Dew</p>
+          <p><span class="mono">18</span> <span lang="zh">霜降</span> Frost’s Descent</p>
+        </section>
+        <section>
+          <h3>Winter <span class="mono">Water · <span lang="zh">水</span></span></h3>
+          <p><span class="mono">19</span> <span lang="zh">立冬</span> Beginning of Winter</p>
+          <p><span class="mono">20</span> <span lang="zh">小雪</span> Minor Snow</p>
+          <p><span class="mono">21</span> <span lang="zh">大雪</span> Major Snow</p>
+          <p><span class="mono">22</span> <span lang="zh">冬至</span> Winter Solstice</p>
+          <p><span class="mono">23</span> <span lang="zh">小寒</span> Minor Cold</p>
+          <p><span class="mono">24</span> <span lang="zh">大寒</span> Major Cold</p>
+        </section>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap colophon">
@@ -447,15 +471,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       <div id="menu-title" class="wordmark">CASSIA FOLD</div>
       <nav class="menu-list" aria-label="Mobile">
         <a href="shop.html">All</a>
-        <details>
-          <summary>Shop</summary>
-          <div class="menu-links">
-            <a href="shop.html">All bracelets</a>
-            <a href="pdp.html"><span class="mono">No. 01</span> Sharon’s Bloom</a>
-            <a href="pdp.html?piece=02"><span class="mono">No. 02</span> Lydia’s Thread</a>
-            <a href="pdp.html?piece=03"><span class="mono">No. 03</span> Ophir Light</a>
-          </div>
-        </details>
         <details>
           <summary>By Intention</summary>
           <div class="menu-links">
@@ -515,11 +530,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           <div class="menu-links">
             <a href="learn.html">The Five Elements</a>
             <a href="almanac.html">The 24 Solar Terms</a>
-            <button type="button" data-panel="story">Our Story</button>
-            <button type="button" data-panel="faq">FAQ</button>
           </div>
         </details>
-        <a href="almanac.html">Almanac</a>
       </nav>
     </div>
   </dialog>
