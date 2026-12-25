@@ -232,14 +232,13 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 /* Center the bracelets in the square plates and calendar thumbnails. */
 .media .bloom,.media .ophir { object-position:56% 50% }
 
-/* Each row keeps the images, captions and two parts of the note aligned. */
-.catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap) }
-.product,.product a { display:grid; grid-row:span 4; grid-template-columns:minmax(0,1fr); grid-template-rows:subgrid; min-width:0 }
+/* Bracelet grid */
+.catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(36px,4vw,66px) var(--gap) }
+.product a { display:block }
 .product .media { aspect-ratio:1; width:100% }
 .product .tag { position:absolute; inset:14px auto auto 14px; color:var(--ink); background:var(--linen); border:none; font-size:.75rem; padding:5px 10px }
 .product-info { padding-top:20px }
-.plate-id { display:flex; align-items:baseline; justify-content:space-between; gap:6px 10px; flex-wrap:wrap; color:var(--clay) }
-.plate-id :lang(zh) { font-size:.94rem }
+.plate-id { color:var(--clay) }
 .product-title { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:8px 0 14px }
 .product-title :is(h2,h3) { font-size:clamp(1.52rem,2.45vw,2.65rem); font-variation-settings:"opsz" 11 }
 .product-title>span { font-size:1.1rem; font-weight:550 }
@@ -247,19 +246,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .materials { font-weight:625 }
 .one-line { color:var(--muted); margin-top:6px }
 .product p { text-wrap:pretty }
-.piece-note { border-top:1px solid var(--sand); margin-top:21px; padding-top:20px }
-.piece-note :is(h3,h4) { font-size:clamp(1.28rem,1.65vw,1.85rem); margin-bottom:10px; text-wrap:balance }
-.meaning { margin-top:20px }
-.meaning .eyebrow { margin-bottom:8px }
-/* Series captions list the associated terms in calendar order. */
-.product:nth-child(n+4) { margin-top:clamp(36px,4vw,66px) }
-.series-terms { padding-top:16px }
-.series-terms p { display:grid; grid-template-columns:1.5rem 2.625rem 1fr; gap:7px; align-items:baseline; line-height:1.45 }
-.series-terms p+p { margin-top:6px }
-.series-terms .mono { color:var(--clay); font-size:.875rem }
-.series-terms :lang(zh) { font-size:1.125rem }
-.series-terms p>span:last-child { font:400 clamp(1.15rem,1.52vw,1.55rem)/1.3 var(--display); letter-spacing:-.02em; font-variation-settings:"opsz" 11 }
-.series a:hover .series-terms { color:var(--clay) }
 @media(max-width:1060px) {
   .plate-id { font-size:.69rem; letter-spacing:.05em }
   .product-title>span { font-size:1rem }
@@ -268,11 +254,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 @media(max-width:760px) {
   #shop { max-width:540px }
   .catalog { grid-template-columns:1fr; row-gap:46px }
-  .product:nth-child(n+4) { margin-top:0 }
-  .product,.product a { display:block; grid-row:auto }
   .product-info { padding-top:16px }
   .product-title :is(h2,h3) { font-size:clamp(1.7rem,7.7vw,2.1rem) }
-  .piece-note :is(h3,h4) { font-size:1.45rem }
 }
 
 
@@ -284,9 +267,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .sort-field::after { content:""; position:absolute; right:4px; top:calc(50% - 6px); width:7px; height:7px; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg); pointer-events:none }
 .sort-field select:focus-visible { outline:2px solid var(--clay); outline-offset:3px }
 #match-note { max-width:62ch; margin:16px auto 0; color:var(--muted); text-wrap:balance }
-/* A priced result keeps its full note above the shorter series captions. */
 .catalog.filtered { row-gap:clamp(36px,4vw,66px) }
-.filtered .product { display:block; grid-row:auto; margin-top:0 }
 .filtered .product[data-id],.filtered .product:only-child { grid-column:1/-1 }
 @media(min-width:761px) {
   .catalog.filtered { grid-template-columns:repeat(var(--series-count),minmax(0,1fr)) }
@@ -294,16 +275,15 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 @media(min-width:761px) and (max-width:1080px) {
   .catalog.filtered:has(> .series:first-child:nth-last-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
-.filtered .product a { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto 1fr; column-gap:clamp(36px,5vw,82px); align-content:start; align-items:start }
-.filtered .product .media { grid-area:1/1/4/2 }
+@media(min-width:931px) {
+  .filtered .product[data-id] a { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(36px,5vw,82px); align-items:center }
+}
 .filtered .product-info { padding-top:0 }
 .filtered .product-title :is(h2,h3) { font-size:clamp(2rem,3.15vw,3.65rem) }
 .filtered .series:only-child { width:100%; max-width:600px; margin-inline:auto }
-.filtered .series a { display:block }
 .filtered .series:only-child .media { aspect-ratio:4/3 }
 @media(max-width:930px) {
   .filtered .product[data-id] { width:100%; max-width:540px; margin-inline:auto }
-  .filtered .product a { display:block }
   .filtered .product-info { padding-top:18px }
 }
 @media(max-width:760px) {
@@ -463,18 +443,10 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
             <span class="tag">Wood · <span lang="zh">木</span></span>
           </div>
           <div class="product-info">
-            <div class="plate-id mono"><span>No. 01</span><span>06/24 · <span lang="zh">谷雨</span> Grain Rain</span></div>
+            <div class="plate-id mono"><span>No. 01</span></div>
             <div class="product-title"><h2 id="name-01">Sharon’s Bloom</h2><span id="price-01">$52</span></div>
             <p class="materials">Flower agate, amazonite &amp; garnet</p>
             <p class="one-line">Small garnets bring a hint of summer to the soft greens of spring.</p>
-          </div>
-          <div class="piece-note">
-            <h3>Why Wood and Grain Rain</h3>
-            <p>Grain Rain is the last solar term of spring. In the Five Elements, spring belongs to Wood. The cool green of amazonite carries spring’s color. Clouds of petal pink drift through the flower agate, and tiny red garnet spacers among the greens hint at the summer ahead.</p>
-          </div>
-          <div class="meaning">
-            <h3 class="eyebrow">What it means</h3>
-            <p>Sharon’s Bloom recalls a flower opening at the end of spring. It’s a fitting gift for someone starting a garden, taking on a new role or making a home in a new city.</p>
           </div>
         </a>
       </article>
@@ -485,18 +457,10 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
             <span class="tag">Metal · <span lang="zh">金</span></span>
           </div>
           <div class="product-info">
-            <div class="plate-id mono"><span>No. 02</span><span>15/24 · <span lang="zh">白露</span> White Dew</span></div>
+            <div class="plate-id mono"><span>No. 02</span></div>
             <div class="product-title"><h2 id="name-02">Lydia’s Thread</h2><span id="price-02">$56</span></div>
             <p class="materials">Amethyst, clear quartz &amp; silver-tone caps</p>
             <p class="one-line">Light catches in the clear quartz like dew along the edge of a leaf.</p>
-          </div>
-          <div class="piece-note">
-            <h3>Why Metal and White Dew</h3>
-            <p>White Dew marks the cooler mornings of early autumn. Autumn is a time of gathering in. In the Five Elements, it belongs to Metal. Beside deep violet amethyst, a thread of light in clear quartz looks like dew on the edge of a leaf. The fine edges of the silver-tone caps echo Metal’s clean lines.</p>
-          </div>
-          <div class="meaning">
-            <h3 class="eyebrow">What it means</h3>
-            <p>Lydia’s Thread captures the clear, quiet light of early autumn. Give it as a thank-you to someone who always finds room for one more at the table.</p>
           </div>
         </a>
       </article>
@@ -507,179 +471,122 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
             <span class="tag">Earth · <span lang="zh">土</span></span>
           </div>
           <div class="product-info">
-            <div class="plate-id mono"><span>No. 03</span><span>12/24 · <span lang="zh">大暑</span> Major Heat</span></div>
+            <div class="plate-id mono"><span>No. 03</span></div>
             <div class="product-title"><h2 id="name-03">Ophir Light</h2><span id="price-03">$62</span></div>
             <p class="materials">Golden rutilated quartz</p>
             <p class="one-line">Fine strands of gold catch the light as you turn your wrist.</p>
           </div>
-          <div class="piece-note">
-            <h3>Why Earth and Major Heat</h3>
-            <p>Major Heat opens Late Summer. In the Five Elements, this season belongs to Earth, whose color is yellow. Fine golden strands of rutile run through the large quartz beads like ripe grain in late-summer light. As you turn your wrist, the light shifts from bead to bead. The gold stays constant, a reminder of Earth’s steadiness.</p>
-          </div>
-          <div class="meaning">
-            <h3 class="eyebrow">What it means</h3>
-            <p>Ophir Light recalls the gold of late summer at harvest time. For a graduation gift, tuck in a note about a moment when the graduate made you proud.</p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Wood" data-terms="01 03">
-        <a href="shop.html?term=01">
+        <a href="pdp.html?series=wood-green" aria-label="Green crystal bracelet, Wood">
           <div class="media">
             <img src="images/lux-wood-green.jpg" alt="Green crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Wood · <span lang="zh">木</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">01</span> <span lang="zh">立春</span> <span>Beginning of Spring</span></p>
-            <p><span class="mono">03</span> <span lang="zh">惊蛰</span> <span>Awakening of Insects</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Wood" data-terms="02 04">
-        <a href="shop.html?term=02">
+        <a href="pdp.html?series=wood-spring" aria-label="Pale green and blush pink crystal bracelet, Wood">
           <div class="media">
             <img src="images/lux-wood-spring.jpg" alt="Pale green and blush pink crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Wood · <span lang="zh">木</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">02</span> <span lang="zh">雨水</span> <span>Rain Water</span></p>
-            <p><span class="mono">04</span> <span lang="zh">春分</span> <span>Spring Equinox</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Fire" data-terms="05 08">
-        <a href="shop.html?term=05">
+        <a href="pdp.html?series=fire-pink" aria-label="Pale pink crystal bracelet, Fire">
           <div class="media">
             <img src="images/lux-fire-pink.jpg" alt="Pale pink crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Fire · <span lang="zh">火</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">05</span> <span lang="zh">清明</span> <span>Pure Brightness</span></p>
-            <p><span class="mono">08</span> <span lang="zh">小满</span> <span>Grain Buds</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Fire" data-terms="07 09">
-        <a href="shop.html?term=07">
+        <a href="pdp.html?series=fire-amber" aria-label="Amber-orange crystal bracelet, Fire">
           <div class="media">
             <img src="images/lux-fire-amber.jpg" alt="Amber-orange crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Fire · <span lang="zh">火</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">07</span> <span lang="zh">立夏</span> <span>Beginning of Summer</span></p>
-            <p><span class="mono">09</span> <span lang="zh">芒种</span> <span>Grain in Ear</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Fire" data-terms="10 11">
-        <a href="shop.html?term=10">
+        <a href="pdp.html?series=fire-red" aria-label="Deep red crystal bracelet, Fire">
           <div class="media">
             <img src="images/lux-fire-red.jpg" alt="Deep red crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Fire · <span lang="zh">火</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">10</span> <span lang="zh">夏至</span> <span>Summer Solstice</span></p>
-            <p><span class="mono">11</span> <span lang="zh">小暑</span> <span>Minor Heat</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Earth" data-terms="13">
-        <a href="shop.html?term=13">
+        <a href="pdp.html?series=earth-yellow" aria-label="Golden yellow crystal bracelet, Earth">
           <div class="media">
             <img src="images/lux-earth-yellow.jpg" alt="Golden yellow crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Earth · <span lang="zh">土</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">13</span> <span lang="zh">立秋</span> <span>Beginning of Autumn</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Earth" data-terms="14">
-        <a href="shop.html?term=14">
+        <a href="pdp.html?series=earth-smoky" aria-label="Smoky brown crystal bracelet, Earth">
           <div class="media">
             <img src="images/lux-earth-smoky.jpg" alt="Smoky brown crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Earth · <span lang="zh">土</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">14</span> <span lang="zh">处暑</span> <span>End of Heat</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Metal" data-terms="16">
-        <a href="shop.html?term=16">
+        <a href="pdp.html?series=metal-clear" aria-label="Clear and white crystal bracelet, Metal">
           <div class="media">
             <img src="images/lux-metal-clear.jpg" alt="Clear and white crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Metal · <span lang="zh">金</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">16</span> <span lang="zh">秋分</span> <span>Autumn Equinox</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Metal" data-terms="17">
-        <a href="shop.html?term=17">
+        <a href="pdp.html?series=metal-lavender" aria-label="Pale lavender crystal bracelet, Metal">
           <div class="media">
             <img src="images/lux-metal-lavender.jpg" alt="Pale lavender crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Metal · <span lang="zh">金</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">17</span> <span lang="zh">寒露</span> <span>Cold Dew</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Metal" data-terms="18">
-        <a href="shop.html?term=18">
+        <a href="pdp.html?series=metal-amethyst" aria-label="Deep purple amethyst bracelet, Metal">
           <div class="media">
             <img src="images/lux-metal-amethyst.jpg" alt="Deep purple amethyst bracelet on ivory silk" loading="lazy">
             <span class="tag">Metal · <span lang="zh">金</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">18</span> <span lang="zh">霜降</span> <span>Frost’s Descent</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Water" data-terms="19">
-        <a href="shop.html?term=19">
+        <a href="pdp.html?series=water-aquamarine" aria-label="Pale aquamarine bracelet, Water">
           <div class="media">
             <img src="images/lux-water-aquamarine.jpg" alt="Pale aquamarine bracelet on ivory silk" loading="lazy">
             <span class="tag">Water · <span lang="zh">水</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">19</span> <span lang="zh">立冬</span> <span>Beginning of Winter</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Water" data-terms="20 21">
-        <a href="shop.html?term=20">
+        <a href="pdp.html?series=water-white" aria-label="Milky white crystal bracelet, Water">
           <div class="media">
             <img src="images/lux-water-white.jpg" alt="Milky white crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Water · <span lang="zh">水</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">20</span> <span lang="zh">小雪</span> <span>Minor Snow</span></p>
-            <p><span class="mono">21</span> <span lang="zh">大雪</span> <span>Major Snow</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Water" data-terms="22 24">
-        <a href="shop.html?term=22">
+        <a href="pdp.html?series=water-black" aria-label="Black crystal bracelet, Water">
           <div class="media">
             <img src="images/lux-water-black.jpg" alt="Black crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Water · <span lang="zh">水</span></span>
           </div>
-          <div class="series-terms">
-            <p><span class="mono">22</span> <span lang="zh">冬至</span> <span>Winter Solstice</span></p>
-            <p><span class="mono">24</span> <span lang="zh">大寒</span> <span>Major Cold</span></p>
-          </div>
         </a>
       </article>
       <article class="product series" data-element="Water" data-terms="23">
-        <a href="shop.html?term=23">
+        <a href="pdp.html?series=water-blue" aria-label="Deep and pale blue crystal bracelet, Water">
           <div class="media">
             <img src="images/lux-water-blue.jpg" alt="Deep and pale blue crystal bracelet on ivory silk" loading="lazy">
             <span class="tag">Water · <span lang="zh">水</span></span>
-          </div>
-          <div class="series-terms">
-            <p><span class="mono">23</span> <span lang="zh">小寒</span> <span>Minor Cold</span></p>
           </div>
         </a>
       </article>

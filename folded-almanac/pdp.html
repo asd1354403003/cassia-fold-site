@@ -233,6 +233,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 /* Product plate and purchase page */
 .detail { display:grid; grid-template-columns:1.21fr 1fr; gap:clamp(48px,6.25vw,106px); padding-top:clamp(36px,3.3vw,60px); align-items:start }
 .gallery { display:grid; grid-template-columns:clamp(72px,6.1vw,100px) 1fr; gap:clamp(14px,1.45vw,25px) }
+body[data-series] .gallery { display:block }
+body[data-series] .main-plate { aspect-ratio:4/3 }
 .rail { display:flex; flex-direction:column; gap:15px; align-items:center }
 .thumb { padding:4px; border:1px solid transparent; width:100% }
 .thumb[aria-pressed=true] { border-color:var(--ink) }
@@ -264,6 +266,7 @@ body[data-piece="03"] .bead-detail { transform-origin:90% 72% }
 .price-row { display:flex; align-items:center; gap:24px; margin:15px 0 24px }
 .detail-price { font:500 1.8rem/1.3 var(--sans); letter-spacing:-.035em }
 .shipping { color:var(--muted); font-size:.83rem; border-left:1px solid var(--sand); padding-left:22px }
+.attributes-heading { margin:24px 0 10px }
 .specs { border-collapse:collapse; width:100%; text-align:left; font-size:.93rem; border-block:1px solid var(--sand) }
 .specs th,.specs td { padding:15px 0; vertical-align:middle }
 .specs th { width:30.5%; border-right:1px solid var(--sand); padding-right:10px; font-size:.7rem; letter-spacing:.13em }
@@ -272,6 +275,8 @@ body[data-piece="03"] .bead-detail { transform-origin:90% 72% }
 .specs tr+tr { border-top:1px solid var(--sand) }
 .specs .mono { font-size:.82rem; letter-spacing:.04em; color:var(--clay) }
 .specs .subtle { font-size:.86rem; font-weight:450; margin-left:4px }
+body[data-series] .term-spec { display:block; width:fit-content }
+.term-spec + .term-spec { margin-top:8px }
 .series-link { display:inline-block; margin-top:12px; color:var(--muted); font-size:.81rem; text-wrap:balance }
 .series-link:hover { color:var(--clay) }
 .size-select { min-inline-size:0; margin-top:26px }
@@ -482,11 +487,12 @@ body[data-piece="03"] .bead-detail { transform-origin:90% 72% }
         <h1 class="detail-title">Sharon’s Bloom</h1>
         <p class="detail-materials">Flower agate, amazonite &amp; garnet</p>
         <div class="price-row"><span class="detail-price">$52</span><span class="shipping">Free US shipping on orders $75+</span></div>
-        <table class="specs" aria-label="24 Solar Terms Series details">
+        <h2 class="attributes-heading eyebrow">Attributes</h2>
+        <table class="specs" aria-label="Attributes">
           <tbody>
             <tr><th class="label" scope="row">Element</th>
               <td><a class="element-spec" href="shop.html?element=Wood">Wood · <span lang="zh">木</span></a></td></tr>
-            <tr><th class="label" scope="row">Solar Term</th>
+            <tr class="solar-terms"><th class="label" scope="row">Solar Term</th>
               <td><a class="term-spec" href="shop.html?term=06"><span class="mono">06/24 · </span><span lang="zh">谷雨</span> Grain Rain <span class="subtle">(Late Spring)</span></a></td></tr>
           </tbody>
         </table>
@@ -715,6 +721,40 @@ const bracelets = [
   }
 ];
 
+// The series has no catalog IDs or prices. Term numbers match the listing filters.
+const seriesBracelets = [
+  {slug:'wood-green', element:'Wood', terms:['01', '03'], alt:'Green crystal bracelet on ivory silk'},
+  {slug:'wood-spring', element:'Wood', terms:['02', '04'], alt:'Pale green and blush pink crystal bracelet on ivory silk'},
+  {slug:'fire-pink', element:'Fire', terms:['05', '08'], alt:'Pale pink crystal bracelet on ivory silk'},
+  {slug:'fire-amber', element:'Fire', terms:['07', '09'], alt:'Amber-orange crystal bracelet on ivory silk'},
+  {slug:'fire-red', element:'Fire', terms:['10', '11'], alt:'Deep red crystal bracelet on ivory silk'},
+  {slug:'earth-yellow', element:'Earth', terms:['13'], alt:'Golden yellow crystal bracelet on ivory silk'},
+  {slug:'earth-smoky', element:'Earth', terms:['14'], alt:'Smoky brown crystal bracelet on ivory silk'},
+  {slug:'metal-clear', element:'Metal', terms:['16'], alt:'Clear and white crystal bracelet on ivory silk'},
+  {slug:'metal-lavender', element:'Metal', terms:['17'], alt:'Pale lavender crystal bracelet on ivory silk'},
+  {slug:'metal-amethyst', element:'Metal', terms:['18'], alt:'Deep purple amethyst bracelet on ivory silk'},
+  {slug:'water-aquamarine', element:'Water', terms:['19'], alt:'Pale aquamarine bracelet on ivory silk'},
+  {slug:'water-white', element:'Water', terms:['20', '21'], alt:'Milky white crystal bracelet on ivory silk'},
+  {slug:'water-black', element:'Water', terms:['22', '24'], alt:'Black crystal bracelet on ivory silk'},
+  {slug:'water-blue', element:'Water', terms:['23'], alt:'Deep and pale blue crystal bracelet on ivory silk'},
+];
+const elementCharacters = {Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'};
+// Calendar order and names from shop.html, without the collection notes.
+const calendarTerms = [
+  ['立春', 'Beginning of Spring'], ['雨水', 'Rain Water'],
+  ['惊蛰', 'Awakening of Insects'], ['春分', 'Spring Equinox'],
+  ['清明', 'Pure Brightness'], ['谷雨', 'Grain Rain'],
+  ['立夏', 'Beginning of Summer'], ['小满', 'Grain Buds'],
+  ['芒种', 'Grain in Ear'], ['夏至', 'Summer Solstice'],
+  ['小暑', 'Minor Heat'], ['大暑', 'Major Heat'],
+  ['立秋', 'Beginning of Autumn'], ['处暑', 'End of Heat'],
+  ['白露', 'White Dew'], ['秋分', 'Autumn Equinox'],
+  ['寒露', 'Cold Dew'], ['霜降', 'Frost’s Descent'],
+  ['立冬', 'Beginning of Winter'], ['小雪', 'Minor Snow'],
+  ['大雪', 'Major Snow'], ['冬至', 'Winter Solstice'],
+  ['小寒', 'Minor Cold'], ['大寒', 'Major Cold'],
+];
+
 // The mockup keeps a small bag on this device. No checkout or remote services.
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -849,59 +889,103 @@ readBag();
 window.addEventListener('pageshow',readBag);
 window.addEventListener('storage',readBag);
 
-const piece = pieceById(new URLSearchParams(location.search).get('piece')) || bracelets[0];
+const params = new URLSearchParams(location.search);
+const slug = params.get('series');
+const series = seriesBracelets.find(item => item.slug === slug);
+const piece = series || pieceById(params.get('piece')) || bracelets[0];
+const termNumbers = piece.terms ?? (piece.n && piece.term ? [piece.n] : []);
 const han = value => '<span lang="zh">' + value + '</span>';
-document.body.dataset.piece = piece.id;
-if (piece.id !== '01') {
-  const term = han(piece.zh) + ' ' + piece.term;
+
+function renderAttributes(element, termNumbers, season) {
+  const character = han(elementCharacters[element]);
+  $('.element-link').href = $('.element-spec').href = 'shop.html?element=' + element;
+  $('.element-link').innerHTML = element + ' ' + character;
+  $('.element-spec').innerHTML = element + ' · ' + character;
+
+  if (!termNumbers.length) {
+    $('.solar-terms').remove();
+    return;
+  }
+  const suffix = season ? ' <span class="subtle">(' + season + ')</span>' : '';
+  $('.solar-terms td').innerHTML = termNumbers.map(n => {
+    const [zh, name] = calendarTerms[Number(n) - 1];
+    return `<a class="term-spec" href="shop.html?term=${n}"><span class="mono">${n}/24 · </span>${han(zh)} ${name}${suffix}</a>`;
+  }).join('\n');
+}
+
+function renderCatalog(piece, hasTerm) {
+  document.body.dataset.piece = piece.id;
+  if (!hasTerm) {
+    $('.note-text > .eyebrow').remove();
+    $('.note-text h3').remove();
+  }
+  if (piece.id === '01') return; // The first piece is already in the page markup.
   document.title = piece.name + ' · Cassia Fold';
-  $('.element-link').href = 'shop.html?element=' + piece.element;
-  $('.term-link').href = 'shop.html?term=' + piece.n;
-  $('.element-spec').href = 'shop.html?element=' + piece.element;
-  $('.term-spec').href = 'shop.html?term=' + piece.n;
-  $('.element-link').innerHTML = piece.element + ' ' + han(piece.han);
-  $('.term-link').innerHTML = term;
   $('.detail-title').textContent = piece.name;
   $('.detail-materials').textContent = piece.materials;
   $('.detail-price').textContent = '$' + piece.price;
   $('.add').textContent = 'Add to cart — $' + piece.price;
-  $('.element-spec').innerHTML = piece.element + ' · ' + han(piece.han);
-  $('.term-spec').innerHTML = '<span class="mono">' + piece.n + '/24 · </span>' + term +
-    ' <span class="subtle">(' + piece.season + ')</span>';
   $('.care details p').textContent = piece.id === '02'
     ? 'Amethyst and clear quartz with silver-tone caps. Metal is the element of autumn. The line of light through the quartz recalls White Dew.'
     : 'Golden rutilated quartz. Fine strands of rutile give each bead a different pattern. The color of ripe grain recalls Earth and Late Summer.';
   $('.note-photo figcaption span').textContent = 'No. ' + piece.id + ' · ' + piece.name;
-  $('.note-text > .eyebrow').innerHTML = piece.n + '/24 · ' + han(piece.zh) + ' · ' + piece.element + ' ' + han(piece.han);
-  $('.note-text h3').textContent = 'Why ' + piece.element + ' and ' + piece.term;
+  if (hasTerm) {
+    $('.term-link').href = 'shop.html?term=' + piece.n;
+    $('.term-link').innerHTML = han(piece.zh) + ' ' + piece.term;
+    $('.note-text > .eyebrow').innerHTML = piece.n + '/24 · ' + han(piece.zh) + ' · ' + piece.element + ' ' + han(piece.han);
+    $('.note-text h3').textContent = 'Why ' + piece.element + ' and ' + piece.term;
+  }
   $('.note-story').textContent = piece.story;
   $('.meaning p').textContent = piece.meaning;
 }
-const thumbs = $$('.thumb');
+
+function enableCatalogControls(piece) {
+  const thumbs = $$('.thumb');
+  function showView(index) {
+    thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed',String(index===i)));
+    const view = thumbs[index];
+    for (const img of [$('.main-plate img'), $('#lightbox img')]) {
+      img.className = $('img',view).className;
+      img.alt = index === 0 ? piece.alt : 'Bead detail of ' + piece.name;
+    }
+    $('#plate-index').textContent = `0${index+1} / 0${thumbs.length}  ·  ${view.dataset.view}`;
+  }
+  thumbs.forEach((thumb,i) => thumb.addEventListener('click',()=>showView(i)));
+  showView(0);
+  $('#purchase').addEventListener('submit',event => {
+    event.preventDefault();
+    const size = Number(new FormData(event.currentTarget).get('wrist'));
+    const row = bag.find(item => item.id===piece.id && item.size===size);
+    if (row) row.qty++;
+    else bag.push({id:piece.id,size,qty:1});
+    saveBag();
+    openPanel('bag');
+  });
+}
+
+renderAttributes(piece.element, termNumbers, piece.season);
+if (series || !termNumbers.length) {
+  $('.term-link').previousElementSibling.remove();
+  $('.term-link').remove();
+  $('.series-link').remove();
+}
+
+if (series) {
+  document.body.dataset.series = series.slug;
+  document.title = series.element + ' bracelet · Cassia Fold';
+  for (const el of $$('.ship, .rail, .detail-title, .detail-materials, .price-row, #purchase, .care, #note')) {
+    el.remove();
+  }
+  $('#plate-index').textContent = 'Studio';
+} else {
+  renderCatalog(piece, termNumbers.length > 0);
+  enableCatalogControls(piece);
+}
+
 for (const img of $$('.gallery img, .note-photo img, #lightbox img')) {
-  img.src = piece.image;
+  img.src = series ? 'images/lux-' + series.slug + '.jpg' : piece.image;
   if (!img.closest('.thumb')) img.alt = piece.alt;
 }
-function showView(index) {
-  thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed',String(index===i)));
-  const view = thumbs[index];
-  for (const img of [$('.main-plate img'), $('#lightbox img')]) {
-    img.className = $('img',view).className;
-    img.alt = index === 0 ? piece.alt : 'Bead detail of ' + piece.name;
-  }
-  $('#plate-index').textContent = `0${index+1} / 0${thumbs.length}  ·  ${view.dataset.view}`;
-}
-thumbs.forEach((thumb,i) => thumb.addEventListener('click',()=>showView(i)));
-showView(0);
-$('#purchase').addEventListener('submit',event => {
-  event.preventDefault();
-  const size = Number(new FormData(event.currentTarget).get('wrist'));
-  const row = bag.find(item => item.id===piece.id && item.size===size);
-  if (row) row.qty++;
-  else bag.push({id:piece.id,size,qty:1});
-  saveBag();
-  openPanel('bag');
-});
   </script>
 </body>
 </html>
