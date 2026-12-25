@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F2EA">
+  <title>Sharon’s Bloom · Cassia Fold</title>
+  <style>
+/* Local type. PostScript names also work in file tabs that restrict file font requests. */
+@font-face {
+  font-family:"Bodoni Moda"; font-style:normal; font-weight:400 900;
+  src:local("BodoniModa-Regular"), url("fonts/bodoni.ttf") format("truetype");
+}
+@font-face {
+  font-family:"Bodoni Moda"; font-style:italic; font-weight:400 900;
+  src:local("BodoniModa-Italic"), url("fonts/bodoni-italic.ttf") format("truetype");
+}
+@font-face {
+  font-family:Manrope; font-weight:200 800;
+  src:local("Manrope-ExtraLight"), url("fonts/manrope.ttf") format("truetype");
+}
+@font-face {
+  font-family:"DM Mono"; font-weight:400;
+  src:local("DMMono-Regular"), url("fonts/dmmono.ttf") format("truetype");
+}
+@font-face {
+  font-family:"Noto Serif CJK SC"; font-weight:400;
+  src:local("NotoSerifCJKsc-Regular"), local("Noto Serif CJK SC"), url("fonts/NotoSerifCJK-Regular.ttc#NotoSerifCJKsc-Regular") format("collection");
+}
+:root {
+  --linen:#F6F2EA; --ink:#1F1D1A; --clay:#8C5A3C; --sage:#7A8B7B; --sand:#D8CFC2;
+  --paper:#FBF8F3; --vellum:#ECE5DA; --earth:#E9E1D4;
+  --muted:rgb(31 29 26 / .71);
+  --chinese:"Noto Serif CJK SC",serif;
+  --display:"Bodoni Moda",var(--chinese);
+  --sans:Manrope,var(--chinese);
+  --mono:"DM Mono",var(--chinese);
+  --edge:clamp(24px,5vw,94px);
+  --gap:clamp(16px,1.8vw,32px);
+  --section:clamp(80px,8vw,144px);
+}
+* { box-sizing:border-box; border-radius:0 }
+html { scroll-behavior:smooth; scroll-padding-top:32px }
+body,h1,h2,h3,h4,p,figure,ul,blockquote,fieldset,legend { margin:0; padding:0 }
+body { background:var(--linen); color:var(--ink); font:450 1rem/1.65 var(--sans); -webkit-font-smoothing:antialiased; font-synthesis:none }
+h1,h2,h3,h4,.serif { font:400 1em/1.12 var(--display); letter-spacing:-.036em }
+:lang(zh) { font-family:var(--chinese); font-weight:400; font-style:normal }
+a,button { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
+button { display:inline-block; background:transparent; font:inherit; padding:0; border:0; cursor:pointer }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid var(--clay); outline-offset:4px }
+button,summary,a { touch-action:manipulation }
+button:disabled { cursor:default }
+img,svg { display:block; max-width:100% }
+img { width:100%; object-fit:cover }
+img,fieldset { border:0 }
+[hidden],dialog:not([open]) { display:none!important }
+::selection { background:var(--sand); color:var(--ink) }
+.wrap { max-width:1540px; margin-inline:auto; width:calc(100% - var(--edge) * 2) }
+.mono,.eyebrow,.label,.nav,.primary,.secondary,.tag,.text-link,.breadcrumb {
+  text-transform:uppercase; font:600 .75rem/1.5 var(--sans); letter-spacing:.14em
+}
+.mono,.eyebrow,.tag { font:400 .75rem/1.5 var(--mono); letter-spacing:.09em }
+.eyebrow { color:var(--clay); letter-spacing:.15em }
+.label { font-weight:650 }
+.text-link { display:inline-block; padding-block:4px; border-bottom:1px solid; transition:color .18s }
+.text-link:hover,.nav a:not(.wordmark):hover,.nav button:hover,.link:hover,footer a:hover,footer button:hover { color:var(--clay) }
+.primary,.secondary { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:14px 34px; border:1px solid var(--ink); transition:background-color .25s,color .25s }
+.primary,.secondary:hover { background:var(--ink); color:var(--linen) }
+.secondary,.primary:hover { background:transparent; color:var(--ink) }
+.pair { display:flex; flex-wrap:wrap; gap:8px }
+.tag { display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border:1px solid var(--sand); letter-spacing:.065em; font-size:.7rem; white-space:nowrap }
+.tag :lang(zh) { font-size:.79rem }
+.caption-dot { display:inline-block; background:var(--clay); height:6px; width:6px; flex:none }
+.rule-link { text-decoration:underline; text-underline-offset:.3em; text-decoration-thickness:1px }
+.rule-link:hover { color:var(--clay) }
+.media { display:block; overflow:hidden; position:relative; background:var(--vellum) }
+.media img { height:100%; transition:transform .65s ease }
+@media (hover:hover) { a:hover>.media img,a.media:hover img { transform:scale(1.035) } }
+.kicker { display:flex; gap:16px; align-items:center; justify-content:center; color:var(--clay); letter-spacing:.21em; font-size:1.03rem }
+.kicker::before,.kicker::after { content:""; height:1px; width:28px; background:currentColor; opacity:.63 }
+.section-title { text-align:center; padding-bottom:40px }
+.section-title :is(h2,h1) { font-size:clamp(2.65rem,4vw,4.35rem); margin-top:10px }
+.section-title p { margin:16px auto 0; max-width:630px; color:var(--muted); text-wrap:balance }
+.section { margin-top:var(--section) }
+.seal { color:var(--clay); flex:none }
+.subtle { color:var(--muted) }
+.shine { position:relative }
+.shine:after { content:""; pointer-events:none; position:absolute; inset:0 auto 0 0; width:7%; background:linear-gradient(90deg,rgb(31 29 26 / .095),rgb(31 29 26 / .022) 28%,transparent) }
+
+/* Masthead and colophon */
+.ship { text-align:center; font-size:.75rem; letter-spacing:.065em; line-height:1.4; padding:9px 14px; border-bottom:1px solid var(--sand) }
+.masthead { border-bottom:1px solid var(--sand) }
+.nav { display:grid; align-items:center; grid-template-columns:1fr auto 1fr; height:86px; letter-spacing:.15em }
+.navside { display:flex; align-items:center; gap:clamp(24px,3vw,52px) }
+.navside:last-child { justify-content:flex-end }
+.nav button { font:inherit; letter-spacing:inherit; text-transform:inherit }
+.nav [aria-current=page] { color:var(--clay); border-bottom:1px solid; padding-bottom:4px; margin-bottom:-5px }
+.wordmark { display:inline-block; font:450 clamp(1.8rem,2.7vw,2.75rem)/1.1 var(--display); letter-spacing:.112em; text-indent:.112em; white-space:nowrap }
+.bag-link { display:inline-flex; gap:9px; align-items:center }
+.bag-link svg { width:17px; height:19px; margin-bottom:3px }
+.menu-button { display:none }
+footer { margin-top:var(--section); border-top:1px solid var(--sand) }
+.colophon { display:flex; justify-content:space-between; gap:36px; align-items:center; padding:54px 0 46px }
+.colophon .wordmark { font-size:1.85rem; text-indent:0 }
+.colophon p { font:italic 400 1.22rem/1.45 var(--display); margin-top:11px }
+.colophon-links { display:flex; flex-wrap:wrap; gap:20px 36px; align-items:center }
+.colophon-links button { text-transform:inherit; letter-spacing:inherit }
+.imprint { border-top:1px solid var(--sand); display:flex; align-items:center; justify-content:space-between; padding:22px 0 30px; color:var(--muted); font-size:.7rem }
+
+/* Local shopping and reading panels */
+dialog { border:0; padding:0; width:min(535px,94vw); max-height:92dvh; background:var(--paper); color:var(--ink); overscroll-behavior:contain }
+dialog::backdrop { background:rgb(31 29 26 / .36) }
+body:has(dialog[open]) { overflow:hidden }
+.panel { position:relative; padding:52px 42px 42px }
+.panel .close { position:absolute; top:12px; right:12px; display:grid; place-items:center; width:40px; height:40px }
+.panel h2 { font-size:2.6rem; margin:14px 0 26px }
+.panel p+p { margin-top:16px }
+.panel .primary,.panel .secondary { width:100%; margin-top:25px }
+.panel .pair { margin-bottom:17px }
+.panel .seal { width:88px; margin-bottom:24px }
+.panel .menu-list { display:grid; margin-top:20px }
+.menu-list > * { font:400 1.9rem/1.5 var(--display); border-bottom:1px solid var(--sand); padding:12px 0; text-align:left }
+details { border-bottom:1px solid var(--sand) }
+details:first-of-type { border-top:1px solid var(--sand) }
+summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:17px 0; font-weight:550; font-size:.95rem }
+summary::-webkit-details-marker { display:none }
+summary::after { content:""; display:block; width:14px; height:14px; flex:none; background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat }
+details[open] summary::after { background-size:100% 1px,0 0 }
+details p { padding:0 18px 20px 0; font-size:.94rem; color:var(--muted) }
+.bag-item { display:grid; grid-template-columns:96px 1fr auto; gap:16px; padding-block:22px; border-top:1px solid var(--sand) }
+.bag-item img { height:100%; max-height:132px }
+.bag-item h3 { font-size:1.32rem }
+.bag-item .mono { display:block; margin:8px 0 }
+.qty { display:flex; align-items:center; gap:14px; font-size:.87rem }
+.qty button { font-size:1.15rem; width:28px; height:32px; border:1px solid var(--sand) }
+.total { border-top:1px solid var(--ink); display:flex; justify-content:space-between; padding:18px 0; font-weight:650 }
+.panel small { font-size:.8rem; display:block; margin-top:12px; color:var(--muted) }
+@media(max-width:920px) {
+  .nav { height:72px }
+  .navside { gap:19px }
+  .nav,.label { font-size:.7rem }
+  .colophon { align-items:flex-start; flex-direction:column }
+}
+@media(max-width:760px) {
+  :root { --edge:5.1vw; --gap:16px; --section:70px }
+  .ship { font-size:.69rem; padding:7px 10px }
+  .nav { height:65px }
+  .navside> :not(.menu-button,.bag-link),.bag-link svg { display:none }
+  .menu-button { display:grid; width:44px; height:44px; place-content:center; gap:6px; margin-left:-10px }
+  .menu-button::before,.menu-button::after { content:""; width:23px; height:1px; background:var(--ink) }
+  .wordmark { font-size:clamp(1.28rem,5.9vw,1.8rem); letter-spacing:.085em }
+  .nav { letter-spacing:.08em; font-size:.68rem }
+  .primary,.secondary { min-height:48px; font-size:.71rem; padding:13px 24px }
+  .section-title { padding-bottom:26px }
+  .section-title :is(h2,h1) { font-size:clamp(2rem,8.8vw,2.65rem); line-height:1.18 }
+  .section-title p { font-size:.92rem; margin-top:12px }
+  .kicker { font-size:.92rem; gap:12px }
+  .kicker::before,.kicker::after { width:22px }
+  .colophon { gap:32px; padding:38px 0 }
+  .colophon-links { display:grid; grid-template-columns:1fr 1fr; width:100%; justify-items:start }
+  .colophon .wordmark { font-size:1.46rem }
+  .colophon p { font-size:1.08rem }
+  .imprint { font-size:.63rem; letter-spacing:.045em; padding:18px 0 }
+  .panel { padding:46px 24px 28px }
+  .panel h2 { font-size:2rem }
+  .bag-item { grid-template-columns:70px 1fr auto; gap:10px }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  *,*::before,*::after { transition:none!important; animation:none!important }
+}
+/* Keep the fine strokes of the variable serif visible at screen resolution. */
+body { font-optical-sizing:none }
+h1,h2 { font-variation-settings:"opsz" 14 }
+h3,.wordmark { font-variation-settings:"opsz" 11 }
+.serif,.colophon p { font-variation-settings:"opsz" 9 }
+
+/* Product plate and purchase page */
+.detail { display:grid; grid-template-columns:1.21fr 1fr; gap:clamp(48px,6.25vw,106px); padding-top:clamp(36px,3.3vw,60px); align-items:start }
+.gallery { display:grid; grid-template-columns:clamp(72px,6.1vw,100px) 1fr; gap:clamp(14px,1.45vw,25px) }
+.rail { display:flex; flex-direction:column; gap:15px; align-items:center }
+.thumb { padding:4px; border:1px solid transparent; width:100% }
+.thumb[aria-pressed=true] { border-color:var(--ink) }
+.thumb:hover { border-color:var(--clay) }
+.thumb>span { display:block; aspect-ratio:4/5; overflow:hidden }
+.thumb img { height:100% }
+.studio { object-position:54.5% 50% }
+.sunlight { object-position:79.5% 50% }
+.daylight { transform:scale(1.5); transform-origin:50% 55% }
+.main-plate { width:100%; display:block; aspect-ratio:4/5; overflow:hidden; position:relative; cursor:zoom-in; background:var(--vellum) }
+.main-plate img { height:100%; position:absolute; inset:0 }
+.plate-foot { display:flex; align-items:center; justify-content:space-between; padding-top:13px; color:var(--muted); font-size:.71rem }
+.plate-foot .mono { font-size:.69rem }
+.plate-foot .enlarge { display:flex; align-items:center; gap:8px; font-size:.78rem }
+#lightbox { background:var(--paper); width:fit-content; max-width:96vw; max-height:96dvh; margin:auto }
+#lightbox .panel { padding:0 }
+#lightbox .close { background:var(--paper); z-index:1 }
+#lightbox img { max-width:96vw; max-height:92dvh; width:auto; object-fit:contain }
+.breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:12px; color:var(--clay); letter-spacing:.12em; font-size:.71rem }
+.breadcrumb a:hover { text-decoration:underline; text-underline-offset:4px }
+.breadcrumb .sep { color:var(--sand) }
+.breadcrumb :lang(zh) { font-size:.86rem }
+.detail-info { align-self:start }
+.detail-title { margin:23px 0 12px; font-size:clamp(2.65rem,4.15vw,4.5rem) }
+.detail-materials { color:var(--muted); font-size:1.01rem }
+.price-row { display:flex; align-items:center; gap:24px; margin:15px 0 24px }
+.detail-price { font:500 1.8rem/1.3 var(--sans); letter-spacing:-.035em }
+.shipping { color:var(--muted); font-size:.83rem; border-left:1px solid var(--sand); padding-left:22px }
+.specs { border-collapse:collapse; width:100%; text-align:left; font-size:.93rem; border-block:1px solid var(--sand) }
+.specs th,.specs td { padding:15px 0; vertical-align:middle }
+.specs th { width:30.5%; border-right:1px solid var(--sand); padding-right:10px; font-size:.7rem; letter-spacing:.13em }
+.specs td { padding-left:22px; font-weight:580 }
+.specs a:hover { color:var(--clay) }
+.specs tr+tr { border-top:1px solid var(--sand) }
+.specs .mono { font-size:.82rem; letter-spacing:.04em; color:var(--clay) }
+.specs .subtle { font-size:.86rem; font-weight:450; margin-left:4px }
+.series-link { display:inline-block; margin-top:12px; color:var(--muted); font-size:.81rem; text-wrap:balance }
+.series-link :lang(zh) { white-space:nowrap; letter-spacing:.08em }
+.series-link:hover { color:var(--clay) }
+.size-select { min-inline-size:0; margin-top:26px }
+.size-label { display:flex; align-items:center; justify-content:space-between; width:100%; margin-bottom:14px }
+.size-label .rule-link { font-size:.82rem }
+.sizes { display:grid; grid-template-columns:repeat(4,1fr); gap:10px }
+.sizes label { display:block; position:relative; cursor:pointer }
+.sizes input { position:absolute; opacity:0; width:1px; height:1px; inset:50%; margin:0 }
+.sizes span { display:block; text-align:center; padding:12px 0; font-size:.91rem; line-height:1.55; font-weight:530; border:1px solid var(--sand) }
+.sizes label:hover span { border-color:var(--ink) }
+.sizes input:checked+span { color:var(--linen); background:var(--ink); border-color:var(--ink) }
+.sizes input:focus-visible+span { outline:2px solid var(--clay); outline-offset:3px }
+.add { width:100%; margin:20px 0 25px; min-height:55px; font-size:.82rem }
+.detail-info summary { padding:16px 0 }
+.note-section { margin-top:clamp(68px,7vw,125px); padding-top:clamp(58px,5.3vw,88px); border-top:1px solid var(--sand) }
+.open-note { width:92%; display:grid; grid-template-columns:1fr 1fr; margin:auto; border:1px solid var(--sand); background:var(--paper); box-shadow:0 2px 0 var(--linen), 0 3px 0 var(--sand),0 9px 18px rgb(31 29 26 / .045) }
+.note-photo { position:relative; display:flex; flex-direction:column; padding:clamp(24px,3.3vw,56px); background:linear-gradient(to left,rgb(216 207 194 / .34),transparent 6%) }
+.note-photo .media { flex:1; min-height:320px }
+.note-photo img { position:absolute; inset:0; object-position:50% 54%; transform:scale(1.95); transform-origin:50% 54% }
+.note-photo figcaption { display:flex; justify-content:space-between; gap:10px; margin-top:16px; color:var(--muted); font-size:.7rem }
+.note-text { border-left:1px solid var(--sand); padding:clamp(32px,4vw,74px); align-content:center }
+.note-text .seal { width:76px; margin:0 0 26px }
+.note-text h3 { font-size:clamp(1.9rem,2.6vw,3rem); margin:9px 0 24px }
+.note-text .note-story { text-wrap:pretty; color:rgb(31 29 26 / .83); line-height:1.8 }
+.note-text blockquote { font-size:1.08rem; line-height:2; margin:25px 0 22px; letter-spacing:.05em; text-wrap:pretty; color:var(--clay); padding-top:21px; border-top:1px solid var(--sand) }
+.signature { font-size:1.25rem; letter-spacing:-.015em; font-style:italic }
+@media(max-width:1180px) {
+  .detail { grid-template-columns:1.13fr 1fr; gap:4vw }
+  .gallery { grid-template-columns:65px 1fr }
+  .specs th { width:28%; letter-spacing:.07em }
+  .specs td { padding-left:14px; font-size:.87rem }
+  .specs .subtle { font-size:.81rem }
+  .detail-title { font-size:4.15vw }
+  .price-row { gap:12px }
+  .shipping { padding-left:13px }
+  .detail-info summary { padding-block:14px }
+  .open-note { width:100% }
+}
+@media(max-width:960px) {
+  .detail { grid-template-columns:1fr 1fr }
+  .gallery { grid-template-columns:1fr }
+  .rail { grid-row:2; flex-direction:row; gap:8px }
+  .thumb { width:72px }
+  .specs .subtle { display:block; margin:4px 0 0 }
+  .specs th { font-size:.66rem }
+  .note-photo img { transform:scale(1.5) }
+}
+@media(max-width:760px) {
+  .detail,.open-note { display:block }
+  .detail { max-width:535px; padding-top:22px }
+  .gallery { gap:12px }
+  .rail { gap:9px }
+  .thumb { width:66px; padding:3px }
+  .plate-foot { padding-top:10px }
+  .detail-info { margin-top:24px }
+  .breadcrumb { font-size:.65rem; gap:9px }
+  .detail-title { font-size:clamp(2.16rem,10vw,3.5rem); margin-top:14px }
+  .detail-materials { font-size:.92rem }
+  .detail-price { font-size:1.57rem }
+  .shipping { font-size:.78rem }
+  .specs th { width:32% }
+  .specs td { padding-left:12px }
+  .sizes { gap:6px }
+  .sizes span { font-size:.84rem }
+  .note-section { padding-top:42px; max-width:535px }
+  .note-photo { padding:21px; background:linear-gradient(to top,rgb(216 207 194 / .28),transparent 5%) }
+  .note-photo .media { min-height:auto; flex:auto; aspect-ratio:1.15 }
+  .note-photo img { transform:scale(1.85) }
+  .note-photo figcaption { font-size:.63rem; letter-spacing:.055em }
+  .note-text { padding:28px 24px; border-top:1px solid var(--sand); border-left:0 }
+  .note-text::after { width:100%; height:20px; background:linear-gradient(rgb(31 29 26 / .06),transparent) }
+  .note-text .seal { width:64px; margin-bottom:20px }
+  .note-text p,.note-text blockquote { font-size:.93rem }
+  .note-text .signature { font-size:1.12rem }
+}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs><g id="leaf"><path stroke-width="1.25" d="M0 0C10-19 34-13 55-7C39-5 21 16 0 0Z"/>
+      <path d="M0 0Q24-5 52-7M2 0Q21-13 45-8M1 0Q23 7 48-6" />
+      <path stroke-width=".7" d="M7-1Q13-8 19-10M13-2Q19-9 25-11M20-3Q23-7 31-10M28-4L37-9M34-5L42-9M7-1L18 5M13-2L25 4M20-3L32 2M28-4L38 0M34-5L43-3M10-6L13-10M23 1L27 4"/></g><g id="blossom"><path stroke-width=".95" d="M0 0C-10-1-7-8-3-6Q-2-12 2-8Q8-8 5-2Q10 4 3 4Q-3 10-4 3Q-9 2-6-2M-4-5L0 0L2-6M5-1L0 0L2 4M0 0L-3 2"/><circle r="1.6" stroke="none" fill="currentColor"/></g></defs>
+  <symbol id="cassia" viewBox="0 0 120 120" fill="none" stroke="currentColor">
+    <g stroke-width=".94"><path transform="rotate(0 60 60)" d="M60 1V12"/> <path transform="rotate(15 60 60)" d="M60 4V8.8"/> <path transform="rotate(30 60 60)" d="M60 4V8.8"/> <path transform="rotate(45 60 60)" d="M60 4V8.8"/> <path transform="rotate(60 60 60)" d="M60 4V8.8"/> <path transform="rotate(75 60 60)" d="M60 4V8.8"/> <path transform="rotate(90 60 60)" d="M60 1V12"/> <path transform="rotate(105 60 60)" d="M60 4V8.8"/> <path transform="rotate(120 60 60)" d="M60 4V8.8"/> <path transform="rotate(135 60 60)" d="M60 4V8.8"/> <path transform="rotate(150 60 60)" d="M60 4V8.8"/> <path transform="rotate(165 60 60)" d="M60 4V8.8"/> <path transform="rotate(180 60 60)" d="M60 1V12"/> <path transform="rotate(195 60 60)" d="M60 4V8.8"/> <path transform="rotate(210 60 60)" d="M60 4V8.8"/> <path transform="rotate(225 60 60)" d="M60 4V8.8"/> <path transform="rotate(240 60 60)" d="M60 4V8.8"/> <path transform="rotate(255 60 60)" d="M60 4V8.8"/> <path transform="rotate(270 60 60)" d="M60 1V12"/> <path transform="rotate(285 60 60)" d="M60 4V8.8"/> <path transform="rotate(300 60 60)" d="M60 4V8.8"/> <path transform="rotate(315 60 60)" d="M60 4V8.8"/> <path transform="rotate(330 60 60)" d="M60 4V8.8"/> <path transform="rotate(345 60 60)" d="M60 4V8.8"/></g>
+    <circle cx="60" cy="60" r="48.5" stroke-width=".72"/>
+    <g stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke-width="1.55" d="M32 92Q44 80 52 64T77 33M48 71Q47 64 40 54M52 65Q58 61 69 62M64 46L59 35"/>
+    <path d="M39 85Q51 70 54 62L67 48M51 69L54 81M53 66Q65 67 73 76M61 50L73 49M68 41L79 42M51 72L65 85M44 62L34 63"/>
+    <g transform="translate(45 62) rotate(-113) scale(.67 .78)"><use href="#leaf"/></g>
+    <g transform="translate(58 57) rotate(-83) scale(.62 .65)"><use href="#leaf"/></g>
+    <g transform="translate(65 45) rotate(-23) scale(.7 .72)"><use href="#leaf"/></g>
+    <g transform="translate(57 63) rotate(-3) scale(.76 .74)"><use href="#leaf"/></g>
+    <g transform="translate(49 72) rotate(44) scale(.59 .51)"><use href="#leaf"/></g>
+    <g transform="translate(74 78) scale(.81)"><use href="#blossom"/></g>
+    <g transform="translate(82 72) scale(.59)"><use href="#blossom"/></g>
+    <g transform="translate(68 85) scale(.46)"><use href="#blossom"/></g>
+    <g transform="translate(34 65) scale(.72)"><use href="#blossom"/></g>
+    <g transform="translate(31 56) scale(.49)"><use href="#blossom"/></g>
+    <path d="M68 73L80 73M65 71L67 84M35 64L32 56M71 49L80 46"/>
+    <ellipse cx="82" cy="45" rx="2.6" ry="1.8" transform="rotate(-25 82 45)"/>
+    <ellipse cx="76" cy="50" rx="2.7" ry="1.9" transform="rotate(20 76 50)"/>
+    <ellipse cx="42" cy="70" rx="1.6" ry="2.6" transform="rotate(-35 42 70)"/>
+    </g></symbol></svg>
+  <header class="masthead" id="top">
+    <div class="ship">Free US shipping on orders $75+</div>
+    <nav class="wrap nav" aria-label="Main">
+      <div class="navside">
+        <button class="menu-button" aria-label="Open menu" data-panel="menu"></button>
+        <a href="home.html#shop">Shop</a>
+        <a href="almanac.html" >Almanac</a>
+      </div>
+      <a class="wordmark" href="home.html" aria-label="Cassia Fold home">CASSIA FOLD</a>
+      <div class="navside">
+        <button data-panel="story">Our Story</button>
+        <button data-panel="faq">FAQ</button>
+        <button class="bag-link" data-panel="bag">
+          <svg viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M2 6h14l1 13H1zM5.4 8V4.7a3.6 3.6 0 0 1 7.2 0V8"/></svg>
+          <span>Bag (<span id="bag-count">0</span>)</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="detail wrap" aria-label="Bracelet details">
+      <div class="gallery">
+        <div class="rail" role="group" aria-label="Product photographs">
+          <button class="thumb" aria-pressed="true" aria-label="View studio photograph"><span><img class="studio" src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></span></button>
+          <button class="thumb" aria-pressed="false" aria-label="View daylight photograph"><span><img class="daylight" src="images/img-04.jpg" alt="Sharon’s Bloom in a hand in daylight"></span></button>
+          <button class="thumb" aria-pressed="false" aria-label="View sunlight photograph"><span><img class="sunlight" src="images/hero-sharon.png" alt="Sharon’s Bloom held in direct sunlight"></span></button>
+        </div>
+        <figure>
+          <button class="main-plate" data-panel="lightbox" aria-label="Enlarge photograph">
+            <img class="studio" src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine" fetchpriority="high">
+          </button>
+          <figcaption class="plate-foot">
+            <span class="mono" id="plate-index" aria-live="polite">01 / 03 &nbsp; · &nbsp; Studio</span>
+            <button class="enlarge link" data-panel="lightbox">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5.3"/><path d="M10.4 10.4L15.2 15.2M6.5 3.5v6M3.5 6.5h6"/></svg>Enlarge
+            </button>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="detail-info">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="home.html#shop">Shop</a><span class="sep">/</span>
+          <a class="element-link" href="almanac.html?element=Wood">Wood <span lang="zh">木</span></a><span class="sep">/</span>
+          <a class="term-link" href="almanac.html?term=06"><span lang="zh">谷雨</span> Grain Rain</a>
+        </nav>
+        <h1 class="detail-title">Sharon’s Bloom</h1>
+        <p class="detail-materials">Flower agate, amazonite &amp; garnet</p>
+        <div class="price-row"><span class="detail-price">$52</span><span class="shipping">Free US shipping on orders $75+</span></div>
+        <table class="specs" aria-label="24 Solar Terms Series details">
+          <tbody>
+            <tr><th class="label" scope="row">Five Element</th>
+              <td><a class="element-spec" href="almanac.html?element=Wood">Wood · <span lang="zh">木</span> <span class="subtle">(Wood feeds Fire / <span lang="zh">木生火</span>)</span></a></td></tr>
+            <tr><th class="label" scope="row">Solar Term</th>
+              <td><a class="term-spec" href="almanac.html?term=06"><span class="mono">06/24 · </span><span lang="zh">谷雨</span> Grain Rain <span class="subtle">(Late Spring)</span></a></td></tr>
+          </tbody>
+        </table>
+        <a class="series-link" href="almanac.html">Part of the 24 Solar Terms Series · <span lang="zh">二十四节气系列</span></a>
+        <form id="purchase">
+          <fieldset class="size-select">
+            <legend class="size-label"><span class="label">Wrist size</span>
+              <button type="button" class="rule-link" data-panel="measure">How to measure</button>
+            </legend>
+            <div class="sizes"><label><input name="wrist" type="radio" value="15" ><span>15 cm</span></label><label><input name="wrist" type="radio" value="16" checked><span>16 cm</span></label><label><input name="wrist" type="radio" value="17" ><span>17 cm</span></label><label><input name="wrist" type="radio" value="18" ><span>18 cm</span></label></div>
+          </fieldset>
+          <button type="submit" class="primary add">Add to cart — $52</button>
+        </form>
+        <div class="care">
+          <details><summary>Materials &amp; Five-Element Note</summary><p>Flower agate, amazonite and garnet. In the Five Elements, spring belongs to Wood. The garnets bring in the red of Fire, the element of summer. Each stone varies in color and pattern.</p></details>
+<details><summary>Sizing &amp; Care</summary><p>Choose your wrist measurement in centimeters. Roll the bracelet gently over your hand and wipe the stones with a soft, dry cloth. Store it separately from other jewelry.</p></details>
+<details><summary>Shipping &amp; Returns</summary><p>US shipping is free on orders of $75 or more. Returns and exchanges are available within 30 days. We offer complimentary restringing for the first 90 days.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="note-section wrap" id="note">
+      <header class="section-title">
+      <div class="kicker" lang="zh">对折小笺</div>
+      <h2>The Folded Note</h2>
+      
+    </header>
+      <div class="open-note">
+        <figure class="note-photo">
+          <div class="media"><img src="images/img-04.jpg" alt="Sharon’s Bloom in the palm of a hand in daylight"></div>
+          <figcaption class="mono"><span>No. 01 · Sharon’s Bloom</span><span>Daylight</span></figcaption>
+        </figure>
+        <div class="note-text shine">
+          <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg>
+          <div class="eyebrow" lang="zh">谷雨 · 木生火</div>
+          <h3>Grain Rain</h3>
+          <p class="note-story">Grain Rain is the last solar term of spring. Turn the bracelet until you see a sliver of garnet beside the green amazonite. In the Five Elements, Wood feeds Fire. That little flash of red is the first sign of summer.</p>
+          <blockquote lang="zh">谷雨 · 木生火｜一抹青里透出一点红，夏天就快到了。</blockquote>
+          <p class="serif signature">— Founder, Cassia Fold</p>
+        </div>
+      </div>
+    </section>
+    <dialog id="lightbox" aria-label="Enlarged photograph">
+      <div class="panel"><button class="close" data-close aria-label="Close photograph"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg></button>
+      <img src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></div>
+    </dialog>
+  </main>
+  <footer>
+    <div class="wrap colophon">
+      <div><a class="wordmark" href="home.html">CASSIA FOLD</a><p>A stone to keep. A note to unfold.</p></div>
+      <nav class="colophon-links label" aria-label="Footer">
+        <a href="home.html#shop">Shop</a><a href="almanac.html">Almanac</a>
+        <button data-panel="story">Our Story</button><button data-panel="faq">FAQ</button>
+      </nav>
+    </div>
+    <div class="wrap imprint mono"><span>© Cassia Fold</span><span>United States &nbsp; / &nbsp; USD $</span></div>
+  </footer>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <div id="menu-title" class="wordmark">CASSIA FOLD</div>
+      <nav class="menu-list"><a data-close href="home.html#shop">Shop</a><a href="almanac.html">Almanac</a>
+        <button data-panel="story">Our Story</button><button data-panel="faq">FAQ</button></nav>
+    </div>
+  </dialog>
+  <dialog id="story" aria-labelledby="story-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg><span class="eyebrow">Our story</span><h2 id="story-title">Why Cassia Fold?</h2>
+      <p>Look at the cut end of a piece of cassia bark. The edges curl toward each other, like a letter folded by hand. That fold gave us our name.</p>
+      <p>We choose natural stones for the way a color or a line inside them recalls a season. Our palette draws on the Five Elements of traditional Chinese medicine. The 24 Solar Terms Series gives each piece its place in the year.</p>
+      <p>Inside every box is a folded linen card. We print a few words about the bracelet’s season on one side and leave room for your own on the other.</p>
+      <p class="serif">— Founder, Cassia Fold</p><a class="secondary" href="almanac.html">Explore the series</a>
+    </div>
+  </dialog>
+  <dialog id="faq" aria-labelledby="faq-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <span class="eyebrow">Cassia Fold</span><h2 id="faq-title">Frequently asked questions</h2>
+      <details><summary>How do I find my size?</summary><p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in centimeters. If you’re between sizes, choose the larger one for a looser fit.</p></details>
+<details><summary>Will the stones look exactly like the photo?</summary><p>Natural stone varies in color, pattern and translucency. Look through the gallery to see the beads in different light.</p></details>
+<details><summary>What comes in the box?</summary><p>Each bracelet comes with a folded linen card bearing a letterpress note about its element and season.</p></details>
+<details><summary>How do shipping and returns work?</summary><p>US shipping is free on orders of $75 or more. Returns and exchanges are available within 30 days. We offer complimentary restringing for the first 90 days.</p></details>
+    </div>
+  </dialog>
+  <dialog id="measure" aria-labelledby="measure-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <span class="eyebrow">Wrist size</span><h2 id="measure-title">How to measure</h2>
+      <p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in centimeters. If you’re between sizes, choose the larger one for a looser fit.</p><p>If you don’t have a tape, mark a strip of paper where the ends meet, then lay it against a ruler.</p>
+      <button class="secondary" data-close>Back to sizes</button>
+    </div>
+  </dialog>
+  <dialog id="bag" aria-labelledby="bag-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <span class="eyebrow">Cassia Fold</span><h2 id="bag-title">Your bag</h2>
+      <div id="bag-contents" aria-live="polite"></div>
+      <a class="secondary" data-close href="home.html#shop">Continue shopping</a>
+    </div>
+  </dialog>
+  <script>
+'use strict';
+const bracelets = [
+  {
+    "id": "01",
+    "name": "Sharon’s Bloom",
+    "price": 52,
+    "element": "Wood",
+    "han": "木",
+    "term": "Grain Rain",
+    "zh": "谷雨",
+    "n": "06",
+    "season": "Late Spring",
+    "materials": "Flower agate, amazonite & garnet",
+    "line": "Small garnets bring a hint of summer to the soft greens of spring.",
+    "image": "images/img-05-ai-sharon-s-bloom.png",
+    "real": "images/img-04.jpg",
+    "url": "pdp.html",
+    "alt": "Flower agate, green amazonite and garnet beads on linen and travertine"
+  },
+  {
+    "id": "02",
+    "name": "Lydia’s Thread",
+    "price": 56,
+    "element": "Metal",
+    "han": "金",
+    "term": "White Dew",
+    "zh": "白露",
+    "n": "15",
+    "season": "Autumn",
+    "materials": "Amethyst, clear quartz & silver-tone caps",
+    "line": "Light catches in the clear quartz like dew along the edge of a leaf.",
+    "image": "images/img-07-ai-lydia-s-thread.png",
+    "real": "images/img-06.jpg",
+    "url": "pdp.html?piece=02",
+    "alt": "Amethyst and clear quartz bracelet on a carved walnut tray"
+  },
+  {
+    "id": "03",
+    "name": "Ophir Light",
+    "price": 62,
+    "element": "Earth",
+    "han": "土",
+    "term": "Late Summer",
+    "zh": "长夏",
+    "n": "12",
+    "season": "Late Summer",
+    "materials": "Golden rutilated quartz",
+    "line": "Fine strands of gold catch the light as you turn your wrist.",
+    "image": "images/img-09-ai-ophir-light.png",
+    "real": "images/img-08.jpg",
+    "url": "pdp.html?piece=03",
+    "alt": "Golden threads inside quartz beads resting on pale stone and walnut"
+  }
+];
+
+// The mockup keeps a small bag on this device. No checkout or remote services.
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const pieceById = id => bracelets.find(item => item.id === id);
+const storageKey = 'cassia-fold.bag.v2';
+let bag = [];
+function readBag() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(raw)) bag = raw.filter(row =>
+      row && pieceById(row.id) && [15,16,17,18].includes(row.size) &&
+      Number.isInteger(row.qty) && row.qty > 0);
+  } catch { /* A private file tab can still keep a bag in memory. */ }
+  updateCount();
+}
+function updateCount() {
+  $('#bag-count').textContent = bag.reduce((acc, row) => acc + row.qty, 0);
+}
+function saveBag() {
+  try { localStorage.setItem(storageKey, JSON.stringify(bag)); } catch {}
+  updateCount();
+}
+function displayBag() {
+  const total = bag.reduce((acc,row) => acc + pieceById(row.id).price * row.qty, 0);
+  $('#bag-contents').innerHTML = !bag.length ? '<p>Your bag is empty.</p>' :
+    bag.map(({id,size,qty},i) => {
+      const item = pieceById(id);
+      return `<div class="bag-item">
+        <img src="${item.image}" alt="">
+        <div><h3><a href="${item.url}">${item.name}</a></h3>
+        <span class="mono">${size} cm</span>
+        <div class="qty">
+          <button data-row="${i}" data-delta="-1" aria-label="Remove one ${item.name}">−</button>
+          ${qty}
+          <button data-row="${i}" data-delta="1" aria-label="Add one ${item.name}">+</button>
+        </div></div><span>$${item.price * qty}</span></div>`;
+    }).join('') + `<div class="total"><span>Subtotal</span><span>$${total}</span></div>
+      <p>${total >= 75 ? 'Your order qualifies for free US shipping.' : 'Free US shipping on orders $75+'}</p>`;
+}
+function openPanel(name) {
+  $('dialog[open]')?.close();
+  if (name === 'bag') displayBag();
+  document.getElementById(name).showModal();
+}
+document.addEventListener('click', event => {
+  const control = event.target.closest('[data-panel],[data-close],[data-row]');
+  if (control?.hasAttribute('data-panel')) openPanel(control.dataset.panel);
+  if (control?.hasAttribute('data-close')) control.closest('dialog').close();
+  if (control?.hasAttribute('data-row')) {
+    const {row,delta} = control.dataset;
+    bag[row].qty += Number(delta);
+    bag = bag.filter(item => item.qty > 0);
+    saveBag();
+    displayBag();
+    ($(`[data-row="${row}"][data-delta="${delta}"]`) || $('#bag .close')).focus();
+  }
+  if (event.target.nodeName === 'DIALOG') event.target.close();
+});
+readBag();
+window.addEventListener('pageshow',readBag);
+window.addEventListener('storage',readBag);
+
+const piece = pieceById(new URLSearchParams(location.search).get('piece')) || bracelets[0];
+const thumbs = $$('.thumb');
+const han = value => `<span lang="zh">${value}</span>`;
+const photos = ['Studio','Daylight','Sunlight'];
+
+// The same detail template serves the other two direct catalogue links.
+if (piece.id !== '01') {
+  const metal = piece.id === '02';
+  const elementPath = 'almanac.html?element=' + piece.element;
+  const termPath = 'almanac.html?term=' + piece.n;
+  const association = metal ? 'Autumn clarity / 金之收敛' : 'Late Summer / 土之守中';
+  const notes = metal
+    ? 'Amethyst and clear quartz, with silver-tone caps around a pale green focal bead. Metal is the element of autumn. The line of light through the quartz recalls White Dew.'
+    : 'Natural golden rutilated quartz. Fine strands of rutile give each bead a different pattern. In the Five Elements, gold ripening in the fields is a color of Earth.';
+  document.title = piece.name + ' · Cassia Fold';
+  $('.element-link').href = $('.element-spec').href = elementPath;
+  $('.term-link').href = $('.term-spec').href = termPath;
+  $('.element-link').innerHTML = piece.element + ' ' + han(piece.han);
+  $('.term-link').innerHTML = han(piece.zh) + ' ' + piece.term;
+  $('.detail-title').textContent = piece.name;
+  $('.detail-materials').textContent = piece.materials;
+  $('.detail-price').textContent = '$' + piece.price;
+  $('.add').textContent = 'Add to cart — $' + piece.price;
+  $('.element-spec').innerHTML = `${piece.element} · ${han(piece.han)} <span class="subtle">(${association})</span>`;
+  $('.term-spec').innerHTML = metal
+    ? `<span class="mono">${piece.n}/24 · </span>${han(piece.zh)} ${piece.term} <span class="subtle">(Autumn)</span>`
+    : `<span class="mono">${piece.n}/24 · </span>${han('大暑')} Major Heat<br>${han(piece.zh)} ${piece.term} <span class="subtle">(12–14 ${han('大暑–处暑')})</span>`;
+  $('.care details p').textContent = notes;
+  const studio = $('img',thumbs[0]);
+  studio.src = piece.image;
+  studio.alt = piece.alt;
+  const real = $('img',thumbs[1]);
+  real.src = $('.note-photo img').src = piece.real;
+  real.alt = $('.note-photo img').alt = piece.name + ' photographed in daylight';
+  $('.note-photo img').style.transform = 'scale(1.2)';
+  $('.note-photo figcaption span').textContent = 'No. ' + piece.id + ' · ' + piece.name;
+  $('.note-text .eyebrow').textContent = metal ? '白露 · 金之收敛' : '长夏 · 土之守中';
+  $('.note-text h3').textContent = piece.term;
+  $('.note-story').textContent = metal
+    ? 'At White Dew, the mornings turn cool. Follow the line of amethyst and you’ll see a glint in the clear quartz, as fine as the dew along a leaf. The silver-tone caps echo the crisp edges of autumn.'
+    : 'Between Major Heat and the End of Heat, the fields turn gold. We chose rutilated quartz for the same warm color. Turn one bead and the fine strands inside it catch the light like grain moving in the wind.';
+  $('.note-text blockquote').remove();
+  $('.signature').style.marginTop = '26px';
+  thumbs.pop().remove();
+}
+function showPhoto(index) {
+  thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed',String(index===i)));
+  const photo = $('img',thumbs[index]);
+  for (const img of [$('.main-plate img'), $('#lightbox img')]) {
+    img.src = photo.getAttribute('src');
+    img.alt = photo.alt;
+  }
+  $('.main-plate img').className = photo.className;
+  $('#plate-index').textContent = `0${index+1} / 0${thumbs.length}  ·  ${photos[index]}`;
+}
+thumbs.forEach((thumb,i) => thumb.addEventListener('click',()=>showPhoto(i)));
+showPhoto(0);
+$('#purchase').addEventListener('submit',event => {
+  event.preventDefault();
+  const size = Number(new FormData(event.currentTarget).get('wrist'));
+  const row = bag.find(item => item.id===piece.id && item.size===size);
+  if (row) row.qty++;
+  else bag.push({id:piece.id,size,qty:1});
+  saveBag();
+  openPanel('bag');
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F2EA">
+  <title>The Folded Almanac · Cassia Fold</title>
+  <style>
+/* Local type. PostScript names also work in file tabs that restrict file font requests. */
+@font-face {
+  font-family:"Bodoni Moda"; font-style:normal; font-weight:400 900;
+  src:local("BodoniModa-Regular"), url("fonts/bodoni.ttf") format("truetype");
+}
+@font-face {
+  font-family:"Bodoni Moda"; font-style:italic; font-weight:400 900;
+  src:local("BodoniModa-Italic"), url("fonts/bodoni-italic.ttf") format("truetype");
+}
+@font-face {
+  font-family:Manrope; font-weight:200 800;
+  src:local("Manrope-ExtraLight"), url("fonts/manrope.ttf") format("truetype");
+}
+@font-face {
+  font-family:"DM Mono"; font-weight:400;
+  src:local("DMMono-Regular"), url("fonts/dmmono.ttf") format("truetype");
+}
+@font-face {
+  font-family:"Noto Serif CJK SC"; font-weight:400;
+  src:local("NotoSerifCJKsc-Regular"), local("Noto Serif CJK SC"), url("fonts/NotoSerifCJK-Regular.ttc#NotoSerifCJKsc-Regular") format("collection");
+}
+:root {
+  --linen:#F6F2EA; --ink:#1F1D1A; --clay:#8C5A3C; --sage:#7A8B7B; --sand:#D8CFC2;
+  --paper:#FBF8F3; --vellum:#ECE5DA; --earth:#E9E1D4;
+  --muted:rgb(31 29 26 / .71);
+  --chinese:"Noto Serif CJK SC",serif;
+  --display:"Bodoni Moda",var(--chinese);
+  --sans:Manrope,var(--chinese);
+  --mono:"DM Mono",var(--chinese);
+  --edge:clamp(24px,5cqw,94px);
+  --gap:clamp(16px,1.8cqw,32px);
+  --section:clamp(80px,8cqw,144px);
+}
+* { box-sizing:border-box; border-radius:0 }
+html { scroll-behavior:smooth; scroll-padding-top:32px }
+body,h1,h2,h3,h4,p,figure,ul,blockquote,fieldset,legend { margin:0; padding:0 }
+body { background:var(--linen); color:var(--ink); font:450 1rem/1.65 var(--sans); -webkit-font-smoothing:antialiased; font-synthesis:none }
+h1,h2,h3,h4,.serif { font:400 1em/1.12 var(--display); letter-spacing:-.036em }
+:lang(zh) { font-family:var(--chinese); font-weight:400; font-style:normal }
+a,button { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
+button { display:inline-block; background:transparent; font:inherit; padding:0; border:0; cursor:pointer }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid var(--clay); outline-offset:4px }
+button,summary,a { touch-action:manipulation }
+button:disabled { cursor:default }
+img,svg { display:block; max-width:100% }
+img { width:100%; object-fit:cover }
+img,fieldset { border:0 }
+[hidden],dialog:not([open]) { display:none!important }
+::selection { background:var(--sand); color:var(--ink) }
+.wrap { max-width:1540px; margin-inline:auto; width:calc(100% - var(--edge) * 2) }
+.mono,.eyebrow,.label,.nav,.primary,.secondary,.tag,.text-link,.breadcrumb {
+  text-transform:uppercase; font:600 .75rem/1.5 var(--sans); letter-spacing:.14em
+}
+.mono,.eyebrow,.tag { font:400 .75rem/1.5 var(--mono); letter-spacing:.09em }
+.eyebrow { color:var(--clay); letter-spacing:.15em }
+.label { font-weight:650 }
+.text-link { display:inline-block; padding-block:4px; border-bottom:1px solid; transition:color .18s }
+.text-link:hover,.nav a:not(.wordmark):hover,.nav button:hover,.link:hover,footer a:hover,footer button:hover { color:var(--clay) }
+.primary,.secondary { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:14px 34px; border:1px solid var(--ink); transition:background-color .25s,color .25s }
+.primary,.secondary:hover { background:var(--ink); color:var(--linen) }
+.secondary,.primary:hover { background:transparent; color:var(--ink) }
+.pair { display:flex; flex-wrap:wrap; gap:8px }
+.tag { display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border:1px solid var(--sand); letter-spacing:.065em; font-size:.7rem; white-space:nowrap }
+.tag :lang(zh) { font-size:.79rem }
+.caption-dot { display:inline-block; background:var(--clay); height:6px; width:6px; flex:none }
+.rule-link { text-decoration:underline; text-underline-offset:.3em; text-decoration-thickness:1px }
+.rule-link:hover { color:var(--clay) }
+.media { display:block; overflow:hidden; position:relative; background:var(--vellum) }
+.media img { height:100%; transition:transform .65s ease }
+@media (hover:hover) { a:hover>.media img,a.media:hover img { transform:scale(1.035) } }
+.kicker { display:flex; gap:16px; align-items:center; justify-content:center; color:var(--clay); letter-spacing:.21em; font-size:1.03rem }
+.kicker::before,.kicker::after { content:""; height:1px; width:28px; background:currentColor; opacity:.63 }
+.section-title { text-align:center; padding-bottom:40px }
+.section-title :is(h2,h1) { text-wrap:balance; font-size:clamp(2.65rem,4cqw,4.35rem); margin-top:10px }
+.section-title p { margin:16px auto 0; max-width:630px; color:var(--muted); text-wrap:balance }
+.section { margin-top:var(--section) }
+.seal { color:var(--clay); flex:none }
+.subtle { color:var(--muted) }
+.shine { position:relative }
+.shine:after { content:""; pointer-events:none; position:absolute; inset:0 auto 0 0; width:7%; background:linear-gradient(90deg,rgb(31 29 26 / .095),rgb(31 29 26 / .022) 28%,transparent) }
+
+/* Masthead and colophon */
+.ship { text-align:center; font-size:.75rem; letter-spacing:.065em; line-height:1.4; padding:9px 14px; border-bottom:1px solid var(--sand) }
+.masthead { border-bottom:1px solid var(--sand) }
+.nav { display:grid; align-items:center; grid-template-columns:1fr auto 1fr; height:86px; letter-spacing:.15em }
+.navside { display:flex; align-items:center; gap:clamp(24px,3cqw,52px) }
+.navside:last-child { justify-content:flex-end }
+.nav button { font:inherit; letter-spacing:inherit; text-transform:inherit }
+.nav [aria-current=page] { color:var(--clay); border-bottom:1px solid; padding-bottom:4px; margin-bottom:-5px }
+.wordmark { display:inline-block; font:450 clamp(1.8rem,2.7cqw,2.75rem)/1.1 var(--display); letter-spacing:.112em; text-indent:.112em; white-space:nowrap }
+.bag-link { display:inline-flex; gap:9px; align-items:center }
+.bag-link svg { width:17px; height:19px; margin-bottom:3px }
+.menu-button { display:none }
+footer { margin-top:var(--section); border-top:1px solid var(--sand) }
+.colophon { display:flex; justify-content:space-between; gap:36px; align-items:center; padding:54px 0 46px }
+.colophon .wordmark { font-size:1.85rem; text-indent:0 }
+.colophon p { font:italic 400 1.22rem/1.45 var(--display); margin-top:11px }
+.colophon-links { display:flex; flex-wrap:wrap; gap:20px 36px; align-items:center }
+.colophon-links button { text-transform:inherit; letter-spacing:inherit }
+.imprint { border-top:1px solid var(--sand); display:flex; align-items:center; justify-content:space-between; padding:22px 0 30px; color:var(--muted); font-size:.7rem }
+
+/* Local shopping and reading panels */
+dialog { border:0; padding:0; width:min(535px,94cqw); max-height:92dvh; background:var(--paper); color:var(--ink); overscroll-behavior:contain }
+dialog::backdrop { background:rgb(31 29 26 / .36) }
+body:has(dialog[open]) { overflow:hidden }
+.panel { position:relative; padding:52px 42px 42px }
+.panel .close { position:absolute; top:12px; right:12px; display:grid; place-items:center; width:40px; height:40px }
+.panel h2 { font-size:2.6rem; margin:14px 0 26px }
+.panel p+p { margin-top:16px }
+.panel .primary,.panel .secondary { width:100%; margin-top:25px }
+.panel .pair { margin-bottom:17px }
+.panel .seal { width:88px; margin-bottom:24px }
+.panel .menu-list { display:grid; margin-top:20px }
+.menu-list > * { font:400 1.9rem/1.5 var(--display); border-bottom:1px solid var(--sand); padding:12px 0; text-align:left }
+details { border-bottom:1px solid var(--sand) }
+details:first-of-type { border-top:1px solid var(--sand) }
+summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:17px 0; font-weight:550; font-size:.95rem }
+summary::-webkit-details-marker { display:none }
+summary::after { content:""; display:block; width:14px; height:14px; flex:none; background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat }
+details[open] summary::after { background-size:100% 1px,0 0 }
+details p { padding:0 18px 20px 0; font-size:.94rem; color:var(--muted) }
+.bag-item { display:grid; grid-template-columns:96px 1fr auto; gap:16px; padding-block:22px; border-top:1px solid var(--sand) }
+.bag-item img { height:100%; max-height:132px }
+.bag-item h3 { font-size:1.32rem }
+.bag-item .mono { display:block; margin:8px 0 }
+.qty { display:flex; align-items:center; gap:14px; font-size:.87rem }
+.qty button { font-size:1.15rem; width:28px; height:32px; border:1px solid var(--sand) }
+.total { border-top:1px solid var(--ink); display:flex; justify-content:space-between; padding:18px 0; font-weight:650 }
+.panel small { font-size:.8rem; display:block; margin-top:12px; color:var(--muted) }
+@container phone (max-width:920px) {
+  .nav { height:72px }
+  .navside { gap:19px }
+  .nav,.label { font-size:.7rem }
+  .colophon { align-items:flex-start; flex-direction:column }
+}
+@container phone (max-width:760px) {
+  body .wrap { --edge:5.1cqw; --gap:16px; --section:70px }
+  .ship { font-size:.69rem; padding:7px 10px }
+  .nav { height:65px }
+  .navside> :not(.menu-button,.bag-link),.bag-link svg { display:none }
+  .menu-button { display:grid; width:44px; height:44px; place-content:center; gap:6px; margin-left:-10px }
+  .menu-button::before,.menu-button::after { content:""; width:23px; height:1px; background:var(--ink) }
+  .wordmark { font-size:clamp(1.28rem,5.9cqw,1.8rem); letter-spacing:.085em }
+  .nav { letter-spacing:.08em; font-size:.68rem }
+  .primary,.secondary { min-height:48px; font-size:.71rem; padding:13px 24px }
+  .section-title { padding-bottom:26px }
+  .section-title :is(h2,h1) { font-size:clamp(2rem,8.8cqw,2.65rem); line-height:1.18 }
+  .section-title p { font-size:.92rem; margin-top:12px }
+  .kicker { font-size:.92rem; gap:12px }
+  .kicker::before,.kicker::after { width:22px }
+  .colophon { gap:32px; padding:38px 0 }
+  .colophon-links { display:grid; grid-template-columns:1fr 1fr; width:100%; justify-items:start }
+  .colophon .wordmark { font-size:1.46rem }
+  .colophon p { font-size:1.08rem }
+  .imprint { font-size:.63rem; letter-spacing:.045em; padding:18px 0 }
+  .panel { padding:46px 24px 28px }
+  .panel h2 { font-size:2rem }
+  .bag-item { grid-template-columns:70px 1fr auto; gap:10px }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  *,*::before,*::after { transition:none!important; animation:none!important }
+}
+/* Keep the fine strokes of the variable serif visible at screen resolution. */
+body { font-optical-sizing:none }
+h1,h2 { font-variation-settings:"opsz" 14 }
+h3,.wordmark { font-variation-settings:"opsz" 11 }
+.serif,.colophon p { font-variation-settings:"opsz" 9 }
+
+/* Two facing pages, with an unprinted binding and a turned corner */
+.frontispiece { margin-top:clamp(22px,2.65cqw,48px) }
+.spread { display:grid; grid-template-columns:52fr 48fr; background:var(--paper); position:relative; isolation:isolate; box-shadow:0 1px 0 var(--sand),0 5px 12px rgb(31 29 26 / .035) }
+.hero-photo { min-height:100% }
+.hero-photo img { position:absolute; inset:0; object-position:84.5% 50% }
+.hero-page { min-height:clamp(522px,41cqw,710px); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:3.65cqw 20px; position:relative }
+.hero-page::before { content:""; position:absolute; right:0; top:0; width:clamp(34px,3.35cqw,58px); aspect-ratio:1; background:linear-gradient(45deg,var(--sand),var(--vellum) 49%,var(--linen) 50%); filter:drop-shadow(-2px 3px 2px rgb(31 29 26 / .08)) }
+.hero-page .seal { width:clamp(86px,7.55cqw,124px); margin-bottom:20px }
+.hero-page .eyebrow { letter-spacing:.2em; font-size:.72rem }
+.hero-page h1 { font-size:clamp(2.4rem,4.31cqw,4.65rem); line-height:1.1; letter-spacing:-.045em; margin:20px 0 22px }
+.hero-page h1 span { display:block }
+.hero-page p { max-width:420px; font-size:1rem; line-height:1.7; text-wrap:balance; color:rgb(31 29 26 / .81) }
+.hero-page .primary { margin-top:32px; min-width:240px }
+.plate-key,.credit,.axis-key,.term-ruler { display:flex; align-items:center }
+.plate-key { justify-content:space-between; padding:20px 0; border-bottom:1px solid var(--sand); gap:16px }
+.credit { gap:18px }
+.credit .mono { color:var(--clay) }
+.credit .serif { font-size:1.25rem; letter-spacing:-.025em }
+.credit .price { font-size:.9rem }
+.credit span+span { border-left:1px solid var(--sand); padding-left:18px }
+.axis-key { gap:20px; font-size:.73rem }
+.axis-key :lang(zh) { font-size:.94rem; margin-right:4px }
+.axis-key .scale-index { color:var(--clay) }
+.term-ruler { gap:6px; height:20px }
+.term-ruler i { height:6px; width:1px; background:var(--sand) }
+.term-ruler i:nth-child(6n + 1),.term-ruler i:last-child { height:12px; background:var(--ink); opacity:.54 }
+.term-ruler i:nth-child(6) { height:16px; background:var(--clay); width:2px }
+.elements { margin-top:clamp(64px,5.8cqw,108px) }
+/* The first leaf spans the height of the folio. The three small fields
+   share an upper register, with the walnut tray cut across the bottom. */
+.folio { display:grid; grid-template-columns:36fr 35fr 29fr; grid-template-rows:auto auto auto; gap:var(--gap); isolation:isolate }
+.folio > * { min-width:0; position:relative }
+.folio h3 { font-size:clamp(2.1rem,3.05cqw,3.45rem) }
+.folio .glyph { line-height:1; display:block }
+.folio .mono { font-size:.71rem }
+.folio .feature-name { display:flex; align-items:center; gap:14px; font-size:1.6rem; margin-top:16px }
+.folio .feature-name .mono { color:var(--clay) }
+.wood { grid-area:1/1/4/2; display:flex; flex-direction:column; border-left:2px solid var(--sage); padding-left:clamp(15px,1.6cqw,30px) }
+.wood-title { display:flex; align-items:center; justify-content:space-between; margin:2px 0 22px }
+.wood-title .mono { display:block; margin-top:10px }
+.wood .glyph { writing-mode:vertical-rl; overflow:clip; color:var(--sage); font-size:4rem }
+.wood .media { flex:1; min-height:24cqw; max-height:700px }
+.wood .media img { position:absolute; object-position:57% center }
+.wood-foot { margin-top:21px }
+.wood .feature-name { margin:0 0 16px }
+.wood .pair .tag:first-child { border-color:var(--sage) }
+.fire { grid-area:1/2/2/3; background:var(--clay); color:var(--linen); display:flex; flex-direction:column; justify-content:space-between; padding:clamp(22px,2cqw,36px); gap:14px }
+.fire-head { display:flex; justify-content:space-between; align-items:center; gap:8px }
+.fire .glyph { font-size:3.3rem }
+.fire-head h3 { font-style:italic }
+.fire .mono { letter-spacing:.08em }
+.fire p,.water p { font-size:.87rem; line-height:1.65 }
+.season-preview { border-top:1px solid rgb(246 242 234 / .5); padding-top:14px }
+.folio .release-status { display:block; white-space:nowrap }
+.earth { grid-area:1/3/3/4; align-self:stretch; background:var(--earth); padding:20px 0 20px 9%; display:flex; flex-direction:column; justify-content:center; gap:16px }
+.earth-top { display:flex; align-items:center; justify-content:space-between; padding-right:9% }
+.earth h3 { font-size:2rem }
+.earth .glyph { position:absolute; left:50%; transform:translateX(-50%); font-size:2.2rem }
+.earth .media { margin-left:6%; flex:auto; min-height:145px; position:relative; border:6px solid var(--paper); border-right:0 }
+.earth .media img { position:absolute; width:134%; max-width:none; height:134%; left:-12%; top:-25%; object-position:center 59% }
+.earth .feature-name { margin:0 0 12px; font-size:1.4rem }
+.earth .pair { gap:5px }
+.earth .tag { border-color:rgb(31 29 26 / .25); padding:3px 7px }
+.water { grid-area:2/2/3/3; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:clamp(18px,1.6cqw,30px) 5%; border-block:4px double var(--sand) }
+.water .glyph { writing-mode:vertical-rl; overflow:clip; font-size:clamp(2.6rem,4cqw,4.6rem) }
+.water h3 { font-size:2.05rem; margin-bottom:8px }
+.water p { color:var(--muted); margin-top:12px }
+.metal { grid-area:3/2/4/4; display:grid; grid-template-columns:43fr 57fr; background:var(--ink); color:var(--linen) }
+.metal-copy { padding:clamp(22px,2.3cqw,42px); display:flex; flex-direction:column; justify-content:center; align-items:start }
+.metal .glyph { font-size:clamp(3.4rem,5cqw,5.8rem); margin-bottom:16px }
+.metal .mono { color:var(--sand) }
+.metal h3 { margin:4px 0 24px }
+.metal .tag { border-color:rgb(216 207 194 / .5); padding:4px 7px }
+.metal .feature-name { font-size:1.4rem }
+.metal .feature-name .mono { color:var(--sand) }
+.metal .media img { position:absolute; inset:0 }
+.folio > a:hover h3 { text-decoration:underline; text-underline-offset:.15em; text-decoration-thickness:1px }
+@container phone (max-width:1140px) {
+  .folio .tag { font-size:.62rem; padding:4px 6px }
+  .folio .mono { font-size:.65rem }
+  .folio .feature-name { font-size:1.25rem; gap:10px }
+  .earth-top .mono { display:none }
+  .earth .glyph { position:static; transform:none }
+  .metal { grid-template-columns:46fr 54fr }
+  .hero-page p { font-size:.94rem; max-width:355px }
+  .hero-page h1 { margin-block:20px }
+  .hero-page { min-height:460px }
+}
+@container phone (max-width:960px) {
+  .folio { grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto }
+  .wood { grid-area:1/1/3/2 }
+  .fire { grid-area:1/2/2/3 }
+  .earth { grid-area:2/2/3/3; aspect-ratio:1 }
+  .metal { grid-area:3/1/4/3; grid-template-columns:42fr 58fr }
+  .water { grid-area:4/1/5/3 }
+  .water .glyph { font-size:3.7rem }
+  .hero-page { min-height:405px; padding:34px 16px }
+  .hero-page h1 { font-size:4.32cqw; margin:18px 0 14px }
+  .hero-page .primary { min-width:auto; padding:13px 20px; min-height:44px; margin-top:24px; font-size:.7rem }
+  .hero-page .seal { width:70px; margin-bottom:13px }
+  .hero-page .eyebrow { font-size:.65rem }
+  .hero-page p { font-size:.87rem }
+  .term-ruler { gap:3px }
+  .axis-key { gap:14px }
+}
+@container phone (max-width:760px) {
+  .frontispiece { margin-top:var(--edge) }
+  .spread { display:flex; flex-direction:column; max-width:540px; margin:auto }
+  .hero-photo { width:100%; aspect-ratio:1.24; min-height:auto }
+  .hero-page { min-height:0; padding:27px 12px 32px }
+  .hero-page::before { top:auto; bottom:0; width:27px; transform:scaleY(-1) }
+  .hero-page::after { width:100%; height:13px; background:linear-gradient(rgb(31 29 26 / .08),transparent) }
+  .hero-page .seal { width:62px; margin-bottom:12px }
+  .hero-page .eyebrow { font-size:.62rem }
+  .hero-page h1 { font-size:clamp(1.85rem,9.28cqw,3rem); margin:13px 0 15px; line-height:1.11 }
+  .hero-page p { max-width:315px; font-size:.86rem; line-height:1.58 }
+  .hero-page .primary { margin-top:21px; min-height:46px; padding-inline:25px }
+  .plate-key { max-width:540px; margin:auto; padding:15px 0; gap:10px 20px; flex-wrap:wrap }
+  .term-ruler,.axis-key .scale-index { display:none }
+  .credit { gap:9px; width:100% }
+  .credit span+span { padding-left:11px }
+  .credit .serif { font-size:1.13rem }
+  .credit .mono,.axis-key { font-size:.67rem }
+  .credit .price { margin-left:auto; border:none; font-size:.85rem }
+  .axis-key { gap:12px }
+  .axis-key :lang(zh) { font-size:.8rem }
+  .elements { margin-top:58px }
+  .folio { display:flex; flex-direction:column; max-width:540px; margin:auto; gap:22px }
+  .wood { padding-left:16px }
+  .wood .media { flex:auto; aspect-ratio:.93; min-height:0 }
+  .wood .glyph { font-size:3.3rem }
+  .wood-title { margin-bottom:17px }
+  .wood-foot { margin-top:16px }
+  .wood .feature-name { font-size:1.42rem; margin-bottom:12px }
+  .folio .tag { font-size:.65rem }
+  .folio .mono { font-size:.69rem }
+  .fire { padding:24px; gap:18px }
+  .earth { width:100%; aspect-ratio:1; padding-left:8%; gap:17px }
+  .earth-top .mono { display:block }
+  .earth .glyph { position:absolute; transform:translateX(-50%) }
+  .earth .media { min-height:100px }
+  .metal { grid-template-columns:1fr; grid-template-rows:auto auto }
+  .metal-copy { display:grid; grid-template-columns:auto 1fr; gap:7px 20px; align-items:center; padding:24px }
+  .metal-copy .glyph { grid-row:1/3; margin:0 }
+  .metal-copy h3 { margin:0 }
+  .metal-copy .pair,.metal .feature-name { grid-column:1/3 }
+  .metal-copy .pair { margin-top:13px }
+  .metal .feature-name { margin-top:9px }
+  .metal .media { aspect-ratio:1.45 }
+  .water { padding:31px 18px }
+  .water .glyph { font-size:3rem }
+}
+.water p,.season-preview p { text-wrap:balance }
+@container phone (min-width:961px) {
+  .folio { grid-template-columns:36fr 31fr 33fr }
+  .earth { aspect-ratio:1; align-self:center; width:100%; min-height:100% }
+  .water p { max-width:245px }
+  .fire { padding:clamp(18px,1.8cqw,32px); gap:10px }
+  .water { padding-block:16px }
+  .season-preview { padding-top:11px }
+  .fire .mono,.water .mono { letter-spacing:.05em }
+}
+
+/* Collection filters */
+.filters { border-block:1px solid var(--sand); margin-bottom:34px }
+.filter-line { display:flex; align-items:center; gap:35px; min-height:64px }
+.filter-line+.filter-line { border-top:1px solid var(--sand) }
+.filter-line .label { width:195px; flex:none; font-size:.74rem; letter-spacing:.13em }
+.options { display:flex; gap:clamp(22px,2.6cqw,52px); align-items:center; flex-wrap:wrap }
+.options button { position:relative; font-size:.94rem; line-height:1.6; padding-block:10px; white-space:nowrap }
+.options button :lang(zh) { margin-left:3px }
+.options button[data-term] :lang(zh) { margin:0 4px 0 0 }
+.options [aria-pressed=true],.options button:hover { color:var(--clay) }
+.options [aria-pressed=true] { font-weight:650 }
+.options [aria-pressed=true]::after { content:""; position:absolute; inset:auto 0 4px; height:1px; background:currentColor }
+.results-state:empty { display:none }
+.catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap) }
+.product a { display:block }
+.product .media { aspect-ratio:1.07 }
+.product-info { padding:23px 1px 0 }
+.product-title { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:6px 0 18px }
+.product-title h3 { font-size:clamp(1.68rem,2.45cqw,2.65rem) }
+.product-title>span { font-size:1.12rem; font-weight:550 }
+.product a:hover h3 { color:var(--clay) }
+.materials { margin-top:21px; font-size:.94rem; font-weight:625 }
+.one-line { color:var(--muted); margin-top:7px; text-wrap:pretty; max-width:42ch; font-size:.94rem }
+.no-product { grid-column:1/-1; padding:42px 20px; text-align:center; background:var(--paper) }
+.no-product h3 { font-size:2.2rem; margin-bottom:15px }
+.no-product p { max-width:56ch; margin:auto; text-wrap:balance }
+.no-product .coming-soon { display:block; font:400 1.65rem/1.35 var(--display); color:var(--clay); margin-bottom:10px }
+.no-product .pending-copy { color:var(--muted) }
+.no-product .text-link { margin-top:24px }
+.catalog.filtered { display:block }
+.catalog.filtered .product a { display:grid; grid-template-columns:42% 1fr; gap:6%; align-items:center; background:var(--paper) }
+.catalog.filtered .product .media { aspect-ratio:1.45 }
+.catalog.filtered .product-info { max-width:540px; padding:24px 36px 24px 0 }
+.catalog.filtered .product-title h3 { font-size:clamp(2rem,3cqw,3rem) }
+
+/* The four seasons and the shared Late Summer interval */
+.ledger { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:clamp(18px,2cqw,38px) }
+.season { border-top:1px solid var(--ink) }
+.season-title { display:flex; align-items:baseline; justify-content:space-between; gap:6px; padding:19px 0 18px; border-bottom:1px solid var(--ink) }
+.season-title h3 { font-size:clamp(1.65rem,2.2cqw,2.5rem) }
+.season-title h3 span { font-size:.6em; margin-left:4px }
+.season-title .mono { color:var(--clay); font-size:.71rem }
+.ledger ol { list-style:none; margin:0; padding:0 }
+.term-row { min-height:57px; display:flex; align-items:stretch; border-bottom:1px solid var(--sand); color:var(--muted); justify-content:space-between; gap:4px }
+.term-action { flex:1; display:grid; align-items:center; grid-auto-flow:column; grid-template-columns:24px 44px 1fr; gap:4px; font-size:.85rem; line-height:1.35; text-align:left; padding:6px 0 }
+.term-han { font-size:1.01rem; letter-spacing:.06em }
+.term-num { font-size:.73rem; letter-spacing:.035em }
+.term-en { text-wrap:balance }
+.also { font-weight:500; white-space:nowrap; font-size:.75rem }
+.open-square,.pending::before { display:inline-block; width:7px; height:7px; box-sizing:border-box; border:1px solid var(--sage) }
+.pending { display:inline-flex; align-items:center; gap:6px; color:var(--muted); white-space:nowrap; font-size:.73rem; letter-spacing:.05em }
+.pending::before { content:"" }
+.issued .term-action,.term-row:hover .term-action,.term-product,.term-action[aria-pressed=true] { color:var(--clay); font-weight:650 }
+.term-product { align-self:stretch; display:inline-flex; align-items:center; gap:7px; white-space:nowrap; font-size:.73rem; letter-spacing:0; font-weight:400 }
+.term-product:hover { text-decoration:underline; text-underline-offset:5px }
+.late-bracket { color:var(--clay); grid-column:2/4; display:flex; justify-content:center; align-items:center; gap:22px; margin:22px 0 0; padding:12px 0 0; border-top:1px solid; background:linear-gradient(currentColor,currentColor) top left/1px 7px no-repeat,linear-gradient(currentColor,currentColor) top right/1px 7px no-repeat; font-size:.87rem }
+.late-bracket span { white-space:nowrap }
+.legend,.legend>span,.open-almanac { display:flex; align-items:center; justify-content:center }
+.legend { flex-wrap:wrap; gap:8px 26px; color:var(--muted); font-size:.82rem }
+.legend>span { gap:9px }
+#calendar .legend { margin:-17px 0 32px }
+.open-almanac { margin-top:36px }
+
+/* Expanded almanac */
+.almanac-heading { display:grid; grid-template-columns:1fr 320px 94px; align-items:center; gap:36px; padding:46px 0 42px }
+.almanac-heading h1 { text-wrap:balance; font-size:clamp(2.2rem,3.82cqw,4.5rem); margin-top:12px }
+.almanac-heading .eyebrow { font-size:1.08rem; letter-spacing:.28em }
+.almanac-heading p { color:var(--muted); text-wrap:pretty }
+.almanac .filters { margin-bottom:0; border-top-color:var(--ink) }
+.almanac .options { gap:clamp(30px,4.7cqw,85px) }
+.almanac .filter-line { min-height:65px }
+.browse-heading { display:flex; justify-content:space-between; align-items:center; gap:18px }
+.term-row.selected { background:var(--earth); box-shadow:inset 0 -1px var(--clay); color:var(--ink) }
+.term-row.in-range { background:var(--vellum); color:var(--ink) }
+.term-row:is(.selected,.in-range) .term-num { text-align:center }
+.late-bracket.in-range { font-weight:650 }
+.match-title { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:48px 0 24px }
+.match-title h2 { font-size:clamp(2rem,2.85cqw,3.3rem) }
+.match-title .text-link { flex:none }
+.results-state { color:var(--muted); margin:0 0 25px; max-width:76ch; text-wrap:pretty }
+.matches .no-product { padding:0; background:none; text-align:left }
+.matches .no-product p { max-width:none; text-align:left }
+.matches .no-product h3,.matches .no-product .text-link { display:none }
+@container phone (max-width:1240px) {
+  .term-action { font-size:.79rem; grid-template-columns:21px 38px 1fr; gap:2px }
+  .also { font-size:.67rem }
+  .term-product { font-size:.67rem; gap:5px }
+  .term-han { font-size:.95rem }
+  .almanac-heading { grid-template-columns:1fr 265px 86px; gap:24px }
+  .season-title .mono { font-size:.65rem }
+}
+@container phone (max-width:1060px) {
+  .ledger { grid-template-columns:1fr 1fr; row-gap:28px }
+  .late-bracket { grid-column:1/3; grid-row:2; margin:0 }
+  .term-action { font-size:.9rem; grid-template-columns:28px 46px 1fr }
+  .also { font-size:.75rem }
+  .almanac-heading { grid-template-columns:1fr 260px }
+  .almanac-heading .seal { display:none }
+  .options,.almanac .options { gap:clamp(12px,2cqw,22px) }
+  .options button { font-size:.875rem }
+  .filter-line { gap:16px }
+  .filter-line .label { width:180px }
+  .product .tag { font-size:.63rem; padding:3px 6px }
+  .product-title h3 { font-size:1.53rem }
+}
+@container phone (max-width:760px) {
+  .filter-line { display:block; padding:16px 0 15px }
+  .filters { margin-bottom:26px }
+  .filter-line .label { display:block; width:auto; margin-bottom:7px; font-size:.68rem }
+  .options,.almanac .options { gap:0 22px }
+  .options button { padding-block:7px; font-size:.87rem; min-height:38px }
+  .options [aria-pressed=true]::after { bottom:2px }
+  .filter-line .options:has([data-element]) { display:grid; grid-template-columns:repeat(3,1fr); justify-items:start; column-gap:8px }
+  #shop .options:has([data-term]) { display:grid; grid-template-columns:1fr 1.14fr; justify-items:start; column-gap:10px }
+  #shop,.almanac,.calendar,#calendar { max-width:540px }
+  .catalog { grid-template-columns:1fr; gap:42px }
+  .product .media,.catalog.filtered .product .media { aspect-ratio:1.15 }
+  .product-info { padding:18px 0 0 }
+  .product-title h3,.catalog.filtered .product-title h3 { font-size:1.85rem }
+  .product-title { margin:5px 0 13px }
+  .product .tag { padding:4px 8px; font-size:.68rem }
+  .materials { margin-top:17px }
+  .one-line,.materials { font-size:.9rem }
+  .catalog.filtered .product a { display:block; background:none }
+  .catalog.filtered .product-info { padding:18px 0 0 }
+  .ledger { display:flex; flex-direction:column; gap:30px }
+  .season:nth-child(3),.season:nth-child(4) { order:1 }
+  .late-bracket { gap:8px 10px; font-size:.73rem; margin-top:-14px; flex-wrap:wrap }
+  .late-bracket .mono { font-size:.64rem }
+  .season-title { padding:14px 0 }
+  .season-title .mono { font-size:.7rem }
+  .term-row { min-height:49px }
+  .term-action { font-size:.87rem }
+  .term-product { font-size:.73rem }
+  .legend { font-size:.75rem; gap:6px 16px }
+  #calendar .legend { margin:-6px 0 24px }
+  .almanac-heading { display:block; padding:36px 0 30px }
+  .almanac-heading .eyebrow { font-size:.93rem }
+  .almanac-heading h1 { font-size:clamp(2rem,8.6cqw,3.1rem) }
+  .almanac-heading p { font-size:.93rem; margin-top:16px }
+  .browse-heading { display:block; margin:0 0 19px }
+  .browse-heading .filter-line { display:flex; gap:16px; align-items:center; padding-block:8px }
+  .browse-heading .label { margin:0 }
+  .browse-heading .legend { justify-content:flex-start }
+  .match-title { flex-wrap:wrap; margin:36px 0 18px }
+  .match-title h2 { font-size:1.95rem }
+  .matches { scroll-margin-top:12px }
+}
+/* The phone proof also opens at its intended width in a desktop tab. */
+body { width:min(390px,100%); margin-inline:auto; container:phone / inline-size; --edge:min(20px,5.1vw); --gap:16px; --section:70px }
+dialog { width:min(366px,94vw) }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs><g id="leaf"><path stroke-width="1.25" d="M0 0C10-19 34-13 55-7C39-5 21 16 0 0Z"/>
+      <path d="M0 0Q24-5 52-7M2 0Q21-13 45-8M1 0Q23 7 48-6" />
+      <path stroke-width=".7" d="M7-1Q13-8 19-10M13-2Q19-9 25-11M20-3Q23-7 31-10M28-4L37-9M34-5L42-9M7-1L18 5M13-2L25 4M20-3L32 2M28-4L38 0M34-5L43-3M10-6L13-10M23 1L27 4"/></g><g id="blossom"><path stroke-width=".95" d="M0 0C-10-1-7-8-3-6Q-2-12 2-8Q8-8 5-2Q10 4 3 4Q-3 10-4 3Q-9 2-6-2M-4-5L0 0L2-6M5-1L0 0L2 4M0 0L-3 2"/><circle r="1.6" stroke="none" fill="currentColor"/></g></defs>
+  <symbol id="cassia" viewBox="0 0 120 120" fill="none" stroke="currentColor">
+    <g stroke-width=".94"><path transform="rotate(0 60 60)" d="M60 1V12"/> <path transform="rotate(15 60 60)" d="M60 4V8.8"/> <path transform="rotate(30 60 60)" d="M60 4V8.8"/> <path transform="rotate(45 60 60)" d="M60 4V8.8"/> <path transform="rotate(60 60 60)" d="M60 4V8.8"/> <path transform="rotate(75 60 60)" d="M60 4V8.8"/> <path transform="rotate(90 60 60)" d="M60 1V12"/> <path transform="rotate(105 60 60)" d="M60 4V8.8"/> <path transform="rotate(120 60 60)" d="M60 4V8.8"/> <path transform="rotate(135 60 60)" d="M60 4V8.8"/> <path transform="rotate(150 60 60)" d="M60 4V8.8"/> <path transform="rotate(165 60 60)" d="M60 4V8.8"/> <path transform="rotate(180 60 60)" d="M60 1V12"/> <path transform="rotate(195 60 60)" d="M60 4V8.8"/> <path transform="rotate(210 60 60)" d="M60 4V8.8"/> <path transform="rotate(225 60 60)" d="M60 4V8.8"/> <path transform="rotate(240 60 60)" d="M60 4V8.8"/> <path transform="rotate(255 60 60)" d="M60 4V8.8"/> <path transform="rotate(270 60 60)" d="M60 1V12"/> <path transform="rotate(285 60 60)" d="M60 4V8.8"/> <path transform="rotate(300 60 60)" d="M60 4V8.8"/> <path transform="rotate(315 60 60)" d="M60 4V8.8"/> <path transform="rotate(330 60 60)" d="M60 4V8.8"/> <path transform="rotate(345 60 60)" d="M60 4V8.8"/></g>
+    <circle cx="60" cy="60" r="48.5" stroke-width=".72"/>
+    <g stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke-width="1.55" d="M32 92Q44 80 52 64T77 33M48 71Q47 64 40 54M52 65Q58 61 69 62M64 46L59 35"/>
+    <path d="M39 85Q51 70 54 62L67 48M51 69L54 81M53 66Q65 67 73 76M61 50L73 49M68 41L79 42M51 72L65 85M44 62L34 63"/>
+    <g transform="translate(45 62) rotate(-113) scale(.67 .78)"><use href="#leaf"/></g>
+    <g transform="translate(58 57) rotate(-83) scale(.62 .65)"><use href="#leaf"/></g>
+    <g transform="translate(65 45) rotate(-23) scale(.7 .72)"><use href="#leaf"/></g>
+    <g transform="translate(57 63) rotate(-3) scale(.76 .74)"><use href="#leaf"/></g>
+    <g transform="translate(49 72) rotate(44) scale(.59 .51)"><use href="#leaf"/></g>
+    <g transform="translate(74 78) scale(.81)"><use href="#blossom"/></g>
+    <g transform="translate(82 72) scale(.59)"><use href="#blossom"/></g>
+    <g transform="translate(68 85) scale(.46)"><use href="#blossom"/></g>
+    <g transform="translate(34 65) scale(.72)"><use href="#blossom"/></g>
+    <g transform="translate(31 56) scale(.49)"><use href="#blossom"/></g>
+    <path d="M68 73L80 73M65 71L67 84M35 64L32 56M71 49L80 46"/>
+    <ellipse cx="82" cy="45" rx="2.6" ry="1.8" transform="rotate(-25 82 45)"/>
+    <ellipse cx="76" cy="50" rx="2.7" ry="1.9" transform="rotate(20 76 50)"/>
+    <ellipse cx="42" cy="70" rx="1.6" ry="2.6" transform="rotate(-35 42 70)"/>
+    </g></symbol></svg>
+  <header class="masthead" id="top">
+    <div class="ship">Free US shipping on orders $75+</div>
+    <nav class="wrap nav" aria-label="Main">
+      <div class="navside">
+        <button class="menu-button" aria-label="Open menu" data-panel="menu"></button>
+        <a href="home_mobile.html#shop">Shop</a>
+        <a href="almanac.html" >Almanac</a>
+      </div>
+      <a class="wordmark" href="home_mobile.html" aria-label="Cassia Fold home">CASSIA FOLD</a>
+      <div class="navside">
+        <button data-panel="story">Our Story</button>
+        <button data-panel="faq">FAQ</button>
+        <button class="bag-link" data-panel="bag">
+          <svg viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M2 6h14l1 13H1zM5.4 8V4.7a3.6 3.6 0 0 1 7.2 0V8"/></svg>
+          <span>Bag (<span id="bag-count">0</span>)</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap frontispiece" aria-label="The Folded Almanac">
+      <div class="spread">
+        <a class="hero-photo media" href="pdp.html"><img src="images/hero-sharon.png" alt="Sharon’s Bloom held in a sunlit palm" fetchpriority="high"></a>
+        <div class="hero-page shine">
+          <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg>
+          <div class="eyebrow">The Folded Almanac</div>
+          <h1><span>A stone to keep.</span> <span>A note to unfold.</span></h1>
+          <p>Natural stone bracelets inspired by the Five Elements and the 24 Solar Terms.</p>
+          <a class="primary" href="#shop">Shop the opening three</a>
+        </div>
+      </div>
+      <div class="plate-key">
+        <a class="credit link" href="pdp.html"><span class="mono">No. 01</span><span class="serif">Sharon’s Bloom</span><span class="price">$52</span></a>
+        <a class="axis-key mono link" href="almanac.html?term=06">
+          <span><span lang="zh">木</span> Wood</span><span class="term-ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="scale-index">06/24</span><span><span lang="zh">谷雨</span> Grain Rain</span>
+        </a>
+      </div>
+    </section>
+  <section class="wrap section elements" id="elements" aria-label="Five Elements">
+    <header class="section-title">
+      <div class="kicker" lang="zh">五行</div>
+      <h2>The Five Elements</h2>
+      
+    </header>
+    <div class="folio">
+      <a class="wood" href="pdp.html">
+        <div class="wood-title">
+          <div><h3>Wood</h3><span class="mono">Spring · 6 solar terms</span></div>
+          <span class="glyph" lang="zh">木</span>
+        </div>
+        <div class="media"><img src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></div>
+        <div class="wood-foot"><div class="feature-name serif"><span class="mono">No. 01</span>Sharon’s Bloom</div><div class="pair"><span class="tag">Wood · <span lang="zh">木</span></span><span class="tag"><span lang="zh">谷雨</span> · Grain Rain</span></div></div>
+      </a>
+      <a class="fire" href="almanac.html?element=Fire">
+        <div class="fire-head"><h3>Fire</h3><span class="glyph" lang="zh">火</span></div>
+        <div class="mono">Summer · 6 solar terms &nbsp; <span lang="zh">立夏 – 大暑</span></div>
+        <div class="season-preview"><p>Pieces for summer’s solar terms <span class="release-status">are coming soon · <span lang="zh">待上新</span></span></p></div>
+      </a>
+      <a class="earth" href="pdp.html?piece=03">
+        <div class="earth-top"><h3>Earth</h3><span lang="zh" class="glyph">土</span><span class="mono">12 – 14</span></div>
+        <div class="media"><img src="images/img-09-ai-ophir-light.png" alt="Golden threads inside quartz beads resting on pale stone and walnut"></div>
+        <div><div class="feature-name serif"><span class="mono">No. 03</span>Ophir Light</div><div class="pair"><span class="tag">Earth · <span lang="zh">土</span></span><span class="tag"><span lang="zh">长夏</span> · Late Summer</span></div></div>
+      </a>
+      <a class="metal" href="pdp.html?piece=02">
+        <div class="metal-copy">
+          <span lang="zh" class="glyph">金</span>
+          <div class="mono">Autumn · 6 solar terms</div><h3>Metal</h3>
+          <div class="pair"><span class="tag">Metal · <span lang="zh">金</span></span><span class="tag"><span lang="zh">白露</span> · White Dew</span></div><div class="feature-name serif"><span class="mono">No. 02</span>Lydia’s Thread</div>
+        </div>
+        <div class="media"><img src="images/img-07-ai-lydia-s-thread.png" alt="Amethyst and clear quartz bracelet on a carved walnut tray"></div>
+      </a>
+      <a class="water" href="almanac.html?element=Water">
+        <div><h3>Water</h3><div class="mono">Winter · 6 solar terms &nbsp; <span lang="zh">立冬 – 大寒</span></div>
+        <p>Pieces for winter’s solar terms <span class="release-status">are coming soon · <span lang="zh">待上新</span></span></p></div>
+        <span lang="zh" class="glyph">水</span>
+      </a>
+    </div>
+  </section>
+  <section id="shop" class="section wrap" aria-label="Bracelets">
+    <header class="section-title">
+      <div class="kicker" lang="zh">首辑三款</div>
+      <h2>The Opening Three</h2>
+      
+    </header>
+    <div class="filters">
+      <div class="filter-line" role="group" aria-label="Filter by element">
+        <span class="label">Filter by element</span><div class="options"><button data-element="all" aria-pressed="true">All</button><button data-element="Wood" aria-pressed="false">Wood <span lang="zh">木</span></button><button data-element="Fire" aria-pressed="false">Fire <span lang="zh">火</span></button><button data-element="Earth" aria-pressed="false">Earth <span lang="zh">土</span></button><button data-element="Metal" aria-pressed="false">Metal <span lang="zh">金</span></button><button data-element="Water" aria-pressed="false">Water <span lang="zh">水</span></button></div>
+      </div>
+      <div class="filter-line" role="group" aria-label="Filter by solar term">
+        <span class="label">Filter by solar term</span><div class="options"><button data-term="all" aria-pressed="true">All 24</button><button data-term="06" aria-pressed="false"><span lang="zh">谷雨</span> Grain Rain</button><button data-term="12" aria-pressed="false"><span lang="zh">长夏</span> Late Summer</button><button data-term="15" aria-pressed="false"><span lang="zh">白露</span> White Dew</button></div>
+      </div>
+    </div>
+    <div class="results-state" role="status"></div>
+    <div class="catalog">
+      <article class="product" data-id="01">
+        <a href="pdp.html">
+          <div class="media"><img src="images/img-05-ai-sharon-s-bloom.png" alt="Flower agate, green amazonite and garnet beads on linen and travertine"></div>
+          <div class="product-info">
+            <div class="eyebrow">No. 01</div>
+            <div class="product-title"><h3>Sharon’s Bloom</h3><span>$52</span></div>
+            <div class="pair"><span class="tag">Wood · <span lang="zh">木</span></span><span class="tag"><span lang="zh">谷雨</span> · Grain Rain</span></div>
+            <p class="materials">Flower agate, amazonite &amp; garnet</p>
+            <p class="one-line">Small garnets bring a hint of summer to the soft greens of spring.</p>
+          </div>
+        </a>
+      </article>
+<article class="product" data-id="02">
+        <a href="pdp.html?piece=02">
+          <div class="media"><img src="images/img-07-ai-lydia-s-thread.png" alt="Amethyst and clear quartz bracelet on a carved walnut tray"></div>
+          <div class="product-info">
+            <div class="eyebrow">No. 02</div>
+            <div class="product-title"><h3>Lydia’s Thread</h3><span>$56</span></div>
+            <div class="pair"><span class="tag">Metal · <span lang="zh">金</span></span><span class="tag"><span lang="zh">白露</span> · White Dew</span></div>
+            <p class="materials">Amethyst, clear quartz &amp; silver-tone caps</p>
+            <p class="one-line">Light catches in the clear quartz like dew along the edge of a leaf.</p>
+          </div>
+        </a>
+      </article>
+<article class="product" data-id="03">
+        <a href="pdp.html?piece=03">
+          <div class="media"><img src="images/img-09-ai-ophir-light.png" alt="Golden threads inside quartz beads resting on pale stone and walnut"></div>
+          <div class="product-info">
+            <div class="eyebrow">No. 03</div>
+            <div class="product-title"><h3>Ophir Light</h3><span>$62</span></div>
+            <div class="pair"><span class="tag">Earth · <span lang="zh">土</span></span><span class="tag"><span lang="zh">长夏</span> · Late Summer</span></div>
+            <p class="materials">Golden rutilated quartz</p>
+            <p class="one-line">Fine strands of gold catch the light as you turn your wrist.</p>
+          </div>
+        </a>
+      </article>
+      <div class="no-product" hidden>
+        <h3></h3>
+        <p><span class="coming-soon">Coming soon · <span lang="zh">待上新</span></span> <span class="pending-copy"></span></p>
+        <div><button class="text-link" data-reset>See all three</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap" id="calendar" aria-label="The 24 Solar Terms Series">
+    <header class="section-title">
+      <div class="kicker" lang="zh">二十四节气系列</div>
+      <h2>The 24 Solar Terms Series</h2>
+      <p>Each of the 24 positions marks a solar term and can hold several pieces. We begin with three.</p>
+    </header>
+    <div class="legend">
+          <span><i class="caption-dot" aria-hidden="true"></i> In the series now</span>
+          <span><i class="open-square" aria-hidden="true"></i> <span><span lang="zh">待上新</span> · Coming soon</span></span>
+        </div>
+    <div class="ledger">
+      <section class="season" data-season="Wood">
+      <div class="season-title"><h3>Spring <span lang="zh">春</span></h3><span class="mono">Wood · <span lang="zh">木</span></span></div>
+      <ol start="1">
+        <li class="term-row" data-number="01"><a class="term-action" aria-label="01 立春 Beginning of Spring · 待上新 · Coming soon" href="almanac.html?term=01"><span class="term-num mono">01</span><span class="term-han" lang="zh">立春</span><span class="term-en">Beginning of Spring</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="02"><a class="term-action" aria-label="02 雨水 Rain Water · 待上新 · Coming soon" href="almanac.html?term=02"><span class="term-num mono">02</span><span class="term-han" lang="zh">雨水</span><span class="term-en">Rain Water</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="03"><a class="term-action" aria-label="03 惊蛰 Awakening of Insects · 待上新 · Coming soon" href="almanac.html?term=03"><span class="term-num mono">03</span><span class="term-han" lang="zh">惊蛰</span><span class="term-en">Awakening of Insects</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="04"><a class="term-action" aria-label="04 春分 Spring Equinox · 待上新 · Coming soon" href="almanac.html?term=04"><span class="term-num mono">04</span><span class="term-han" lang="zh">春分</span><span class="term-en">Spring Equinox</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="05"><a class="term-action" aria-label="05 清明 Pure Brightness · 待上新 · Coming soon" href="almanac.html?term=05"><span class="term-num mono">05</span><span class="term-han" lang="zh">清明</span><span class="term-en">Pure Brightness</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row issued" data-number="06"><a class="term-action" href="almanac.html?term=06"><span class="term-num mono">06</span><span class="term-han" lang="zh">谷雨</span><span class="term-en">Grain Rain</span></a><a class="term-product mono" aria-label="No. 01 Sharon’s Bloom, $52" href="pdp.html"><i class="caption-dot"></i>01 · $52</a></li>
+      </ol>
+    </section>
+<section class="season" data-season="Fire">
+      <div class="season-title"><h3>Summer <span lang="zh">夏</span></h3><span class="mono">Fire · <span lang="zh">火</span></span></div>
+      <ol start="7">
+        <li class="term-row" data-number="07"><a class="term-action" aria-label="07 立夏 Beginning of Summer · 待上新 · Coming soon" href="almanac.html?term=07"><span class="term-num mono">07</span><span class="term-han" lang="zh">立夏</span><span class="term-en">Beginning of Summer</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="08"><a class="term-action" aria-label="08 小满 Grain Buds · 待上新 · Coming soon" href="almanac.html?term=08"><span class="term-num mono">08</span><span class="term-han" lang="zh">小满</span><span class="term-en">Grain Buds</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="09"><a class="term-action" aria-label="09 芒种 Grain in Ear · 待上新 · Coming soon" href="almanac.html?term=09"><span class="term-num mono">09</span><span class="term-han" lang="zh">芒种</span><span class="term-en">Grain in Ear</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="10"><a class="term-action" aria-label="10 夏至 Summer Solstice · 待上新 · Coming soon" href="almanac.html?term=10"><span class="term-num mono">10</span><span class="term-han" lang="zh">夏至</span><span class="term-en">Summer Solstice</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="11"><a class="term-action" aria-label="11 小暑 Minor Heat · 待上新 · Coming soon" href="almanac.html?term=11"><span class="term-num mono">11</span><span class="term-han" lang="zh">小暑</span><span class="term-en">Minor Heat</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row issued" data-number="12"><a class="term-action" href="almanac.html?term=12"><span class="term-num mono">12</span><span class="term-han" lang="zh">大暑</span><span class="term-en">Major Heat<br><span class="also"><span lang="zh">长夏</span> Late Summer</span></span></a><a class="term-product mono" aria-label="No. 03 Ophir Light, $62" href="pdp.html?piece=03"><i class="caption-dot"></i>03 · $62</a></li>
+      </ol>
+    </section>
+<section class="season" data-season="Metal">
+      <div class="season-title"><h3>Autumn <span lang="zh">秋</span></h3><span class="mono">Metal · <span lang="zh">金</span></span></div>
+      <ol start="13">
+        <li class="term-row" data-number="13"><a class="term-action" aria-label="13 立秋 Beginning of Autumn · 待上新 · Coming soon" href="almanac.html?term=13"><span class="term-num mono">13</span><span class="term-han" lang="zh">立秋</span><span class="term-en">Beginning of Autumn</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="14"><a class="term-action" aria-label="14 处暑 End of Heat · 待上新 · Coming soon" href="almanac.html?term=14"><span class="term-num mono">14</span><span class="term-han" lang="zh">处暑</span><span class="term-en">End of Heat</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row issued" data-number="15"><a class="term-action" href="almanac.html?term=15"><span class="term-num mono">15</span><span class="term-han" lang="zh">白露</span><span class="term-en">White Dew</span></a><a class="term-product mono" aria-label="No. 02 Lydia’s Thread, $56" href="pdp.html?piece=02"><i class="caption-dot"></i>02 · $56</a></li>
+        <li class="term-row" data-number="16"><a class="term-action" aria-label="16 秋分 Autumn Equinox · 待上新 · Coming soon" href="almanac.html?term=16"><span class="term-num mono">16</span><span class="term-han" lang="zh">秋分</span><span class="term-en">Autumn Equinox</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="17"><a class="term-action" aria-label="17 寒露 Cold Dew · 待上新 · Coming soon" href="almanac.html?term=17"><span class="term-num mono">17</span><span class="term-han" lang="zh">寒露</span><span class="term-en">Cold Dew</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="18"><a class="term-action" aria-label="18 霜降 Frost’s Descent · 待上新 · Coming soon" href="almanac.html?term=18"><span class="term-num mono">18</span><span class="term-han" lang="zh">霜降</span><span class="term-en">Frost’s Descent</span><span class="pending" lang="zh">待上新</span></a></li>
+      </ol>
+    </section>
+<section class="season" data-season="Water">
+      <div class="season-title"><h3>Winter <span lang="zh">冬</span></h3><span class="mono">Water · <span lang="zh">水</span></span></div>
+      <ol start="19">
+        <li class="term-row" data-number="19"><a class="term-action" aria-label="19 立冬 Beginning of Winter · 待上新 · Coming soon" href="almanac.html?term=19"><span class="term-num mono">19</span><span class="term-han" lang="zh">立冬</span><span class="term-en">Beginning of Winter</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="20"><a class="term-action" aria-label="20 小雪 Minor Snow · 待上新 · Coming soon" href="almanac.html?term=20"><span class="term-num mono">20</span><span class="term-han" lang="zh">小雪</span><span class="term-en">Minor Snow</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="21"><a class="term-action" aria-label="21 大雪 Major Snow · 待上新 · Coming soon" href="almanac.html?term=21"><span class="term-num mono">21</span><span class="term-han" lang="zh">大雪</span><span class="term-en">Major Snow</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="22"><a class="term-action" aria-label="22 冬至 Winter Solstice · 待上新 · Coming soon" href="almanac.html?term=22"><span class="term-num mono">22</span><span class="term-han" lang="zh">冬至</span><span class="term-en">Winter Solstice</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="23"><a class="term-action" aria-label="23 小寒 Minor Cold · 待上新 · Coming soon" href="almanac.html?term=23"><span class="term-num mono">23</span><span class="term-han" lang="zh">小寒</span><span class="term-en">Minor Cold</span><span class="pending" lang="zh">待上新</span></a></li>
+        <li class="term-row" data-number="24"><a class="term-action" aria-label="24 大寒 Major Cold · 待上新 · Coming soon" href="almanac.html?term=24"><span class="term-num mono">24</span><span class="term-han" lang="zh">大寒</span><span class="term-en">Major Cold</span><span class="pending" lang="zh">待上新</span></a></li>
+      </ol>
+    </section>
+      <div class="late-bracket"><span class="mono">12 – 14</span><span><span lang="zh">大暑 – 处暑</span></span><span>Late Summer <span lang="zh">长夏</span></span><span class="mono">Earth · <span lang="zh">土</span></span></div>
+    </div>
+    <div class="open-almanac"><a href="almanac.html" class="secondary">Explore the series</a></div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap colophon">
+      <div><a class="wordmark" href="home_mobile.html">CASSIA FOLD</a><p>A stone to keep. A note to unfold.</p></div>
+      <nav class="colophon-links label" aria-label="Footer">
+        <a href="home_mobile.html#shop">Shop</a><a href="almanac.html">Almanac</a>
+        <button data-panel="story">Our Story</button><button data-panel="faq">FAQ</button>
+      </nav>
+    </div>
+    <div class="wrap imprint mono"><span>© Cassia Fold</span><span>United States &nbsp; / &nbsp; USD $</span></div>
+  </footer>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <div id="menu-title" class="wordmark">CASSIA FOLD</div>
+      <nav class="menu-list"><a data-close href="home_mobile.html#shop">Shop</a><a href="almanac.html">Almanac</a>
+        <button data-panel="story">Our Story</button><button data-panel="faq">FAQ</button></nav>
+    </div>
+  </dialog>
+  <dialog id="story" aria-labelledby="story-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#cassia"/></svg><span class="eyebrow">Our story</span><h2 id="story-title">Why Cassia Fold?</h2>
+      <p>Look at the cut end of a piece of cassia bark. The edges curl toward each other, like a letter folded by hand. That fold gave us our name.</p>
+      <p>We choose natural stones for the way a color or a line inside them recalls a season. Our palette draws on the Five Elements of traditional Chinese medicine. The 24 Solar Terms Series gives each piece its place in the year.</p>
+      <p>Inside every box is a folded linen card. We print a few words about the bracelet’s season on one side and leave room for your own on the other.</p>
+      <p class="serif">— Founder, Cassia Fold</p><a class="secondary" href="almanac.html">Explore the series</a>
+    </div>
+  </dialog>
+  <dialog id="faq" aria-labelledby="faq-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <span class="eyebrow">Cassia Fold</span><h2 id="faq-title">Frequently asked questions</h2>
+      <details><summary>How do I find my size?</summary><p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in centimeters. If you’re between sizes, choose the larger one for a looser fit.</p></details>
+<details><summary>Will the stones look exactly like the photo?</summary><p>Natural stone varies in color, pattern and translucency. Look through the gallery to see the beads in different light.</p></details>
+<details><summary>What comes in the box?</summary><p>Each bracelet comes with a folded linen card bearing a letterpress note about its element and season.</p></details>
+<details><summary>How do shipping and returns work?</summary><p>US shipping is free on orders of $75 or more. Returns and exchanges are available within 30 days. We offer complimentary restringing for the first 90 days.</p></details>
+    </div>
+  </dialog>
+  <dialog id="measure" aria-labelledby="measure-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <span class="eyebrow">Wrist size</span><h2 id="measure-title">How to measure</h2>
+      <p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in centimeters. If you’re between sizes, choose the larger one for a looser fit.</p><p>If you don’t have a tape, mark a strip of paper where the ends meet, then lay it against a ruler.</p>
+      <button class="secondary" data-close>Back to sizes</button>
+    </div>
+  </dialog>
+  <dialog id="bag" aria-labelledby="bag-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <span class="eyebrow">Cassia Fold</span><h2 id="bag-title">Your bag</h2>
+      <div id="bag-contents" aria-live="polite"></div>
+      <a class="secondary" data-close href="home_mobile.html#shop">Continue shopping</a>
+    </div>
+  </dialog>
+  <script>
+'use strict';
+const bracelets = [
+  {
+    "id": "01",
+    "name": "Sharon’s Bloom",
+    "price": 52,
+    "element": "Wood",
+    "han": "木",
+    "term": "Grain Rain",
+    "zh": "谷雨",
+    "n": "06",
+    "season": "Late Spring",
+    "materials": "Flower agate, amazonite & garnet",
+    "line": "Small garnets bring a hint of summer to the soft greens of spring.",
+    "image": "images/img-05-ai-sharon-s-bloom.png",
+    "real": "images/img-04.jpg",
+    "url": "pdp.html",
+    "alt": "Flower agate, green amazonite and garnet beads on linen and travertine"
+  },
+  {
+    "id": "02",
+    "name": "Lydia’s Thread",
+    "price": 56,
+    "element": "Metal",
+    "han": "金",
+    "term": "White Dew",
+    "zh": "白露",
+    "n": "15",
+    "season": "Autumn",
+    "materials": "Amethyst, clear quartz & silver-tone caps",
+    "line": "Light catches in the clear quartz like dew along the edge of a leaf.",
+    "image": "images/img-07-ai-lydia-s-thread.png",
+    "real": "images/img-06.jpg",
+    "url": "pdp.html?piece=02",
+    "alt": "Amethyst and clear quartz bracelet on a carved walnut tray"
+  },
+  {
+    "id": "03",
+    "name": "Ophir Light",
+    "price": 62,
+    "element": "Earth",
+    "han": "土",
+    "term": "Late Summer",
+    "zh": "长夏",
+    "n": "12",
+    "season": "Late Summer",
+    "materials": "Golden rutilated quartz",
+    "line": "Fine strands of gold catch the light as you turn your wrist.",
+    "image": "images/img-09-ai-ophir-light.png",
+    "real": "images/img-08.jpg",
+    "url": "pdp.html?piece=03",
+    "alt": "Golden threads inside quartz beads resting on pale stone and walnut"
+  }
+];
+
+// The mockup keeps a small bag on this device. No checkout or remote services.
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const pieceById = id => bracelets.find(item => item.id === id);
+const storageKey = 'cassia-fold.bag.v2';
+let bag = [];
+function readBag() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(raw)) bag = raw.filter(row =>
+      row && pieceById(row.id) && [15,16,17,18].includes(row.size) &&
+      Number.isInteger(row.qty) && row.qty > 0);
+  } catch { /* A private file tab can still keep a bag in memory. */ }
+  updateCount();
+}
+function updateCount() {
+  $('#bag-count').textContent = bag.reduce((acc, row) => acc + row.qty, 0);
+}
+function saveBag() {
+  try { localStorage.setItem(storageKey, JSON.stringify(bag)); } catch {}
+  updateCount();
+}
+function displayBag() {
+  const total = bag.reduce((acc,row) => acc + pieceById(row.id).price * row.qty, 0);
+  $('#bag-contents').innerHTML = !bag.length ? '<p>Your bag is empty.</p>' :
+    bag.map(({id,size,qty},i) => {
+      const item = pieceById(id);
+      return `<div class="bag-item">
+        <img src="${item.image}" alt="">
+        <div><h3><a href="${item.url}">${item.name}</a></h3>
+        <span class="mono">${size} cm</span>
+        <div class="qty">
+          <button data-row="${i}" data-delta="-1" aria-label="Remove one ${item.name}">−</button>
+          ${qty}
+          <button data-row="${i}" data-delta="1" aria-label="Add one ${item.name}">+</button>
+        </div></div><span>$${item.price * qty}</span></div>`;
+    }).join('') + `<div class="total"><span>Subtotal</span><span>$${total}</span></div>
+      <p>${total >= 75 ? 'Your order qualifies for free US shipping.' : 'Free US shipping on orders $75+'}</p>`;
+}
+function openPanel(name) {
+  $('dialog[open]')?.close();
+  if (name === 'bag') displayBag();
+  document.getElementById(name).showModal();
+}
+document.addEventListener('click', event => {
+  const control = event.target.closest('[data-panel],[data-close],[data-row]');
+  if (control?.hasAttribute('data-panel')) openPanel(control.dataset.panel);
+  if (control?.hasAttribute('data-close')) control.closest('dialog').close();
+  if (control?.hasAttribute('data-row')) {
+    const {row,delta} = control.dataset;
+    bag[row].qty += Number(delta);
+    bag = bag.filter(item => item.qty > 0);
+    saveBag();
+    displayBag();
+    ($(`[data-row="${row}"][data-delta="${delta}"]`) || $('#bag .close')).focus();
+  }
+  if (event.target.nodeName === 'DIALOG') event.target.close();
+});
+readBag();
+window.addEventListener('pageshow',readBag);
+window.addEventListener('storage',readBag);
+
+// Either axis starts a new selection. Each bracelet keeps both attributes.
+const almanac = $('.almanac');
+const calendarTerms = [
+  [
+    "立春",
+    "Beginning of Spring",
+    "The first buds are still tightly folded. We look for the pale green just inside the scales."
+  ],
+  [
+    "雨水",
+    "Rain Water",
+    "Raindrops gather on bare branches. In the studio, we set translucent stones against unbleached linen."
+  ],
+  [
+    "惊蛰",
+    "Awakening of Insects",
+    "The first thunder of spring carries across the fields. Small flecks of color appear in the grass."
+  ],
+  [
+    "春分",
+    "Spring Equinox",
+    "Day and night draw level. A thin band of green divides the two halves of a cloudy bead."
+  ],
+  [
+    "清明",
+    "Pure Brightness",
+    "The air clears after rain. New leaves show their veins when the sun comes through."
+  ],
+  [
+    "谷雨",
+    "Grain Rain",
+    "In the last weeks of spring, a small garnet among green amazonite beads hints at the warmth to come."
+  ],
+  [
+    "立夏",
+    "Beginning of Summer",
+    "Summer opens with a flash of garnet red, the small accent that first appeared at Grain Rain."
+  ],
+  [
+    "小满",
+    "Grain Buds",
+    "Grain begins to fill its husk. The pale green of the field is taking on a yellow cast."
+  ],
+  [
+    "芒种",
+    "Grain in Ear",
+    "The bristles on each ear of grain turn copper in the low evening sun."
+  ],
+  [
+    "夏至",
+    "Summer Solstice",
+    "At the longest day, we hold garnet to the light to see how far the red goes."
+  ],
+  [
+    "小暑",
+    "Minor Heat",
+    "Heat settles into the garden walls. Their red deepens just before dusk."
+  ],
+  [
+    "大暑",
+    "Major Heat",
+    "Late Summer begins at Major Heat. Threads of rutile catch the light like ripe grain moving in the wind."
+  ],
+  [
+    "立秋",
+    "Beginning of Autumn",
+    "The first evening breeze moves through the fields. Late summer gold still lingers at the edges."
+  ],
+  [
+    "处暑",
+    "End of Heat",
+    "As the heat recedes, the last warm golds give way to the clear light of autumn."
+  ],
+  [
+    "白露",
+    "White Dew",
+    "At first light, a line of dew traces the edges of leaves. A thread of clear quartz catches the same light."
+  ],
+  [
+    "秋分",
+    "Autumn Equinox",
+    "On the second equinox, the first fallen leaves lie flat against the earth."
+  ],
+  [
+    "寒露",
+    "Cold Dew",
+    "The air cools overnight. Morning dew turns a spider’s web into a fine silver net."
+  ],
+  [
+    "霜降",
+    "Frost’s Descent",
+    "A thin rim of frost picks out every serration on a leaf. The garden takes on the look of an engraving."
+  ],
+  [
+    "立冬",
+    "Beginning of Winter",
+    "At the opening of winter, we study the dark reflections of trees in still water."
+  ],
+  [
+    "小雪",
+    "Minor Snow",
+    "A light snowfall softens the lines between stones along the path."
+  ],
+  [
+    "大雪",
+    "Major Snow",
+    "Under deeper snow, the only dark lines left in the garden are the branches."
+  ],
+  [
+    "冬至",
+    "Winter Solstice",
+    "On the shortest day, the sun lies low enough to carry a narrow beam across the worktable."
+  ],
+  [
+    "小寒",
+    "Minor Cold",
+    "Clear ice gathers along the edge of a pond, trapping small pockets of air."
+  ],
+  [
+    "大寒",
+    "Major Cold",
+    "The last term of the year closes with a bare branch. At its tip, the next bud is already taking shape."
+  ]
+];
+const elementNotes = {
+  Wood: 'Spring runs from Beginning of Spring to Grain Rain. In Sharon’s Bloom, the green of amazonite carries the season’s color.',
+  Fire: 'From Beginning of Summer to Major Heat, the red of Fire deepens like garnet in the evening sun.',
+  Earth: 'Late Summer spans Major Heat through End of Heat, terms 12–14. Ophir Light opens this interval at 12, Major Heat.',
+  Metal: 'Autumn runs from Beginning of Autumn to Frost’s Descent. At White Dew, clear quartz picks up the season’s sharp light.',
+  Water: 'From Beginning of Winter to Major Cold, the dark surface of still water reflects the changing light.'
+};
+const ranges = {Wood:[1,6],Fire:[7,12],Earth:[12,14],Metal:[13,18],Water:[19,24]};
+function selectBy(axis, value, move=false) {
+  if (!(axis === 'element' && Object.hasOwn(ranges,value)) &&
+      !(axis === 'term' && /^\d{2}$/.test(value) && +value>=1 && +value<=24)) {
+    axis = 'all';
+    value = 'all';
+  }
+  for (const key of ['element','term']) {
+    const selected = key === axis ? value : 'all';
+    $$(`button[data-${key}]`).forEach(button => {
+      button.setAttribute('aria-pressed',String(button.dataset[key] === selected));
+    });
+  }
+  const all = value === 'all';
+  const matches = bracelets.filter(p => all || (axis==='term' ? p.n === value : p.element === value));
+  $$('.product').forEach(el => {el.hidden = !matches.some(p => p.id === el.dataset.id)});
+  $('.catalog').classList.toggle('filtered',!all && matches.length <= 1);
+  const none = $('.no-product');
+  none.hidden = matches.length !== 0;
+  $('.pending-copy',none).textContent = axis === 'term'
+    ? 'This position in the 24 Solar Terms Series is still open.'
+    : 'Pieces for this element will join the 24 Solar Terms Series.';
+  let label = 'The Opening Three';
+  let story = '';
+  if (axis==='term') {
+    const [han,english,note] = calendarTerms[Number(value) - 1];
+    label = value + '/24 · ' + han + ' ' + english;
+    story = note;
+  } else if (axis==='element') {
+    label = value + ' · ' + ({Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'})[value];
+    story = elementNotes[value];
+  }
+  $('h3',none).textContent = label;
+  if (almanac) {
+    $('#match-name').textContent = label;
+    $('.match-title [data-reset]').hidden = all;
+    $$('.term-row').forEach(row => {
+      const number = Number(row.dataset.number);
+      row.classList.toggle('selected',axis==='term' && row.dataset.number === value);
+      row.classList.toggle('in-range',axis==='element' && number>=ranges[value][0] && number<=ranges[value][1]);
+    });
+    $('.late-bracket').classList.toggle('in-range',value==='Earth');
+    $('.results-state').textContent = story;
+    if (move) revealSelection();
+  } else {
+    $('.results-state').textContent = matches.length || all ? '' : story;
+  }
+}
+function revealSelection() {
+  const result = $('.matches');
+  if (result.getBoundingClientRect().bottom > window.innerHeight - 24)
+    result.scrollIntoView({block: result.clientHeight > window.innerHeight - 50 ? 'start' : 'nearest'});
+}
+function loadSelection() {
+  const params = new URLSearchParams(location.search);
+  if (params.has('term')) selectBy('term',params.get('term'));
+  else selectBy('element',params.get('element'));
+}
+function changeSelection(axis,value) {
+  if (almanac) {
+    const url = new URL(location.href);
+    url.search = ''; url.hash = '';
+    if (value !== 'all') url.searchParams.set(axis,value);
+    try { history.pushState(null,'',url); } catch { /* Some file viewers disallow history changes. */ }
+  }
+  selectBy(axis,value, value !== 'all');
+}
+$$('button[data-element],button[data-term]').forEach(button => {
+  const axis = button.hasAttribute('data-term') ? 'term' : 'element';
+  button.addEventListener('click',()=>changeSelection(axis,button.dataset[axis]));
+});
+$$('[data-reset]').forEach(button => button.addEventListener('click',()=>{
+  changeSelection('all','all');
+  $('.filters').scrollIntoView({block:'start'});
+  $('[data-element=all]').focus({preventScroll:true});
+}));
+window.addEventListener('popstate', loadSelection);
+loadSelection();
+if (almanac && location.search && !$('.match-title [data-reset]').hidden) {
+  document.fonts.ready.then(revealSelection);
+}
+  </script>
+</body>
+</html>
