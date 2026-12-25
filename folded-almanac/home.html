@@ -407,49 +407,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 /* Center the bracelets in the square plates and calendar thumbnails. */
 .media .bloom,.media .ophir { object-position:56% 50% }
 
-/* Each row keeps the images, captions and two parts of the note aligned. */
-.catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--gap) }
-.product,.product a { display:grid; grid-row:span 4; grid-template-columns:minmax(0,1fr); grid-template-rows:subgrid; min-width:0 }
-.product .media { aspect-ratio:1; width:100% }
-.product .tag { position:absolute; inset:14px auto auto 14px; color:var(--ink); background:var(--linen); border:none; font-size:.75rem; padding:5px 10px }
-.product-info { padding-top:20px }
-.plate-id { display:flex; align-items:baseline; justify-content:space-between; gap:6px 10px; flex-wrap:wrap; color:var(--clay) }
-.plate-id :lang(zh) { font-size:.94rem }
-.product-title { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:8px 0 14px }
-.product-title :is(h2,h3) { font-size:clamp(1.52rem,2.45vw,2.65rem); font-variation-settings:"opsz" 11 }
-.product-title>span { font-size:1.1rem; font-weight:550 }
-.product a:hover .product-title { color:var(--clay) }
-.materials { font-weight:625 }
-.one-line { color:var(--muted); margin-top:6px }
-.product p { text-wrap:pretty }
-.piece-note { border-top:1px solid var(--sand); margin-top:21px; padding-top:20px }
-.piece-note :is(h3,h4) { font-size:clamp(1.28rem,1.65vw,1.85rem); margin-bottom:10px; text-wrap:balance }
-.meaning { margin-top:20px }
-.meaning .eyebrow { margin-bottom:8px }
-/* Series captions list the associated terms in calendar order. */
-.product:nth-child(n+4) { margin-top:clamp(36px,4vw,66px) }
-.series-terms { padding-top:16px }
-.series-terms p { display:grid; grid-template-columns:1.5rem 2.625rem 1fr; gap:7px; align-items:baseline; line-height:1.45 }
-.series-terms p+p { margin-top:6px }
-.series-terms .mono { color:var(--clay); font-size:.875rem }
-.series-terms :lang(zh) { font-size:1.125rem }
-.series-terms p>span:last-child { font:400 clamp(1.15rem,1.52vw,1.55rem)/1.3 var(--display); letter-spacing:-.02em; font-variation-settings:"opsz" 11 }
-.series a:hover .series-terms { color:var(--clay) }
-@media(max-width:1060px) {
-  .plate-id { font-size:.69rem; letter-spacing:.05em }
-  .product-title>span { font-size:1rem }
-  .product .tag { inset:10px auto auto 10px }
-}
-@media(max-width:760px) {
-  #shop { max-width:540px }
-  .catalog { grid-template-columns:1fr; row-gap:46px }
-  .product:nth-child(n+4) { margin-top:0 }
-  .product,.product a { display:block; grid-row:auto }
-  .product-info { padding-top:16px }
-  .product-title :is(h2,h3) { font-size:clamp(1.7rem,7.7vw,2.1rem) }
-  .piece-note :is(h3,h4) { font-size:1.45rem }
-}
-
 .heading-row { display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline }
 .heading-row h2 { grid-column:2 }
 .heading-row .text-link { justify-self:end; white-space:nowrap }
@@ -599,6 +556,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         </div>
       </div>
       <div class="nav-utilities">
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
         <button class="bag-link" data-panel="bag">
           <svg viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M2 6h14l1 13H1zM5.4 8V4.7a3.6 3.6 0 0 1 7.2 0V8"/></svg>
           <span>Bag (<span id="bag-count">0</span>)</span>
@@ -626,79 +585,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         </a>
       </div>
     </section>
-  <section id="shop" class="section wrap" aria-label="All Bracelets">
-    <header class="section-title">
-      <h2>All Bracelets</h2>
-    </header>
-    <div class="catalog">
-      <article class="product" data-id="01">
-        <a href="pdp.html" aria-labelledby="name-01 price-01">
-          <div class="media">
-            <img class="bloom" src="images/lux-sharon-s-bloom.jpg" alt="Sharon’s Bloom with flower agate, green amazonite and garnet on ivory silk">
-            <span class="tag">Wood · <span lang="zh">木</span></span>
-          </div>
-          <div class="product-info">
-            <div class="plate-id mono"><span>No. 01</span><span>06/24 · <span lang="zh">谷雨</span> Grain Rain</span></div>
-            <div class="product-title"><h3 id="name-01">Sharon’s Bloom</h3><span id="price-01">$52</span></div>
-            <p class="materials">Flower agate, amazonite &amp; garnet</p>
-            <p class="one-line">Small garnets bring a hint of summer to the soft greens of spring.</p>
-          </div>
-          <div class="piece-note">
-            <h4>Why Wood and Grain Rain</h4>
-            <p>Grain Rain is the last solar term of spring. In the Five Elements, spring belongs to Wood. The cool green of amazonite carries spring’s color. Clouds of petal pink drift through the flower agate, and tiny red garnet spacers among the greens hint at the summer ahead.</p>
-          </div>
-          <div class="meaning">
-            <h4 class="eyebrow">What it means</h4>
-            <p>Sharon’s Bloom recalls a flower opening at the end of spring. It’s a fitting gift for someone starting a garden, taking on a new role or making a home in a new city.</p>
-          </div>
-        </a>
-      </article>
-      <article class="product" data-id="02">
-        <a href="pdp.html?piece=02" aria-labelledby="name-02 price-02">
-          <div class="media">
-            <img class="thread" src="images/lux-lydia-s-thread.jpg" alt="Lydia’s Thread with violet amethyst, clear quartz and silver-tone caps on ivory silk">
-            <span class="tag">Metal · <span lang="zh">金</span></span>
-          </div>
-          <div class="product-info">
-            <div class="plate-id mono"><span>No. 02</span><span>15/24 · <span lang="zh">白露</span> White Dew</span></div>
-            <div class="product-title"><h3 id="name-02">Lydia’s Thread</h3><span id="price-02">$56</span></div>
-            <p class="materials">Amethyst, clear quartz &amp; silver-tone caps</p>
-            <p class="one-line">Light catches in the clear quartz like dew along the edge of a leaf.</p>
-          </div>
-          <div class="piece-note">
-            <h4>Why Metal and White Dew</h4>
-            <p>White Dew marks the cooler mornings of early autumn. Autumn is a time of gathering in. In the Five Elements, it belongs to Metal. Beside deep violet amethyst, a thread of light in clear quartz looks like dew on the edge of a leaf. The fine edges of the silver-tone caps echo Metal’s clean lines.</p>
-          </div>
-          <div class="meaning">
-            <h4 class="eyebrow">What it means</h4>
-            <p>Lydia’s Thread captures the clear, quiet light of early autumn. Give it as a thank-you to someone who always finds room for one more at the table.</p>
-          </div>
-        </a>
-      </article>
-      <article class="product" data-id="03">
-        <a href="pdp.html?piece=03" aria-labelledby="name-03 price-03">
-          <div class="media">
-            <img class="ophir" src="images/lux-ophir-light.jpg" alt="Ophir Light with golden rutilated quartz beads on ivory silk">
-            <span class="tag">Earth · <span lang="zh">土</span></span>
-          </div>
-          <div class="product-info">
-            <div class="plate-id mono"><span>No. 03</span><span>12/24 · <span lang="zh">大暑</span> Major Heat</span></div>
-            <div class="product-title"><h3 id="name-03">Ophir Light</h3><span id="price-03">$62</span></div>
-            <p class="materials">Golden rutilated quartz</p>
-            <p class="one-line">Fine strands of gold catch the light as you turn your wrist.</p>
-          </div>
-          <div class="piece-note">
-            <h4>Why Earth and Major Heat</h4>
-            <p>Major Heat opens Late Summer. In the Five Elements, this season belongs to Earth, whose color is yellow. Fine golden strands of rutile run through the large quartz beads like ripe grain in late-summer light. As you turn your wrist, the light shifts from bead to bead. The gold stays constant, a reminder of Earth’s steadiness.</p>
-          </div>
-          <div class="meaning">
-            <h4 class="eyebrow">What it means</h4>
-            <p>Ophir Light recalls the gold of late summer at harvest time. For a graduation gift, tuck in a note about a moment when the graduate made you proud.</p>
-          </div>
-        </a>
-      </article>
-    </div>
-  </section>
   <section class="wrap section elements" id="elements" aria-label="Five Elements">
     <header class="section-title">
       <div class="kicker">Browse by element</div>
@@ -811,7 +697,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       <div><a class="wordmark" href="home.html">CASSIA FOLD</a><p>A stone to keep. A note to unfold.</p></div>
       <nav class="colophon-links label" aria-label="Footer">
         <a href="shop.html">Shop</a><a href="almanac.html">Almanac</a>
-        <button data-panel="story">Our Story</button><button data-panel="faq">FAQ</button>
       </nav>
     </div>
     <div class="wrap imprint mono"><span>© Cassia Fold</span><span>United States &nbsp; / &nbsp; USD $</span></div>
@@ -885,6 +770,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
             <a href="learn.html#solar-terms">The 24 Solar Terms</a>
           </div>
         </details>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
       </nav>
     </div>
   </dialog>
