@@ -233,8 +233,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 /* Product plate and purchase page */
 .detail { display:grid; grid-template-columns:1.21fr 1fr; gap:clamp(48px,6.25vw,106px); padding-top:clamp(36px,3.3vw,60px); align-items:start }
 .gallery { display:grid; grid-template-columns:clamp(72px,6.1vw,100px) 1fr; gap:clamp(14px,1.45vw,25px) }
-body[data-series] .gallery { display:block }
-body[data-series] .main-plate { aspect-ratio:4/3 }
 .rail { display:flex; flex-direction:column; gap:15px; align-items:center }
 .thumb { padding:4px; border:1px solid transparent; width:100% }
 .thumb[aria-pressed=true] { border-color:var(--ink) }
@@ -246,6 +244,7 @@ body[data-series] .main-plate { aspect-ratio:4/3 }
 .bead-detail { transform:scale(2.15); transform-origin:100% 12% }
 body[data-piece="02"] .bead-detail { transform-origin:6% 10% }
 body[data-piece="03"] .bead-detail { transform-origin:90% 72% }
+body[data-series] .bead-detail { transform-origin:96% 20% }
 .main-plate { width:100%; display:block; aspect-ratio:1; overflow:hidden; position:relative; cursor:zoom-in; background:var(--vellum) }
 .main-plate img { height:100%; position:absolute; inset:0 }
 .plate-foot { display:flex; align-items:center; justify-content:space-between; padding-top:13px; color:var(--muted); font-size:.71rem }
@@ -280,6 +279,7 @@ body[data-series] .term-spec { display:block; width:fit-content }
 .series-link { display:inline-block; margin-top:12px; color:var(--muted); font-size:.81rem; text-wrap:balance }
 .series-link:hover { color:var(--clay) }
 .size-select { min-inline-size:0; margin-top:26px }
+.size-select + .care { margin-top:25px }
 .size-label { display:flex; align-items:center; justify-content:space-between; width:100%; margin-bottom:14px }
 .size-label .rule-link { font-size:.82rem }
 .sizes { display:grid; grid-template-columns:repeat(4,1fr); gap:10px }
@@ -339,6 +339,7 @@ body[data-series] .term-spec { display:block; width:fit-content }
   .detail-price { font-size:1.57rem }
   .shipping { font-size:.78rem }
   .specs th { width:32% }
+  body[data-series] .specs th { width:27%; white-space:nowrap }
   .specs td { padding-left:12px }
   .sizes { gap:6px }
   .sizes span { font-size:.84rem }
@@ -642,8 +643,8 @@ body[data-series] .term-spec { display:block; width:fit-content }
       </button>
       <span class="eyebrow">Cassia Fold</span><h2 id="faq-title">Frequently asked questions</h2>
       <details><summary>How do I find my size?</summary><p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in centimeters. If you’re between sizes, choose the larger one for a looser fit.</p></details>
-<details><summary>Will the stones look exactly like the image?</summary><p>Our studio images are AI-generated. Natural stones vary in color, pattern and translucency.</p></details>
-<details><summary>What comes in the box?</summary><p>Each bracelet comes with a folded linen card bearing a letterpress note about its element and season.</p></details>
+<details><summary>Will the stones look exactly like the image?</summary><p id="faq-stones">Our studio images are AI-generated. Natural stones vary in color, pattern and translucency.</p></details>
+<details><summary>What comes in the box?</summary><p id="faq-card">Each bracelet comes with a folded linen card bearing a letterpress note about its element and season.</p></details>
 <details><summary>How do shipping and returns work?</summary><p>US shipping is free on orders of $75 or more. Returns and exchanges are available within 30 days. We offer complimentary restringing for the first 90 days.</p></details>
     </div>
   </dialog>
@@ -904,8 +905,10 @@ function renderAttributes(element, termNumbers, season) {
 
   if (!termNumbers.length) {
     $('.solar-terms').remove();
+    $('.series-link').remove();
     return;
   }
+  if (termNumbers.length > 1) $('.solar-terms th').textContent = 'Solar Terms';
   const suffix = season ? ' <span class="subtle">(' + season + ')</span>' : '';
   $('.solar-terms td').innerHTML = termNumbers.map(n => {
     const [zh, name] = calendarTerms[Number(n) - 1];
@@ -939,19 +942,23 @@ function renderCatalog(piece, hasTerm) {
   $('.meaning p').textContent = piece.meaning;
 }
 
-function enableCatalogControls(piece) {
+function enableGallery(piece) {
   const thumbs = $$('.thumb');
+  const detailAlt = 'Bead detail of ' + (piece.name ?? piece.element + ' bracelet');
   function showView(index) {
     thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed',String(index===i)));
     const view = thumbs[index];
     for (const img of [$('.main-plate img'), $('#lightbox img')]) {
       img.className = $('img',view).className;
-      img.alt = index === 0 ? piece.alt : 'Bead detail of ' + piece.name;
+      img.alt = index === 0 ? piece.alt : detailAlt;
     }
     $('#plate-index').textContent = `0${index+1} / 0${thumbs.length}  ·  ${view.dataset.view}`;
   }
   thumbs.forEach((thumb,i) => thumb.addEventListener('click',()=>showView(i)));
   showView(0);
+}
+
+function enablePurchase(piece) {
   $('#purchase').addEventListener('submit',event => {
     event.preventDefault();
     const size = Number(new FormData(event.currentTarget).get('wrist'));
@@ -967,25 +974,26 @@ renderAttributes(piece.element, termNumbers, piece.season);
 if (series || !termNumbers.length) {
   $('.term-link').previousElementSibling.remove();
   $('.term-link').remove();
-  $('.series-link').remove();
 }
 
 if (series) {
   document.body.dataset.series = series.slug;
   document.title = series.element + ' bracelet · Cassia Fold';
-  for (const el of $$('.ship, .rail, .detail-title, .detail-materials, .price-row, #purchase, .care, #note')) {
+  for (const el of $$('.detail-title, .detail-materials, .price-row, #note')) {
     el.remove();
   }
-  $('#plate-index').textContent = 'Studio';
+  $('#purchase').replaceWith($('.size-select'));
+  $('.care details p').textContent = $('#faq-stones').textContent + ' ' + $('#faq-card').textContent;
 } else {
   renderCatalog(piece, termNumbers.length > 0);
-  enableCatalogControls(piece);
+  enablePurchase(piece);
 }
 
 for (const img of $$('.gallery img, .note-photo img, #lightbox img')) {
   img.src = series ? 'images/lux-' + series.slug + '.jpg' : piece.image;
   if (!img.closest('.thumb')) img.alt = piece.alt;
 }
+enableGallery(piece);
   </script>
 </body>
 </html>
