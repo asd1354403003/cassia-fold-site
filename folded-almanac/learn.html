@@ -118,10 +118,11 @@ img,fieldset { border:0 }
 .nav-elements a { display:flex; align-items:center; justify-content:space-between }
 .nav-elements :lang(zh) { font-size:1.125rem; color:var(--clay) }
 .nav-panel .nav-elements { padding-right:26px; border-right:1px solid var(--sand) }
-.nav-panel .eyebrow { margin-bottom:15px }
+.nav-panel .eyebrow { width:fit-content; padding:0; margin-bottom:15px }
+.heading-link:is(:hover,:focus-visible) { color:var(--clay); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
 .nav-calendar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px }
-.nav-season .serif { font-size:1.35rem; padding-bottom:9px; margin-bottom:6px; border-bottom:1px solid var(--sand) }
-.nav-season a { display:grid; align-items:baseline; grid-template-columns:1.25rem 2.125rem 1fr; gap:5px; padding:8px 0; font-size:.875rem }
+.nav-season .serif { font-size:1.35rem; padding:0 0 9px; margin-bottom:6px; border-bottom:1px solid var(--sand) }
+:where(.nav-season) a:not(.serif) { display:grid; align-items:baseline; grid-template-columns:1.25rem 2.125rem 1fr; gap:5px; padding:8px 0; font-size:.875rem }
 .nav-season .mono { margin-right:0 }
 .nav-season :lang(zh) { font-size:.9375rem }
 @media(max-width:1200px) {
@@ -174,7 +175,8 @@ body:has(dialog[open]) { overflow:hidden }
 .menu-links .nav-season .serif { font-size:1.2rem; color:var(--clay) }
 .menu-links .nav-elements { padding-left:12px }
 .menu-links .nav-elements a { padding-block:8px }
-.menu-links summary { color:var(--clay) }
+.menu-links summary { color:var(--clay); padding:0 }
+.menu-links summary a { width:auto }
 .menu-list :is(a,button,summary):hover { color:var(--clay) }
 details { border-bottom:1px solid var(--sand) }
 details:first-of-type:not(.menu-list details) { border-top:1px solid var(--sand) }
@@ -319,7 +321,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="intention-links">By Intention</button>
           <div class="nav-panel" id="intention-links" hidden>
             <div class="nav-elements">
-              <div class="eyebrow">Five Elements</div>
+              <a class="eyebrow heading-link" href="learn.html#five-elements">Five Elements</a>
               <a href="shop.html?element=Wood">Wood <span lang="zh">木</span></a>
               <a href="shop.html?element=Fire">Fire <span lang="zh">火</span></a>
               <a href="shop.html?element=Earth">Earth <span lang="zh">土</span></a>
@@ -327,10 +329,10 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
               <a href="shop.html?element=Water">Water <span lang="zh">水</span></a>
             </div>
             <div class="nav-terms">
-              <div class="eyebrow">24 Solar Terms</div>
+              <a class="eyebrow heading-link" href="learn.html#solar-terms">24 Solar Terms</a>
               <div class="nav-calendar">
                 <div class="nav-season">
-                  <div class="serif">Spring</div>
+                  <a class="serif heading-link" href="shop.html?season=Spring">Spring</a>
                   <a href="shop.html?term=01"><span class="mono">01</span> <span lang="zh">立春</span> <span>Beginning of Spring</span></a>
                   <a href="shop.html?term=02"><span class="mono">02</span> <span lang="zh">雨水</span> <span>Rain Water</span></a>
                   <a href="shop.html?term=03"><span class="mono">03</span> <span lang="zh">惊蛰</span> <span>Awakening of Insects</span></a>
@@ -339,7 +341,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
                   <a href="shop.html?term=06"><span class="mono">06</span> <span lang="zh">谷雨</span> <span>Grain Rain</span></a>
                 </div>
                 <div class="nav-season">
-                  <div class="serif">Summer</div>
+                  <a class="serif heading-link" href="shop.html?season=Summer">Summer</a>
                   <a href="shop.html?term=07"><span class="mono">07</span> <span lang="zh">立夏</span> <span>Beginning of Summer</span></a>
                   <a href="shop.html?term=08"><span class="mono">08</span> <span lang="zh">小满</span> <span>Grain Buds</span></a>
                   <a href="shop.html?term=09"><span class="mono">09</span> <span lang="zh">芒种</span> <span>Grain in Ear</span></a>
@@ -348,7 +350,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
                   <a href="shop.html?term=12"><span class="mono">12</span> <span lang="zh">大暑</span> <span>Major Heat</span></a>
                 </div>
                 <div class="nav-season">
-                  <div class="serif">Autumn</div>
+                  <a class="serif heading-link" href="shop.html?season=Autumn">Autumn</a>
                   <a href="shop.html?term=13"><span class="mono">13</span> <span lang="zh">立秋</span> <span>Beginning of Autumn</span></a>
                   <a href="shop.html?term=14"><span class="mono">14</span> <span lang="zh">处暑</span> <span>End of Heat</span></a>
                   <a href="shop.html?term=15"><span class="mono">15</span> <span lang="zh">白露</span> <span>White Dew</span></a>
@@ -357,7 +359,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
                   <a href="shop.html?term=18"><span class="mono">18</span> <span lang="zh">霜降</span> <span>Frost’s Descent</span></a>
                 </div>
                 <div class="nav-season">
-                  <div class="serif">Winter</div>
+                  <a class="serif heading-link" href="shop.html?season=Winter">Winter</a>
                   <a href="shop.html?term=19"><span class="mono">19</span> <span lang="zh">立冬</span> <span>Beginning of Winter</span></a>
                   <a href="shop.html?term=20"><span class="mono">20</span> <span lang="zh">小雪</span> <span>Minor Snow</span></a>
                   <a href="shop.html?term=21"><span class="mono">21</span> <span lang="zh">大雪</span> <span>Major Snow</span></a>
@@ -394,7 +396,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       <p>Two ideas sit behind Cassia Fold. The Five Elements describe how the year changes. The 24 solar terms divide that year into shorter seasons, each with its own meaning.</p>
     </header>
 
-    <section class="element-intro" aria-label="What the Five Elements are">
+    <section class="element-intro" id="five-elements" aria-label="What the Five Elements are">
       <h2>What are the Five Elements?</h2>
       <p>The Five Elements, called Wu Xing in Chinese, are Wood, Fire, Earth, Metal and Water. They are not only materials. They are five ways of describing change: growing, warming, ripening, gathering in, and resting.</p>
       <p>In this tradition, each element belongs to a season and is linked with a color. Wood belongs to spring and green. Fire belongs to summer and red. Earth belongs to late summer and yellow. Metal belongs to autumn and white. Water belongs to winter and deep blue or black.</p>
@@ -434,7 +436,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </header>
       <div class="term-learn-grid">
         <section class="term-season">
-          <h3>Spring <a class="mono link" href="shop.html?element=Wood">Wood · <span lang='zh'>木</span></a></h3>
+          <h3><a class="heading-link" href="shop.html?season=Spring">Spring</a> <a class="mono link" href="shop.html?element=Wood">Wood · <span lang='zh'>木</span></a></h3>
           <article class="term-item">
             <h4><a href="shop.html?term=01"><span class="mono">01</span> <span lang="zh">立春</span> Beginning of Spring</a></h4>
             <p>The start of spring. The cold begins to loosen, and the first signs of new growth appear.</p>
@@ -461,7 +463,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           </article>
         </section>
         <section class="term-season">
-          <h3>Summer <a class="mono link" href="shop.html?element=Fire">Fire · <span lang='zh'>火</span></a></h3>
+          <h3><a class="heading-link" href="shop.html?season=Summer">Summer</a> <a class="mono link" href="shop.html?element=Fire">Fire · <span lang='zh'>火</span></a></h3>
           <article class="term-item">
             <h4><a href="shop.html?term=07"><span class="mono">07</span> <span lang="zh">立夏</span> Beginning of Summer</a></h4>
             <p>Summer begins. Days grow longer, and the weather turns warmer.</p>
@@ -488,7 +490,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           </article>
         </section>
         <section class="term-season">
-          <h3>Autumn <a class="mono link" href="shop.html?element=Metal">Metal · <span lang='zh'>金</span></a></h3>
+          <h3><a class="heading-link" href="shop.html?season=Autumn">Autumn</a> <a class="mono link" href="shop.html?element=Metal">Metal · <span lang='zh'>金</span></a></h3>
           <article class="term-item">
             <h4><a href="shop.html?term=13"><span class="mono">13</span> <span lang="zh">立秋</span> Beginning of Autumn</a></h4>
             <p>Autumn begins. The heat starts to ease, even if warm days remain.</p>
@@ -515,7 +517,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           </article>
         </section>
         <section class="term-season">
-          <h3>Winter <a class="mono link" href="shop.html?element=Water">Water · <span lang='zh'>水</span></a></h3>
+          <h3><a class="heading-link" href="shop.html?season=Winter">Winter</a> <a class="mono link" href="shop.html?element=Water">Water · <span lang='zh'>水</span></a></h3>
           <article class="term-item">
             <h4><a href="shop.html?term=19"><span class="mono">19</span> <span lang="zh">立冬</span> Beginning of Winter</a></h4>
             <p>Winter begins. The air turns cold, and plants settle into rest.</p>
@@ -566,7 +568,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           <summary>By Intention</summary>
           <div class="menu-links">
             <details>
-              <summary>Five Elements</summary>
+              <summary><a class="heading-link" href="learn.html#five-elements" data-close>Five Elements</a></summary>
               <div class="nav-elements">
                 <a href="shop.html?element=Wood">Wood <span lang="zh">木</span></a>
                 <a href="shop.html?element=Fire">Fire <span lang="zh">火</span></a>
@@ -576,9 +578,9 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
               </div>
             </details>
             <details>
-              <summary>24 Solar Terms</summary>
+              <summary><a class="heading-link" href="learn.html#solar-terms" data-close>24 Solar Terms</a></summary>
               <div class="nav-season">
-                <div class="serif">Spring</div>
+                <a class="serif heading-link" href="shop.html?season=Spring">Spring</a>
                 <a href="shop.html?term=01"><span class="mono">01</span> <span lang="zh">立春</span> <span>Beginning of Spring</span></a>
                 <a href="shop.html?term=02"><span class="mono">02</span> <span lang="zh">雨水</span> <span>Rain Water</span></a>
                 <a href="shop.html?term=03"><span class="mono">03</span> <span lang="zh">惊蛰</span> <span>Awakening of Insects</span></a>
@@ -587,7 +589,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
                 <a href="shop.html?term=06"><span class="mono">06</span> <span lang="zh">谷雨</span> <span>Grain Rain</span></a>
               </div>
               <div class="nav-season">
-                <div class="serif">Summer</div>
+                <a class="serif heading-link" href="shop.html?season=Summer">Summer</a>
                 <a href="shop.html?term=07"><span class="mono">07</span> <span lang="zh">立夏</span> <span>Beginning of Summer</span></a>
                 <a href="shop.html?term=08"><span class="mono">08</span> <span lang="zh">小满</span> <span>Grain Buds</span></a>
                 <a href="shop.html?term=09"><span class="mono">09</span> <span lang="zh">芒种</span> <span>Grain in Ear</span></a>
@@ -596,7 +598,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
                 <a href="shop.html?term=12"><span class="mono">12</span> <span lang="zh">大暑</span> <span>Major Heat</span></a>
               </div>
               <div class="nav-season">
-                <div class="serif">Autumn</div>
+                <a class="serif heading-link" href="shop.html?season=Autumn">Autumn</a>
                 <a href="shop.html?term=13"><span class="mono">13</span> <span lang="zh">立秋</span> <span>Beginning of Autumn</span></a>
                 <a href="shop.html?term=14"><span class="mono">14</span> <span lang="zh">处暑</span> <span>End of Heat</span></a>
                 <a href="shop.html?term=15"><span class="mono">15</span> <span lang="zh">白露</span> <span>White Dew</span></a>
@@ -605,7 +607,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
                 <a href="shop.html?term=18"><span class="mono">18</span> <span lang="zh">霜降</span> <span>Frost’s Descent</span></a>
               </div>
               <div class="nav-season">
-                <div class="serif">Winter</div>
+                <a class="serif heading-link" href="shop.html?season=Winter">Winter</a>
                 <a href="shop.html?term=19"><span class="mono">19</span> <span lang="zh">立冬</span> <span>Beginning of Winter</span></a>
                 <a href="shop.html?term=20"><span class="mono">20</span> <span lang="zh">小雪</span> <span>Minor Snow</span></a>
                 <a href="shop.html?term=21"><span class="mono">21</span> <span lang="zh">大雪</span> <span>Major Snow</span></a>
