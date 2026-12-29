@@ -241,7 +241,9 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 
 /* Bracelet grid */
 .catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(36px,4vw,66px) var(--gap) }
-.product a { display:block }
+.product { position:relative }
+.product > a:first-child { display:block }
+.product .tag:hover { background:var(--ink); color:var(--linen) }
 .product .media { aspect-ratio:1; width:100% }
 .product .tag { position:absolute; inset:14px auto auto 14px; color:var(--ink); background:var(--linen); border:none; font-size:.75rem; padding:5px 10px }
 .product-info { padding-top:20px }
@@ -302,7 +304,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .also { font-weight:500; white-space:nowrap; font-size:.75rem }
 .issued .term-action,.term-row:hover .term-action { color:var(--clay); font-weight:650 }
 .late-bracket { color:var(--clay); grid-column:2/4; display:flex; justify-content:center; align-items:center; gap:22px; margin:22px 0 0; padding:12px 0 0; border-top:1px solid; background:linear-gradient(currentColor,currentColor) top left/1px 7px no-repeat,linear-gradient(currentColor,currentColor) top right/1px 7px no-repeat; font-size:.87rem }
-.late-bracket span { white-space:nowrap }
+.late-bracket :is(span,a) { white-space:nowrap }
 
 /* Expanded almanac */
 .almanac-heading { display:grid; grid-template-columns:1fr 320px 94px; align-items:center; gap:36px; padding:46px 0 42px }
@@ -479,7 +481,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
       </header>
       <div class="ledger">
         <section class="season" data-season="Wood">
-        <div class="season-title"><h3>Spring</h3><span class="mono">Wood · <span lang="zh">木</span></span></div>
+        <div class="season-title"><h3>Spring</h3><a class="mono link" href="shop.html?element=Wood">Wood · <span lang="zh">木</span></a></div>
         <ol start="1">
           <li class="term-row" data-number="01"><a class="term-action" aria-label="01 立春 Beginning of Spring" href="shop.html?term=01"><span class="term-num mono">01</span><span class="term-han" lang="zh">立春</span><span class="term-en">Beginning of Spring</span><span class="media term-photo"><img src="images/lux-wood-green.jpg" alt="" loading="lazy"></span></a></li>
           <li class="term-row" data-number="02"><a class="term-action" aria-label="02 雨水 Rain Water" href="shop.html?term=02"><span class="term-num mono">02</span><span class="term-han" lang="zh">雨水</span><span class="term-en">Rain Water</span><span class="media term-photo"><img src="images/lux-wood-spring.jpg" alt="" loading="lazy"></span></a></li>
@@ -490,7 +492,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         </ol>
       </section>
         <section class="season" data-season="Fire">
-        <div class="season-title"><h3>Summer</h3><span class="mono">Fire · <span lang="zh">火</span></span></div>
+        <div class="season-title"><h3>Summer</h3><a class="mono link" href="shop.html?element=Fire">Fire · <span lang="zh">火</span></a></div>
         <ol start="7">
           <li class="term-row" data-number="07"><a class="term-action" aria-label="07 立夏 Beginning of Summer" href="shop.html?term=07"><span class="term-num mono">07</span><span class="term-han" lang="zh">立夏</span><span class="term-en">Beginning of Summer</span><span class="media term-photo"><img src="images/lux-fire-amber.jpg" alt="" loading="lazy"></span></a></li>
           <li class="term-row" data-number="08"><a class="term-action" aria-label="08 小满 Grain Buds" href="shop.html?term=08"><span class="term-num mono">08</span><span class="term-han" lang="zh">小满</span><span class="term-en">Grain Buds</span><span class="media term-photo"><img src="images/lux-fire-pink.jpg" alt="" loading="lazy"></span></a></li>
@@ -501,7 +503,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         </ol>
       </section>
         <section class="season" data-season="Metal">
-        <div class="season-title"><h3>Autumn</h3><span class="mono">Metal · <span lang="zh">金</span></span></div>
+        <div class="season-title"><h3>Autumn</h3><a class="mono link" href="shop.html?element=Metal">Metal · <span lang="zh">金</span></a></div>
         <ol start="13">
           <li class="term-row" data-number="13"><a class="term-action" aria-label="13 立秋 Beginning of Autumn" href="shop.html?term=13"><span class="term-num mono">13</span><span class="term-han" lang="zh">立秋</span><span class="term-en">Beginning of Autumn</span><span class="media term-photo"><img src="images/lux-earth-yellow.jpg" alt="" loading="lazy"></span></a></li>
           <li class="term-row" data-number="14"><a class="term-action" aria-label="14 处暑 End of Heat" href="shop.html?term=14"><span class="term-num mono">14</span><span class="term-han" lang="zh">处暑</span><span class="term-en">End of Heat</span><span class="media term-photo"><img src="images/lux-earth-smoky.jpg" alt="" loading="lazy"></span></a></li>
@@ -512,7 +514,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         </ol>
       </section>
         <section class="season" data-season="Water">
-        <div class="season-title"><h3>Winter</h3><span class="mono">Water · <span lang="zh">水</span></span></div>
+        <div class="season-title"><h3>Winter</h3><a class="mono link" href="shop.html?element=Water">Water · <span lang="zh">水</span></a></div>
         <ol start="19">
           <li class="term-row" data-number="19"><a class="term-action" aria-label="19 立冬 Beginning of Winter" href="shop.html?term=19"><span class="term-num mono">19</span><span class="term-han" lang="zh">立冬</span><span class="term-en">Beginning of Winter</span><span class="media term-photo"><img src="images/lux-water-aquamarine.jpg" alt="" loading="lazy"></span></a></li>
           <li class="term-row" data-number="20"><a class="term-action" aria-label="20 小雪 Minor Snow" href="shop.html?term=20"><span class="term-num mono">20</span><span class="term-han" lang="zh">小雪</span><span class="term-en">Minor Snow</span><span class="media term-photo"><img src="images/lux-water-white.jpg" alt="" loading="lazy"></span></a></li>
@@ -522,7 +524,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           <li class="term-row" data-number="24"><a class="term-action" aria-label="24 大寒 Major Cold" href="shop.html?term=24"><span class="term-num mono">24</span><span class="term-han" lang="zh">大寒</span><span class="term-en">Major Cold</span><span class="media term-photo"><img src="images/lux-water-black.jpg" alt="" loading="lazy"></span></a></li>
         </ol>
       </section>
-        <div class="late-bracket"><span class="mono">12 – 14</span><span><span lang="zh">大暑 – 处暑</span></span><span>Late Summer</span><span class="mono">Earth · <span lang="zh">土</span></span></div>
+        <div class="late-bracket"><span class="mono">12 – 14</span><span><span lang="zh">大暑 – 处暑</span></span><span>Late Summer</span><a class="mono link" href="shop.html?element=Earth">Earth · <span lang="zh">土</span></a></div>
       </div>
       <section class="matches" aria-label="Series selection">
         <div class="match-title">
@@ -545,7 +547,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
             <a href="pdp.html" aria-labelledby="name-01 price-01">
               <div class="media">
                 <img class="bloom" src="images/lux-sharon-s-bloom.jpg" alt="Sharon’s Bloom with flower agate, green amazonite and garnet on ivory silk">
-                <span class="tag">Wood · <span lang="zh">木</span></span>
               </div>
               <div class="product-info">
                 <div class="plate-id mono"><span>No. 01</span></div>
@@ -554,12 +555,12 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
                 <p class="one-line">Small garnets bring a hint of summer to the soft greens of spring.</p>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Wood">Wood · <span lang="zh">木</span></a>
           </article>
           <article class="product" data-id="02">
             <a href="pdp.html?piece=02" aria-labelledby="name-02 price-02">
               <div class="media">
                 <img class="thread" src="images/lux-lydia-s-thread.jpg" alt="Lydia’s Thread with violet amethyst, clear quartz and silver-tone caps on ivory silk">
-                <span class="tag">Metal · <span lang="zh">金</span></span>
               </div>
               <div class="product-info">
                 <div class="plate-id mono"><span>No. 02</span></div>
@@ -568,12 +569,12 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
                 <p class="one-line">Light catches in the clear quartz like dew along the edge of a leaf.</p>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Metal">Metal · <span lang="zh">金</span></a>
           </article>
           <article class="product" data-id="03">
             <a href="pdp.html?piece=03" aria-labelledby="name-03 price-03">
               <div class="media">
                 <img class="ophir" src="images/lux-ophir-light.jpg" alt="Ophir Light with golden rutilated quartz beads on ivory silk">
-                <span class="tag">Earth · <span lang="zh">土</span></span>
               </div>
               <div class="product-info">
                 <div class="plate-id mono"><span>No. 03</span></div>
@@ -582,118 +583,119 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
                 <p class="one-line">Fine strands of gold catch the light as you turn your wrist.</p>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Earth">Earth · <span lang="zh">土</span></a>
           </article>
           <article class="product series" data-element="Wood" data-terms="01 03">
             <a href="pdp.html?series=wood-green" aria-label="Green crystal bracelet, Wood">
               <div class="media">
                 <img src="images/lux-wood-green.jpg" alt="Green crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Wood · <span lang="zh">木</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Wood">Wood · <span lang="zh">木</span></a>
           </article>
           <article class="product series" data-element="Wood" data-terms="02 04">
             <a href="pdp.html?series=wood-spring" aria-label="Pale green and blush pink crystal bracelet, Wood">
               <div class="media">
                 <img src="images/lux-wood-spring.jpg" alt="Pale green and blush pink crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Wood · <span lang="zh">木</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Wood">Wood · <span lang="zh">木</span></a>
           </article>
           <article class="product series" data-element="Fire" data-terms="05 08">
             <a href="pdp.html?series=fire-pink" aria-label="Pale pink crystal bracelet, Fire">
               <div class="media">
                 <img src="images/lux-fire-pink.jpg" alt="Pale pink crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Fire · <span lang="zh">火</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Fire">Fire · <span lang="zh">火</span></a>
           </article>
           <article class="product series" data-element="Fire" data-terms="07 09">
             <a href="pdp.html?series=fire-amber" aria-label="Amber-orange crystal bracelet, Fire">
               <div class="media">
                 <img src="images/lux-fire-amber.jpg" alt="Amber-orange crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Fire · <span lang="zh">火</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Fire">Fire · <span lang="zh">火</span></a>
           </article>
           <article class="product series" data-element="Fire" data-terms="10 11">
             <a href="pdp.html?series=fire-red" aria-label="Deep red crystal bracelet, Fire">
               <div class="media">
                 <img src="images/lux-fire-red.jpg" alt="Deep red crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Fire · <span lang="zh">火</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Fire">Fire · <span lang="zh">火</span></a>
           </article>
           <article class="product series" data-element="Earth" data-terms="13">
             <a href="pdp.html?series=earth-yellow" aria-label="Golden yellow crystal bracelet, Earth">
               <div class="media">
                 <img src="images/lux-earth-yellow.jpg" alt="Golden yellow crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Earth · <span lang="zh">土</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Earth">Earth · <span lang="zh">土</span></a>
           </article>
           <article class="product series" data-element="Earth" data-terms="14">
             <a href="pdp.html?series=earth-smoky" aria-label="Smoky brown crystal bracelet, Earth">
               <div class="media">
                 <img src="images/lux-earth-smoky.jpg" alt="Smoky brown crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Earth · <span lang="zh">土</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Earth">Earth · <span lang="zh">土</span></a>
           </article>
           <article class="product series" data-element="Metal" data-terms="16">
             <a href="pdp.html?series=metal-clear" aria-label="Clear and white crystal bracelet, Metal">
               <div class="media">
                 <img src="images/lux-metal-clear.jpg" alt="Clear and white crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Metal · <span lang="zh">金</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Metal">Metal · <span lang="zh">金</span></a>
           </article>
           <article class="product series" data-element="Metal" data-terms="17">
             <a href="pdp.html?series=metal-lavender" aria-label="Pale lavender crystal bracelet, Metal">
               <div class="media">
                 <img src="images/lux-metal-lavender.jpg" alt="Pale lavender crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Metal · <span lang="zh">金</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Metal">Metal · <span lang="zh">金</span></a>
           </article>
           <article class="product series" data-element="Metal" data-terms="18">
             <a href="pdp.html?series=metal-amethyst" aria-label="Deep purple amethyst bracelet, Metal">
               <div class="media">
                 <img src="images/lux-metal-amethyst.jpg" alt="Deep purple amethyst bracelet on ivory silk" loading="lazy">
-                <span class="tag">Metal · <span lang="zh">金</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Metal">Metal · <span lang="zh">金</span></a>
           </article>
           <article class="product series" data-element="Water" data-terms="19">
             <a href="pdp.html?series=water-aquamarine" aria-label="Pale aquamarine bracelet, Water">
               <div class="media">
                 <img src="images/lux-water-aquamarine.jpg" alt="Pale aquamarine bracelet on ivory silk" loading="lazy">
-                <span class="tag">Water · <span lang="zh">水</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Water">Water · <span lang="zh">水</span></a>
           </article>
           <article class="product series" data-element="Water" data-terms="20 21">
             <a href="pdp.html?series=water-white" aria-label="Milky white crystal bracelet, Water">
               <div class="media">
                 <img src="images/lux-water-white.jpg" alt="Milky white crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Water · <span lang="zh">水</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Water">Water · <span lang="zh">水</span></a>
           </article>
           <article class="product series" data-element="Water" data-terms="22 24">
             <a href="pdp.html?series=water-black" aria-label="Black crystal bracelet, Water">
               <div class="media">
                 <img src="images/lux-water-black.jpg" alt="Black crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Water · <span lang="zh">水</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Water">Water · <span lang="zh">水</span></a>
           </article>
           <article class="product series" data-element="Water" data-terms="23">
             <a href="pdp.html?series=water-blue" aria-label="Deep and pale blue crystal bracelet, Water">
               <div class="media">
                 <img src="images/lux-water-blue.jpg" alt="Deep and pale blue crystal bracelet on ivory silk" loading="lazy">
-                <span class="tag">Water · <span lang="zh">水</span></span>
               </div>
             </a>
+            <a class="tag" href="shop.html?element=Water">Water · <span lang="zh">水</span></a>
           </article>
         </div>
       </section>
@@ -800,8 +802,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
       </button>
       <span class="eyebrow">Cassia Fold</span><h2 id="faq-title">Frequently asked questions</h2>
-      <details><summary>How do I find my size?</summary><p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in centimeters. If you’re between sizes, choose the larger one for a looser fit.</p></details>
-<details><summary>Will the stones look exactly like the image?</summary><p>Our studio images are AI-generated. Natural stones vary in color, pattern and translucency.</p></details>
+      <details><summary>How do I find my size?</summary><p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in inches. If you’re between sizes, choose the larger one for a looser fit.</p></details>
+<details><summary>Will the stones look exactly like the image?</summary><p>Natural stones vary in color, pattern and translucency.</p></details>
 <details><summary>What comes in the box?</summary><p>Each bracelet comes with a folded linen card bearing a letterpress note about its element and season.</p></details>
 <details><summary>How do shipping and returns work?</summary><p>US shipping is free on orders of $75 or more. Returns and exchanges are available within 30 days. We offer complimentary restringing for the first 90 days.</p></details>
     </div>
@@ -812,7 +814,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
       </button>
       <span class="eyebrow">Wrist size</span><h2 id="measure-title">How to measure</h2>
-      <p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in centimeters. If you’re between sizes, choose the larger one for a looser fit.</p><p>If you don’t have a tape, mark a strip of paper where the ends meet, then lay it against a ruler.</p>
+      <p>Wrap a soft tape around your wrist just below the wrist bone. Keep it flat against your skin and read the measurement in inches. If you’re between sizes, choose the larger one for a looser fit.</p><p>If you don’t have a tape, mark a strip of paper where the ends meet, then lay it against a ruler.</p>
       <button class="secondary" data-close>Back to sizes</button>
     </div>
   </dialog>
@@ -866,9 +868,13 @@ let bag = [];
 function readBag() {
   try {
     const raw = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    if (Array.isArray(raw)) bag = raw.filter(row =>
-      row && pieceById(row.id) && [15,16,17,18].includes(row.size) &&
-      Number.isInteger(row.qty) && row.qty > 0);
+    if (Array.isArray(raw)) {
+      // Normalize earlier size codes before matching a new selection to a saved item.
+      const legacySizes = {15:6, 16:6.5, 17:7, 18:7.5};
+      bag = raw.filter(row => row && pieceById(row.id) && Number.isInteger(row.qty) && row.qty > 0)
+        .map(({id,size,qty}) => ({id, size:legacySizes[size] ?? size, qty}))
+        .filter(row => [6, 6.5, 7, 7.5].includes(row.size));
+    }
   } catch { /* A private file tab can still keep a bag in memory. */ }
   updateCount();
 }
@@ -887,7 +893,7 @@ function displayBag() {
       return `<div class="bag-item">
         <img src="${item.image}" alt="">
         <div><h3><a href="${item.url}">${item.name}</a></h3>
-        <span class="mono">${size} cm</span>
+        <span class="mono">${size}"</span>
         <div class="qty">
           <button data-row="${i}" data-delta="-1" aria-label="Remove one ${item.name}">−</button>
           ${qty}

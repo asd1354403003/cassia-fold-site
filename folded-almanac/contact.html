@@ -506,9 +506,13 @@ let bag = [];
 function readBag() {
   try {
     const raw = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    if (Array.isArray(raw)) bag = raw.filter(row =>
-      row && pieceById(row.id) && [15,16,17,18].includes(row.size) &&
-      Number.isInteger(row.qty) && row.qty > 0);
+    if (Array.isArray(raw)) {
+      // Normalize earlier size codes before matching a new selection to a saved item.
+      const legacySizes = {15:6, 16:6.5, 17:7, 18:7.5};
+      bag = raw.filter(row => row && pieceById(row.id) && Number.isInteger(row.qty) && row.qty > 0)
+        .map(({id,size,qty}) => ({id, size:legacySizes[size] ?? size, qty}))
+        .filter(row => [6, 6.5, 7, 7.5].includes(row.size));
+    }
   } catch { /* A private file tab can still keep a bag in memory. */ }
   updateCount();
 }
@@ -527,7 +531,7 @@ function displayBag() {
       return `<div class="bag-item">
         <img src="${item.image}" alt="">
         <div><h3><a href="${item.url}">${item.name}</a></h3>
-        <span class="mono">${size} cm</span>
+        <span class="mono">${size}"</span>
         <div class="qty">
           <button data-row="${i}" data-delta="-1" aria-label="Remove one ${item.name}">−</button>
           ${qty}
