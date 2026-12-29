@@ -1,0 +1,4 @@
+/* Keep the original clay on term links even when a shop theme changes --clay on body. */
+:root { --term-clay:var(--clay) }
+a.term-highlight { --clay:var(--term-clay); color:var(--clay); font-weight:650 }
+a.term-highlight > span { font-weight:inherit }

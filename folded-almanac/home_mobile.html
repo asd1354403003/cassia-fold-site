@@ -406,7 +406,7 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
   .heading-row .text-link { margin-top:12px }
 }
 
-/* The four seasons and the shared Late Summer interval */
+/* The four seasons */
 .ledger { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:clamp(18px,2cqw,38px) }
 .season { border-top:1px solid var(--ink) }
 .season-title { display:flex; align-items:baseline; justify-content:space-between; gap:6px; padding:19px 0 18px; border-bottom:1px solid var(--ink) }
@@ -419,30 +419,21 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .term-han { font-size:1.01rem; letter-spacing:.06em }
 .term-num { font-size:.73rem; letter-spacing:.035em }
 .term-en { text-wrap:balance }
-.also { font-weight:500; white-space:nowrap; font-size:.75rem }
-.issued .term-action,.term-row:hover .term-action { color:var(--clay); font-weight:650 }
-.late-bracket { color:var(--clay); grid-column:2/4; display:flex; justify-content:center; align-items:center; gap:22px; margin:22px 0 0; padding:12px 0 0; border-top:1px solid; background:linear-gradient(currentColor,currentColor) top left/1px 7px no-repeat,linear-gradient(currentColor,currentColor) top right/1px 7px no-repeat; font-size:.87rem }
-.late-bracket :is(span,a) { white-space:nowrap }
+.term-row:hover .term-action { color:var(--clay); font-weight:650 }
 .open-almanac { display:flex; align-items:center; justify-content:center; margin-top:36px }
 
 @container phone (max-width:1240px) {
   .term-action { font-size:.79rem; grid-template-columns:21px 38px 1fr; gap:2px }
-  .also { font-size:.67rem }
   .term-han { font-size:.95rem }
   .season-title .mono { font-size:.65rem }
 }
 @container phone (max-width:1060px) {
   .ledger { grid-template-columns:1fr 1fr; row-gap:28px }
-  .late-bracket { grid-column:1/3; grid-row:2; margin:0 }
   .term-action { font-size:.9rem; grid-template-columns:28px 46px 1fr }
-  .also { font-size:.75rem }
 }
 @container phone (max-width:760px) {
   #calendar { max-width:540px }
   .ledger { display:flex; flex-direction:column; gap:30px }
-  .season:nth-child(3),.season:nth-child(4) { order:1 }
-  .late-bracket { gap:8px 10px; font-size:.73rem; margin-top:-14px; flex-wrap:wrap }
-  .late-bracket .mono { font-size:.64rem }
   .season-title { padding:14px 0 }
   .season-title .mono { font-size:.7rem }
   .term-row { min-height:49px }
@@ -453,6 +444,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 body { width:min(390px,100%); margin-inline:auto; container:phone / inline-size; --edge:min(20px,5.1vw); --gap:16px; --section:70px }
 dialog { width:min(366px,94vw) }
   </style>
+  <link rel="stylesheet" href="solar-terms.css">
+  <script defer src="solar-terms.js"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -630,7 +623,7 @@ dialog { width:min(366px,94vw) }
         <li class="term-row" data-number="03"><a class="term-action" aria-label="03 惊蛰 Awakening of Insects" href="shop.html?term=03"><span class="term-num mono">03</span><span class="term-han" lang="zh">惊蛰</span><span class="term-en">Awakening of Insects</span><span class="media term-photo"><img src="images/lux-wood-green.jpg" alt="" loading="lazy"></span></a></li>
         <li class="term-row" data-number="04"><a class="term-action" aria-label="04 春分 Spring Equinox" href="shop.html?term=04"><span class="term-num mono">04</span><span class="term-han" lang="zh">春分</span><span class="term-en">Spring Equinox</span><span class="media term-photo"><img src="images/lux-wood-spring.jpg" alt="" loading="lazy"></span></a></li>
         <li class="term-row" data-number="05"><a class="term-action" aria-label="05 清明 Pure Brightness" href="shop.html?term=05"><span class="term-num mono">05</span><span class="term-han" lang="zh">清明</span><span class="term-en">Pure Brightness</span><span class="media term-photo"><img src="images/lux-fire-pink.jpg" alt="" loading="lazy"></span></a></li>
-        <li class="term-row issued" data-number="06"><a class="term-action" aria-label="06 谷雨 Grain Rain" href="shop.html?term=06"><span class="term-num mono">06</span><span class="term-han" lang="zh">谷雨</span><span class="term-en">Grain Rain</span><span class="media term-photo"><img class="bloom" src="images/lux-sharon-s-bloom.jpg" alt="" loading="lazy"></span></a></li>
+        <li class="term-row" data-number="06"><a class="term-action" aria-label="06 谷雨 Grain Rain" href="shop.html?term=06"><span class="term-num mono">06</span><span class="term-han" lang="zh">谷雨</span><span class="term-en">Grain Rain</span><span class="media term-photo"><img class="bloom" src="images/lux-sharon-s-bloom.jpg" alt="" loading="lazy"></span></a></li>
       </ol>
     </section>
       <section class="season" data-season="Fire">
@@ -641,7 +634,7 @@ dialog { width:min(366px,94vw) }
         <li class="term-row" data-number="09"><a class="term-action" aria-label="09 芒种 Grain in Ear" href="shop.html?term=09"><span class="term-num mono">09</span><span class="term-han" lang="zh">芒种</span><span class="term-en">Grain in Ear</span><span class="media term-photo"><img src="images/lux-fire-amber.jpg" alt="" loading="lazy"></span></a></li>
         <li class="term-row" data-number="10"><a class="term-action" aria-label="10 夏至 Summer Solstice" href="shop.html?term=10"><span class="term-num mono">10</span><span class="term-han" lang="zh">夏至</span><span class="term-en">Summer Solstice</span><span class="media term-photo"><img src="images/lux-fire-red.jpg" alt="" loading="lazy"></span></a></li>
         <li class="term-row" data-number="11"><a class="term-action" aria-label="11 小暑 Minor Heat" href="shop.html?term=11"><span class="term-num mono">11</span><span class="term-han" lang="zh">小暑</span><span class="term-en">Minor Heat</span><span class="media term-photo"><img src="images/lux-fire-red.jpg" alt="" loading="lazy"></span></a></li>
-        <li class="term-row issued" data-number="12"><a class="term-action" aria-label="12 大暑 Major Heat · Late Summer" href="shop.html?term=12"><span class="term-num mono">12</span><span class="term-han" lang="zh">大暑</span><span class="term-en">Major Heat<br><span class="also">Late Summer</span></span><span class="media term-photo"><img class="ophir" src="images/lux-ophir-light.jpg" alt="" loading="lazy"></span></a></li>
+        <li class="term-row" data-number="12"><a class="term-action" aria-label="12 大暑 Major Heat" href="shop.html?term=12"><span class="term-num mono">12</span><span class="term-han" lang="zh">大暑</span><span class="term-en">Major Heat</span><span class="media term-photo"><img class="ophir" src="images/lux-ophir-light.jpg" alt="" loading="lazy"></span></a></li>
       </ol>
     </section>
       <section class="season" data-season="Metal">
@@ -649,7 +642,7 @@ dialog { width:min(366px,94vw) }
       <ol start="13">
         <li class="term-row" data-number="13"><a class="term-action" aria-label="13 立秋 Beginning of Autumn" href="shop.html?term=13"><span class="term-num mono">13</span><span class="term-han" lang="zh">立秋</span><span class="term-en">Beginning of Autumn</span><span class="media term-photo"><img src="images/lux-earth-yellow.jpg" alt="" loading="lazy"></span></a></li>
         <li class="term-row" data-number="14"><a class="term-action" aria-label="14 处暑 End of Heat" href="shop.html?term=14"><span class="term-num mono">14</span><span class="term-han" lang="zh">处暑</span><span class="term-en">End of Heat</span><span class="media term-photo"><img src="images/lux-earth-smoky.jpg" alt="" loading="lazy"></span></a></li>
-        <li class="term-row issued" data-number="15"><a class="term-action" aria-label="15 白露 White Dew" href="shop.html?term=15"><span class="term-num mono">15</span><span class="term-han" lang="zh">白露</span><span class="term-en">White Dew</span><span class="media term-photo"><img class="thread" src="images/lux-lydia-s-thread.jpg" alt="" loading="lazy"></span></a></li>
+        <li class="term-row" data-number="15"><a class="term-action" aria-label="15 白露 White Dew" href="shop.html?term=15"><span class="term-num mono">15</span><span class="term-han" lang="zh">白露</span><span class="term-en">White Dew</span><span class="media term-photo"><img class="thread" src="images/lux-lydia-s-thread.jpg" alt="" loading="lazy"></span></a></li>
         <li class="term-row" data-number="16"><a class="term-action" aria-label="16 秋分 Autumn Equinox" href="shop.html?term=16"><span class="term-num mono">16</span><span class="term-han" lang="zh">秋分</span><span class="term-en">Autumn Equinox</span><span class="media term-photo"><img src="images/lux-metal-clear.jpg" alt="" loading="lazy"></span></a></li>
         <li class="term-row" data-number="17"><a class="term-action" aria-label="17 寒露 Cold Dew" href="shop.html?term=17"><span class="term-num mono">17</span><span class="term-han" lang="zh">寒露</span><span class="term-en">Cold Dew</span><span class="media term-photo"><img src="images/lux-metal-lavender.jpg" alt="" loading="lazy"></span></a></li>
         <li class="term-row" data-number="18"><a class="term-action" aria-label="18 霜降 Frost’s Descent" href="shop.html?term=18"><span class="term-num mono">18</span><span class="term-han" lang="zh">霜降</span><span class="term-en">Frost’s Descent</span><span class="media term-photo"><img src="images/lux-metal-amethyst.jpg" alt="" loading="lazy"></span></a></li>
@@ -666,7 +659,6 @@ dialog { width:min(366px,94vw) }
         <li class="term-row" data-number="24"><a class="term-action" aria-label="24 大寒 Major Cold" href="shop.html?term=24"><span class="term-num mono">24</span><span class="term-han" lang="zh">大寒</span><span class="term-en">Major Cold</span><span class="media term-photo"><img src="images/lux-water-black.jpg" alt="" loading="lazy"></span></a></li>
       </ol>
     </section>
-      <div class="late-bracket"><span class="mono">12 – 14</span><span><span lang="zh">大暑 – 处暑</span></span><span>Late Summer</span><a class="mono link" href="shop.html?element=Earth">Earth · <span lang="zh">土</span></a></div>
     </div>
     <div class="open-almanac"><a href="almanac.html" class="secondary">Explore the series</a></div>
   </section>

@@ -247,8 +247,8 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .guide-entry .text-link { width:fit-content; margin-top:14px; align-self:end }
 .guide-entry h2 a { display:flex; align-items:center; justify-content:space-between }
 .guide-entry h2 a:hover { color:var(--accent) }
-:is(.term-item,.late-summer-note) a { text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px; text-decoration-color:var(--sand) }
-:is(.term-item,.late-summer-note) a:hover { color:var(--clay); text-decoration-color:currentColor }
+.term-item a { text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px; text-decoration-color:var(--sand) }
+.term-item a:hover { color:var(--clay); text-decoration-color:currentColor }
 @media(max-width:1080px) {
   .element-guide { grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
@@ -280,9 +280,10 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
 .term-item { margin:0 0 16px; }
 .term-item h4 { font-size:1.15rem; margin:0 0 4px; font-weight:500; }
 .term-item p { margin:0; color:inherit; }
-.late-summer-note { margin-top:28px; text-align:center; }
 
 </style>
+  <link rel="stylesheet" href="solar-terms.css">
+  <script defer src="solar-terms.js"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -544,7 +545,6 @@ h3,.wordmark { font-variation-settings:"opsz" 11 }
           </article>
         </section>
       </div>
-      <p class="late-summer-note">Late summer, the season of <a href="shop.html?element=Earth">Earth</a>, falls across <a href="shop.html?term=12">Major Heat</a>, <a href="shop.html?term=13">Beginning of Autumn</a> and <a href="shop.html?term=14">End of Heat</a>.</p>
     </section>
   </main>
   <footer>
