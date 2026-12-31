@@ -15,6 +15,10 @@
   <style>
 /* Local type. PostScript names also work in file tabs that restrict file font requests. */
 @font-face {
+  font-family:"EB Garamond"; font-style:italic; font-weight:400;
+  src:url("fonts/EBGaramond-Italic.woff2") format("woff2");
+}
+@font-face {
   font-family:"Bodoni Moda"; font-style:normal; font-weight:400 900;
   src:local("BodoniModa-Regular"), url("fonts/bodoni.ttf") format("truetype");
 }
@@ -394,6 +398,8 @@ body.landing .collection-heading img.seal { display:none }
 .hero-page h1 { font-size:clamp(2.2rem,3.35vw,3.6rem); letter-spacing:-.03em }
 .hero-page h1 span { white-space:nowrap }
 @media(max-width:760px) { .hero-page h1 { font-size:clamp(1.05rem,5vw,2rem); letter-spacing:-.025em; overflow-wrap:anywhere } .hero-page h1 span { white-space:normal; text-wrap:balance } }
+
+.tagline { font-family:"EB Garamond",Georgia,serif !important; font-style:italic; letter-spacing:.05em }
 </style>
   <link rel="stylesheet" href="solar-terms.css">
   <script defer src="solar-terms.js"></script>

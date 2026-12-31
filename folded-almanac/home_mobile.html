@@ -15,6 +15,10 @@
   <style>
 /* Local type. PostScript names also work in file tabs that restrict file font requests. */
 @font-face {
+  font-family:"EB Garamond"; font-style:italic; font-weight:400;
+  src:url("fonts/EBGaramond-Italic.woff2") format("woff2");
+}
+@font-face {
   font-family:"Bodoni Moda"; font-style:normal; font-weight:400 900;
   src:local("BodoniModa-Regular"), url("fonts/bodoni.ttf") format("truetype");
 }
@@ -481,6 +485,14 @@ body.landing .collection-heading img.seal { display:none }
 .hero-page h1 { font-size:clamp(2.2rem,3.35vw,3.6rem); letter-spacing:-.03em }
 .hero-page h1 span { white-space:nowrap }
 @media(max-width:760px) { .hero-page h1 { font-size:clamp(1.05rem,5vw,2rem); letter-spacing:-.025em; overflow-wrap:anywhere } .hero-page h1 span { white-space:normal; text-wrap:balance } }
+
+/* Hero card matches brand lockup: logo + italic tagline only */
+.hero-page img.lockup { display:block; width:clamp(220px,26vw,380px); height:auto; margin:0 auto }
+.hero-page h1.tagline-hero { font:italic 400 clamp(1.25rem,1.9vw,1.85rem)/1.55 "EB Garamond",Georgia,serif; letter-spacing:.06em; color:#3a3128; margin:22px 0 28px; font-variation-settings:normal }
+.hero-page h1.tagline-hero span { display:block; white-space:normal }
+@media(max-width:760px) { .hero-page img.lockup { width:min(72%,280px) } .hero-page h1.tagline-hero { font-size:clamp(1rem,4.6vw,1.3rem); letter-spacing:.04em; margin:16px 0 22px } }
+
+.tagline { font-family:"EB Garamond",Georgia,serif !important; font-style:italic; letter-spacing:.05em }
 </style>
   <link rel="stylesheet" href="solar-terms.css">
   <script defer src="solar-terms.js"></script>
@@ -604,10 +616,8 @@ body.landing .collection-heading img.seal { display:none }
       <div class="spread">
         <a class="hero-photo media" href="pdp.html"><img src="images/lux-sharon-s-bloom.jpg" alt="Sharon’s Bloom with flower agate, green amazonite and garnet on ivory silk" fetchpriority="high"></a>
         <div class="hero-page shine">
-          <img class="seal" src="images/logo-monogram.png" alt="" width="600" height="580">
-          <div class="eyebrow">The Folded Almanac</div>
-          <h1><span>Wear the glow of the soul</span> <span>Embrace the breath of the seasons</span></h1>
-          <p>Natural stone bracelets inspired by the Five Elements and the 24 Solar Terms.</p>
+          <img class="lockup" src="images/logo-lockup.png" alt="Cassia Fold" width="1600" height="644">
+          <h1 class="tagline-hero"><span>Wear the glow of the soul</span> <span>Embrace the breath of the seasons</span></h1>
           <a class="primary" href="shop.html">Shop all bracelets</a>
         </div>
       </div>
