@@ -531,9 +531,18 @@
   const pad = n => String(n).padStart(2, '0');
   ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
     'September', 'October', 'November', 'December'].forEach((name, i) => month.add(new Option(name, i + 1)));
-  for (let y = 2100; y >= 1900; y--) year.add(new Option(y, y));
+  for (let y = new Date().getFullYear(); y >= 1920; y--) year.add(new Option(y, y));
   for (let h = 1; h <= 12; h++) hour.add(new Option(h, h));
   for (let m = 0; m < 60; m++) minute.add(new Option(pad(m), pad(m)));
+
+  function isFutureDate() {
+    if (!month.value || !day.value || !year.value) return false;
+    const today = new Date();
+    const chosen = Number(year.value) * 10000 + Number(month.value) * 100 + Number(day.value);
+    const now = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+    return chosen > now;
+  }
+  const futureMessage = 'That date hasn’t arrived yet. Please choose today or an earlier birthday.';
 
   function updateDays() {
     // Allow February 29 while the year is undecided. UTC day zero ends the prior month.
@@ -541,11 +550,32 @@
     if (Number(day.value) > limit) day.value = '';
     while (day.length > limit + 1) day.remove(day.length - 1);
     while (day.length <= limit) day.add(new Option(day.length, day.length));
+
+    const today = new Date();
+    const currentYear = Number(year.value) === today.getFullYear();
+    for (const option of month.options) {
+      option.disabled = currentYear && Number(option.value) > today.getMonth() + 1;
+    }
+    let future = false;
+    if (month.selectedOptions[0]?.disabled) { month.value = ''; future = true; }
+    const currentMonth = currentYear && Number(month.value) === today.getMonth() + 1;
+    for (const option of day.options) {
+      option.disabled = currentMonth && Number(option.value) > today.getDate();
+    }
+    if (day.selectedOptions[0]?.disabled) { day.value = ''; future = true; }
+    return future;
   }
   updateDays();
-  month.addEventListener('change', updateDays);
-  year.addEventListener('change', updateDays);
-  window.addEventListener('pageshow', updateDays);
+  function changeDate() {
+    const future = updateDays();
+    const message = document.getElementById('quiz-hint');
+    if (future) message.textContent = futureMessage;
+    else if (message.textContent === futureMessage) message.textContent = defaultHint;
+  }
+  month.addEventListener('change', changeDate);
+  day.addEventListener('change', changeDate);
+  year.addEventListener('change', changeDate);
+  window.addEventListener('pageshow', changeDate);
 
   const clock = hour => `${hour % 12 || 12}:00 ${hour % 24 < 12 ? 'AM' : 'PM'}`;
   ['Midnight', 'Pre-dawn', 'Early morning', 'Dawn', 'Morning', 'Late morning',
@@ -750,6 +780,17 @@
     event.preventDefault();
     const date = `${year.value}-${pad(month.value)}-${pad(day.value)}`;
     const city = cities.find(c => c.name === place.value);
+    const y = Number(year.value), m = Number(month.value), d = Number(day.value);
+    if (isFutureDate() || y > new Date().getFullYear()) {
+      clearReading();
+      hint.textContent = futureMessage;
+      return;
+    }
+    if (y < 1920 || !m || !d || m > 12 || d > new Date(Date.UTC(y, m, 0)).getUTCDate()) {
+      clearReading();
+      hint.textContent = 'Please choose a valid birthday between 1920 and today.';
+      return;
+    }
     try {
       showReading(calculate(date, birthMinutes(), city), city);
     } catch (error) {
