@@ -325,8 +325,7 @@
     }
   ];
 
-  // Product identity, prices, element and terms come from the shop's original
-  // cards, including cards detached by a collection filter. Only style tags live here.
+  // Keep the shop's featured order when style scores tie.
   const tags = {
     '01': ['natural warm soft', 'layered contrasting'],
     '02': ['cool luminous pale', 'defined contrasting'],
@@ -346,17 +345,10 @@
     'water-black': ['bold deep', 'defined tonal'],
     'water-blue': ['bold deep cool', 'contrasting layered']
   };
-  const pieces = cards.map(({card, element, terms}) => {
-    const link = card.querySelector('a');
-    const url = link.getAttribute('href');
-    const id = card.dataset.id;
-    const named = pieceById(id);
-    const key = id || new URL(link.href).searchParams.get('series');
-    const [styles, structureTags] = tags[key];
-    const img = link.querySelector('img');
+  const pieces = [...bracelets, ...seriesBracelets].map(piece => {
+    const [styles, structureTags] = tags[piece.id || piece.slug];
     return {
-      id, url, element, terms, price: named?.price, name: named?.name || link.getAttribute('aria-label').split(',')[0],
-      image: img.getAttribute('src'), alt: img.alt, imageClass: img.className,
+      ...piece, terms: piece.terms || [piece.n], imageClass: piece.imageClass || '',
       styles: styles.split(' '), structureTags: structureTags.split(' ')
     };
   });
@@ -424,7 +416,7 @@
       <a href="${p.url}" class="media"><img loading="lazy" class="${p.imageClass}" src="${p.image}" alt="${p.alt}"></a>
       <div class="quiz-piece-info">
         <span class="mono">${elementLabel(p.element)}</span>
-        <h5>${p.name}</h5>
+        <h4>${p.name}</h4>
         ${p.id ? `<p class="quiz-price">$${p.price}</p>` : ''}
         <div class="quiz-piece-actions">
           <a href="${p.url}" class="text-link" aria-label="View Piece, ${p.name}">View Piece</a>
@@ -493,7 +485,7 @@
     results.innerHTML = `
       <header class="reading-header">
         <p class="eyebrow">${when}</p>
-        <h3 id="reading-title" tabindex="-1">Your birthday reading</h3>
+        <h2 id="reading-title" tabindex="-1">Your birthday reading</h2>
         <p class="quiz-hint">${note}</p>
         <a href="#birthday-quiz" class="text-link">Edit birth details</a>
       </header>
@@ -502,12 +494,12 @@
       </dl>
       <div class="reading-spread">
         <section class="reading-master">
-          <h4 class="eyebrow">Your Day Master</h4>
+          <h3 class="eyebrow">Your Day Master</h3>
           <p class="reading-name serif">${master}</p>
           <p>${portrait.copy}</p>
         </section>
         <section class="reading-balance">
-          <h4 class="eyebrow">Five-element balance</h4>
+          <h3 class="eyebrow">Five-element balance</h3>
           <ul>${elements.map((name, i) =>
             `<li><span>${name} ${symbol(name)}</span>
               <span class="quiz-track" aria-hidden="true"><span style="width:${percentages[i]}%"></span></span>
@@ -516,13 +508,13 @@
         </section>
         <section class="reading-callout">
           ${seal(supporting)}
-          <div><h4 class="eyebrow">Your Supporting Element</h4>
+          <div><h3 class="eyebrow">Your Supporting Element</h3>
             <p class="serif">${elementLabel(supporting)}</p></div>
           <p>${explanation}</p>
         </section>
         <section class="reading-callout">
           ${seal(term)}
-          <div><h4 class="eyebrow">Birth Solar Term</h4>
+          <div><h3 class="eyebrow">Birth Solar Term</h3>
             <a href="shop.html?term=${term}" class="serif"><span class="mono">${term}</span> <span lang="zh">${zh}</span> ${termName}</a></div>
           <p>${calendarTerms[chart.term - 1][2]}</p>
         </section>
@@ -537,18 +529,18 @@
         Days change at midnight. An approximate or missing time can affect a reading near a boundary.</p>
       </details>
       <section class="reading-picks">
-        <h3>Pieces for your reading</h3>
+        <h2>Pieces for your reading</h2>
         <div class="quiz-tiers">
-          <section><h4 class="eyebrow">Main picks · ${supporting}</h4>
+          <section><h3 class="eyebrow">Main picks · ${supporting}</h3>
             <div class="quiz-pair">${main.map(product).join('')}</div></section>
-          <section><h4 class="eyebrow">Your birth solar term piece</h4>${product(birth)}</section>
-          <section><h4 class="eyebrow">Style pick · ${master}</h4>${product(style)}
+          <section><h3 class="eyebrow">Your birth solar term piece</h3>${product(birth)}</section>
+          <section><h3 class="eyebrow">Style pick · ${master}</h3>${product(style)}
             <p class="quiz-style-note">${portrait.reason}</p></section>
         </div>
         <p class="quiz-together tagline">${together}</p>
       </section>
       <section class="quiz-share">
-        <h3>Keep your reading</h3>
+        <h2>Keep your reading</h2>
         <p>Open a draft in your email app to review and send, or copy the summary.</p>
         <form id="reading-email">
           <input type="email" aria-label="Email address" placeholder="Email address" autocomplete="email" required>
@@ -620,11 +612,6 @@
   results.addEventListener('click', event => {
     const button = event.target.closest('[data-add-piece]');
     if (!button) return;
-    const id = button.dataset.addPiece;
-    const row = bag.find(item => item.id === id && item.size === 6.5);
-    if (row) row.qty++;
-    else bag.push({id, size: 6.5, qty: 1});
-    saveBag();
-    openPanel('bag');
+    addToBag(button.dataset.addPiece, 6.5);
   });
 })();

@@ -5,239 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F6F2EA">
   <title>Shop all bracelets · Cassia Fold</title>
+  <script>
+    function redirectBirthdayQuiz() {
+      if (location.hash === '#birthday-quiz') location.replace('quiz.html');
+    }
+    redirectBirthdayQuiz();
+    window.addEventListener('hashchange', redirectBirthdayQuiz);
+  </script>
+  <link rel="stylesheet" href="storefront.css">
   <style>
-/* Local type. PostScript names also work in file tabs that restrict file font requests. */
-@font-face {
-  font-family:"EB Garamond"; font-style:italic; font-weight:400;
-  src:url("fonts/EBGaramond-Italic.woff2") format("woff2");
-}
-@font-face {
-  font-family:"Bodoni Moda"; font-style:normal; font-weight:400 900;
-  src:local("BodoniModa-Regular"), url("fonts/bodoni.ttf") format("truetype");
-}
-@font-face {
-  font-family:"Bodoni Moda"; font-style:italic; font-weight:400 900;
-  src:local("BodoniModa-Italic"), url("fonts/bodoni-italic.ttf") format("truetype");
-}
-@font-face {
-  font-family:Manrope; font-weight:200 800;
-  src:local("Manrope-ExtraLight"), url("fonts/manrope.ttf") format("truetype");
-}
-@font-face {
-  font-family:"DM Mono"; font-weight:400;
-  src:local("DMMono-Regular"), url("fonts/dmmono.ttf") format("truetype");
-}
-@font-face {
-  font-family:"Noto Serif CJK SC"; font-weight:400;
-  src:local("NotoSerifCJKsc-Regular"), local("Noto Serif CJK SC"), url("fonts/NotoSerifCJK-Regular.ttc#NotoSerifCJKsc-Regular") format("collection");
-}
-:root {
-  --linen:#F6F2EA; --ink:#1F1D1A; --clay:#7D6236; --sage:#7A8B7B; --sand:#D8CFC2;
-  --paper:#FBF8F3; --vellum:#ECE5DA; --earth:#E9E1D4;
-  --muted:rgb(31 29 26 / .71);
-  --chinese:"Noto Serif CJK SC",serif;
-  --display:"Bodoni Moda",var(--chinese);
-  --sans:Manrope,var(--chinese);
-  --mono:"DM Mono",var(--chinese);
-  --edge:clamp(24px,5vw,94px);
-  --gap:clamp(16px,1.8vw,32px);
-  --section:clamp(80px,8vw,144px);
-}
-* { box-sizing:border-box; border-radius:0 }
-html { scroll-behavior:smooth; scroll-padding-top:32px }
-body,h1,h2,h3,h4,p,figure,ul,blockquote,fieldset,legend { margin:0; padding:0 }
-body { background:var(--linen); color:var(--ink); font:450 1rem/1.65 var(--sans); -webkit-font-smoothing:antialiased; font-synthesis:none }
-h1,h2,h3,h4,.serif { font:400 1em/1.12 var(--display); letter-spacing:-.036em }
-:lang(zh) { font-family:var(--chinese); font-weight:400; font-style:normal }
-a,button { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
-button { display:inline-block; background:transparent; font:inherit; padding:0; border:0; cursor:pointer }
-a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid var(--clay); outline-offset:4px }
-button,summary,a { touch-action:manipulation }
-button:disabled { cursor:default }
-img,svg { display:block; max-width:100% }
-img { width:100%; object-fit:cover }
-img,fieldset { border:0 }
-[hidden],dialog:not([open]) { display:none!important }
-::selection { background:var(--sand); color:var(--ink) }
-.wrap { max-width:1540px; margin-inline:auto; width:calc(100% - var(--edge) * 2) }
-.mono,.eyebrow,.label,.nav,.primary,.secondary,.tag,.text-link,.breadcrumb {
-  text-transform:uppercase; font:600 .75rem/1.5 var(--sans); letter-spacing:.14em
-}
-.mono,.eyebrow,.tag { font:400 .75rem/1.5 var(--mono); letter-spacing:.09em }
-.eyebrow { color:var(--clay); letter-spacing:.15em }
-.label { font-weight:650 }
-.text-link { display:inline-block; padding-block:4px; border-bottom:1px solid; transition:color .18s }
-.text-link:hover,.nav a:not(.wordmark):hover,.nav button:hover,.link:hover,footer a:hover,footer button:hover { color:var(--clay) }
-.primary,.secondary { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:14px 34px; border:1px solid var(--ink); transition:background-color .25s,color .25s }
-.primary,.secondary:hover { background:var(--ink); color:var(--linen) }
-.secondary,.primary:hover { background:transparent; color:var(--ink) }
-.pair { display:flex; flex-wrap:wrap; gap:8px }
-.tag { display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border:1px solid var(--sand); letter-spacing:.065em; font-size:.7rem; white-space:nowrap }
-.tag :lang(zh) { font-size:.79rem }
-.rule-link { text-decoration:underline; text-underline-offset:.3em; text-decoration-thickness:1px }
-.rule-link:hover { color:var(--clay) }
-.media { display:block; overflow:hidden; position:relative; background:var(--vellum) }
-.media img { height:100%; transition:transform .65s ease }
-@media (hover:hover) { a:hover>.media img,a.media:hover img { transform:scale(1.035) } }
-.kicker { display:flex; gap:16px; align-items:center; justify-content:center; color:var(--clay); font:400 .8125rem/1.5 var(--mono); letter-spacing:.14em; text-transform:uppercase }
-.kicker::before,.kicker::after { content:""; height:1px; width:28px; background:currentColor; opacity:.63 }
-.section-title { text-align:center; padding-bottom:40px }
-.section-title :is(h2,h1) { text-wrap:balance; font-size:clamp(2.65rem,4vw,4.35rem); margin-top:10px }
-.section-title p { margin:16px auto 0; max-width:630px; color:var(--muted); text-wrap:balance }
-.section { margin-top:var(--section) }
-.seal { color:var(--clay); flex:none }
-.subtle { color:var(--muted) }
-.shine { position:relative }
-.shine:after { content:""; pointer-events:none; position:absolute; inset:0 auto 0 0; width:7%; background:linear-gradient(90deg,rgb(31 29 26 / .095),rgb(31 29 26 / .022) 28%,transparent) }
-
-/* Masthead and colophon */
-.ship { text-align:center; font-size:.75rem; letter-spacing:.065em; line-height:1.4; padding:9px 14px; border-bottom:1px solid var(--sand) }
-.masthead { position:relative; z-index:10; border-bottom:1px solid var(--sand); background:var(--linen) }
-.nav { --nav-gap:clamp(24px,2.65vw,48px); display:flex; position:relative; align-items:center; height:86px; letter-spacing:.13em; white-space:nowrap }
-.nav-main,.nav-utilities { display:flex; align-items:center; height:100%; gap:var(--nav-gap) }
-.nav-main { margin-left:clamp(36px,4.2vw,76px) }
-.nav-utilities { margin-left:auto }
-.nav button { font:inherit; letter-spacing:inherit; text-transform:inherit }
-.nav [aria-current=page] { color:var(--clay); text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px }
-.nav-dropdown { position:relative; height:100%; display:flex; align-items:center }
-.nav-trigger { display:flex; align-items:center; gap:10px; height:100%; position:relative }
-.nav-trigger::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1px 1px 0; transform:translateY(-2px) rotate(45deg) }
-.nav-trigger[aria-expanded=true] { color:var(--clay) }
-.nav-trigger[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg) }
-.nav-trigger[aria-expanded=true]::before { content:""; position:absolute; inset:auto 0 0; height:2px; background:currentColor }
-.nav-panel {
-  position:absolute; z-index:1; top:100%; left:-25px; padding:15px 24px; width:max-content; min-width:14rem;
-  max-height:calc(100dvh - 134px); overflow:auto; overscroll-behavior:contain;
-  background:var(--linen); border:1px solid var(--sand); box-shadow:0 12px 24px rgb(31 29 26 / .09);
-  font:500 .9375rem/1.45 var(--sans); text-transform:none; letter-spacing:normal; white-space:normal
-}
-.nav-panel a,.nav-panel button,.menu-links a,.menu-links button { display:block; width:100%; padding:10px 0; text-align:left }
-.nav-panel .mono,.menu-links .mono { color:var(--clay); margin-right:7px; letter-spacing:.04em }
-.nav-shop .nav-panel a:first-child { border-bottom:1px solid var(--sand); padding-bottom:14px; margin-bottom:4px }
-.nav-intention { position:static }
-.nav-intention .nav-panel {
-  left:50%; transform:translateX(-50%); width:min(100%,75rem); padding:20px clamp(20px,2vw,34px) 28px;
-  display:grid; grid-template-columns:9.5rem minmax(0,1fr); gap:18px clamp(20px,2.2vw,36px)
-}
-.nav-elements a { display:flex; align-items:center; justify-content:space-between }
-.nav-elements :lang(zh) { font-size:1.125rem; color:var(--clay) }
-.nav-panel .nav-elements { padding-right:26px; border-right:1px solid var(--sand) }
-.nav-panel .eyebrow { width:fit-content; padding:0; margin-bottom:15px }
-.heading-link:is(:hover,:focus-visible) { color:var(--clay); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
-.nav-calendar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px }
-.nav-season .serif { font-size:1.35rem; padding:0 0 9px; margin-bottom:6px; border-bottom:1px solid var(--sand) }
-:where(.nav-season) a:not(.serif) { display:grid; align-items:baseline; grid-template-columns:1.25rem 2.125rem 1fr; gap:5px; padding:8px 0; font-size:.875rem }
-.nav-season .mono { margin-right:0 }
-.nav-season :lang(zh) { font-size:.9375rem }
-@media(max-width:1200px) {
-  .nav-intention .nav-panel { grid-template-columns:8.5rem minmax(0,1fr) }
-  .nav-panel .nav-elements { padding-right:17px }
-  .nav-calendar { gap:15px }
-}
-@media(max-width:1080px) {
-  .nav-calendar { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px }
-  .nav-intention .nav-panel { max-width:52rem }
-}
-@media(max-width:980px) {
-  .nav { --nav-gap:18px; font-size:.7rem; letter-spacing:.09em }
-  .nav-main { margin-left:24px }
-  .nav .wordmark { font-size:clamp(1.3rem,2.8vw,1.72rem) }
-  .nav-trigger { gap:7px }
-}
-.wordmark { display:inline-block; font:450 clamp(1.8rem,2.7vw,2.75rem)/1.1 var(--display); letter-spacing:.112em; text-indent:.112em; white-space:nowrap }
-.bag-link { display:inline-flex; gap:9px; align-items:center }
-.bag-link svg { width:17px; height:19px; margin-bottom:3px }
-.menu-button { display:none }
-footer { margin-top:var(--section); border-top:1px solid var(--sand) }
-.colophon { display:flex; justify-content:space-between; gap:36px; align-items:center; padding:54px 0 46px }
-.colophon .wordmark { font-size:1.85rem; text-indent:0 }
-.colophon p { font:italic 400 1.22rem/1.45 var(--display); margin-top:11px }
-.colophon-links { display:flex; flex-wrap:wrap; gap:20px 36px; align-items:center }
-.colophon-links button { text-transform:inherit; letter-spacing:inherit }
-.imprint { border-top:1px solid var(--sand); display:flex; align-items:center; justify-content:space-between; padding:22px 0 30px; color:var(--muted); font-size:.7rem }
-
-/* Local shopping and reading panels */
-dialog { border:0; padding:0; width:min(535px,94vw); max-height:92dvh; background:var(--paper); color:var(--ink); overscroll-behavior:contain }
-dialog::backdrop { background:rgb(31 29 26 / .36) }
-body:has(dialog[open]) { overflow:hidden }
-.panel { position:relative; padding:52px 42px 42px }
-.panel .close { position:absolute; top:12px; right:12px; display:grid; place-items:center; width:40px; height:40px }
-.panel h2 { font-size:2.6rem; margin:14px 0 26px }
-.panel p+p { margin-top:16px }
-.panel .primary,.panel .secondary { width:100%; margin-top:25px }
-.panel .pair { margin-bottom:17px }
-.panel .seal { width:88px; margin-bottom:24px }
-/* Keep the dialog title and close button in reach while browsing all 24 terms. */
-#menu .panel { display:flex; flex-direction:column; max-height:92dvh }
-.menu-list { display:grid; grid-auto-rows:max-content; margin:14px -6px -6px; padding:6px; overflow-y:auto; overscroll-behavior:contain }
-.menu-list details { border:0 }
-.menu-list > a,.menu-list > details > summary { font:400 1.6rem/1.35 var(--display); padding:13px 0 }
-.menu-list > a,.menu-list > details { border-bottom:1px solid var(--sand) }
-.menu-links { padding:0 0 12px 14px }
-.menu-links :is(a,button,summary) { padding-block:11px }
-.menu-links .nav-season { margin-top:14px }
-.menu-links .nav-season .serif { font-size:1.2rem; color:var(--clay) }
-.menu-links .nav-elements { padding-left:12px }
-.menu-links .nav-elements a { padding-block:8px }
-.menu-links summary { color:var(--clay); padding:0 }
-.menu-links summary a { width:auto }
-.menu-list :is(a,button,summary):hover { color:var(--clay) }
-details { border-bottom:1px solid var(--sand) }
-details:first-of-type:not(.menu-list details) { border-top:1px solid var(--sand) }
-summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:17px 0; font-weight:550; font-size:.95rem }
-summary::-webkit-details-marker { display:none }
-summary::after { content:""; display:block; width:14px; height:14px; flex:none; background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat }
-details[open] > summary::after { background-size:100% 1px,0 0 }
-details p { padding:0 18px 20px 0; font-size:.94rem; color:var(--muted) }
-.bag-item { display:grid; grid-template-columns:96px 1fr auto; gap:16px; padding-block:22px; border-top:1px solid var(--sand) }
-.bag-item img { align-self:start; aspect-ratio:1; object-position:55% 50% }
-.bag-item h3 { font-size:1.32rem }
-.bag-item .mono { display:block; margin:8px 0 }
-.qty { display:flex; align-items:center; gap:14px; font-size:.87rem }
-.qty button { font-size:1.15rem; width:28px; height:32px; border:1px solid var(--sand) }
-.total { border-top:1px solid var(--ink); display:flex; justify-content:space-between; padding:18px 0; font-weight:650 }
-.panel small { font-size:.8rem; display:block; margin-top:12px; color:var(--muted) }
-@media(max-width:920px) {
-  .nav { height:72px }
-  .nav,.label { font-size:.7rem }
-  .colophon { align-items:flex-start; flex-direction:column }
-}
-@media(max-width:760px) {
-  :root { --edge:5.1vw; --gap:16px; --section:70px }
-  .ship { font-size:.69rem; padding:7px 10px }
-  .nav { display:grid; grid-template-columns:1fr auto 1fr; height:65px; letter-spacing:.08em; font-size:.68rem }
-  .nav-main,.nav-utilities>a,.bag-link svg { display:none }
-  .menu-button { display:grid; width:44px; height:44px; place-content:center; gap:6px; margin-left:-10px }
-  .menu-button::before,.menu-button::after { content:""; width:23px; height:1px; background:var(--ink) }
-  .nav .wordmark,.wordmark { font-size:clamp(1.16rem,5.9vw,1.8rem); letter-spacing:.085em }
-  .primary,.secondary { min-height:48px; font-size:.71rem; padding:13px 24px }
-  .section-title { padding-bottom:26px }
-  .section-title :is(h2,h1) { font-size:clamp(2rem,8.8vw,2.65rem); line-height:1.18 }
-  .section-title p { font-size:.92rem; margin-top:12px }
-  .kicker { font-size:.75rem; gap:12px }
-  .kicker::before,.kicker::after { width:22px }
-  .colophon { gap:32px; padding:38px 0 }
-  .colophon-links { display:grid; grid-template-columns:1fr 1fr; width:100%; justify-items:start }
-  .colophon .wordmark { font-size:1.46rem }
-  .colophon p { font-size:1.08rem }
-  .imprint { font-size:.63rem; letter-spacing:.045em; padding:18px 0 }
-  .panel { padding:46px 24px 28px }
-  .panel h2 { font-size:2rem }
-  .bag-item { grid-template-columns:70px 1fr auto; gap:10px }
-}
-@media(prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto }
-  *,*::before,*::after { transition:none!important; animation:none!important }
-}
-/* Keep the fine strokes of the variable serif visible at screen resolution. */
-body { font-optical-sizing:none }
-h1,h2 { font-variation-settings:"opsz" 14 }
-h3,.wordmark { font-variation-settings:"opsz" 11 }
-.serif,.colophon p { font-variation-settings:"opsz" 9 }
-
-/* Center the bracelets in the square plates and calendar thumbnails. */
-.media .bloom,.media .ophir { object-position:56% 50% }
-
 /* Bracelet grid */
 .catalog { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(36px,4vw,66px) var(--gap) }
 .product { position:relative }
@@ -424,71 +200,11 @@ body.landing:has(.night) {
   .landing #result-count { max-width:none }
   .filtered .product-title h2 { font-size:1.6rem }
 }
-  
-/* New brand: gold CF monogram and CASSIA FOLD lockup */
-.wordmark { display:inline-flex; align-items:center; text-indent:0; letter-spacing:0 }
-.wordmark img { display:block; width:auto; height:58px }
-.nav .wordmark img { height:60px }
-.colophon .wordmark img { height:132px }
-#menu-title.wordmark img { height:52px }
-img.seal { display:block; height:auto; object-fit:contain }
-.hero-page img.seal { width:clamp(84px,7.2vw,118px) }
-.guide-intro img.seal, .almanac-heading img.seal { width:clamp(62px,5.2vw,86px) }
-.note-text img.seal { width:76px }
-.panel img.seal { width:84px; margin-bottom:22px }
+
 .collection-heading img.seal { width:clamp(60px,5vw,84px); margin:0 auto 14px }
 .shop-term-seal { display:none }
 body.landing .shop-term-seal { display:block }
 body.landing .collection-heading img.seal { display:none }
-.colophon p.tagline { font:italic 400 1.18rem/1.5 var(--display); margin-top:16px; letter-spacing:0 }
-.colophon-links { row-gap:14px }
-.founder-note { text-align:center; padding-top:var(--section); }
-.founder-note .inner { max-width:640px; margin:0 auto; display:flex; flex-direction:column; align-items:center }
-.founder-note img { width:72px; height:auto; margin-bottom:18px }
-.founder-note blockquote { font:italic 400 clamp(1.45rem,2.4vw,2rem)/1.4 var(--display); letter-spacing:-.015em; margin:14px 0 10px; text-wrap:balance }
-.founder-note p { color:var(--muted); max-width:52ch; line-height:1.75; text-wrap:balance }
-.founder-note .text-link { margin-top:22px }
-@media(max-width:980px) { .nav .wordmark img { height:52px } }
-@media(max-width:760px) {
-  .nav .wordmark img, .wordmark img { height:42px }
-  .colophon .wordmark img { height:112px }
-  .colophon p.tagline { font-size:1.06rem }
-  .hero-page img.seal { width:64px }
-}
-@media(max-width:380px) { .nav .wordmark img, .wordmark img { height:36px } }
-@media(max-width:345px) { .nav .wordmark img { height:30px } }
-
-/* The two-line tagline stays on two lines */
-.hero-page h1 { font-size:clamp(2.2rem,3.35vw,3.6rem); letter-spacing:-.03em }
-.hero-page h1 span { white-space:nowrap }
-@media(max-width:760px) { .hero-page h1 { font-size:clamp(1.05rem,5vw,2rem); letter-spacing:-.025em; overflow-wrap:anywhere } .hero-page h1 span { white-space:normal; text-wrap:balance } }
-
-.tagline { font-family:"EB Garamond",Georgia,serif !important; font-style:italic; letter-spacing:.05em }
-
-/* The invitation and initial form keep their dimensions before the quiz loads. */
-.collection-links { display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:4px 28px; margin-top:14px }
-.collection-links .show-all { margin-top:0 }
-.birthday-link { display:inline-flex; align-items:center; gap:9px; padding:3px 0; color:var(--clay);
-  font:italic 400 1.3rem/1.35 "EB Garamond",serif; border-bottom:1px solid color-mix(in srgb,currentColor 45%,transparent) }
-.birthday-link:hover { border-color:currentColor }
-.birthday-link svg { width:21px; height:21px }
-.quiz-section { grid-column:1/-1; min-width:0; margin-top:var(--section); text-align:center }
-@media(min-width:761px) { .landing .quiz-section { margin-block:0 var(--section) } }
-.quiz-intro { background:var(--paper); border-block:1px solid var(--sand); padding:clamp(32px,4vw,70px) clamp(16px,4vw,66px) }
-.quiz-marks { width:min(238px,80%); margin:0 auto 16px; color:var(--clay) }
-#quiz-heading { font-size:clamp(2rem,4vw,4rem); text-wrap:balance }
-.quiz-intro .tagline { margin:12px auto 0; max-width:36em; font-size:clamp(1.16rem,1.65vw,1.55rem); line-height:1.35; letter-spacing:.015em; text-wrap:balance }
-.quiz-intro .primary { letter-spacing:.1em }
-.quiz-fields { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; max-width:32rem; margin:32px auto 26px; text-align:left }
-.quiz-fields label { display:block; min-width:0 }
-.quiz-fields small { color:var(--muted); font-size:.8rem; margin-left:5px }
-.quiz-fields :is(input,select) { width:100%; min-width:0; display:block; height:50px; margin-top:7px;
-  border:1px solid var(--sand); padding:0 12px; font:inherit; font-size:1rem; color:inherit; background:transparent }
-@media(min-width:1100px) {
-  .quiz-fields { max-width:70rem; grid-template-columns: .8fr 1fr 1.18fr }
-  .quiz-fields .quiz-time { grid-area:2/2 }
-}
-.quiz-hint { margin-top:14px; color:var(--muted); font-size:.875rem; text-wrap:balance }
 </style>
   <link rel="stylesheet" href="nav-quiz.css">
   <link rel="stylesheet" href="solar-terms.css">
@@ -970,7 +686,7 @@ body.landing .collection-heading img.seal { display:none }
         <div class="nav-dropdown nav-intention">
           <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="intention-links">By Intention</button>
           <div class="nav-panel" id="intention-links" hidden>
-            <a class="nav-quiz" href="shop.html#birthday-quiz">
+            <a class="nav-quiz" href="quiz.html">
               <svg class="nav-quiz-marks" aria-hidden="true" viewBox="0 0 620 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                 <use href="#mark-Wood"/><use href="#mark-Fire" x="125"/><use href="#mark-Earth" x="250"/>
                 <use href="#mark-Metal" x="375"/><use href="#mark-Water" x="500"/>
@@ -1060,13 +776,7 @@ body.landing .collection-heading img.seal { display:none }
       </svg>
       <h1 id="match-name">All Bracelets</h1>
       <p id="match-note" hidden></p>
-      <div class="collection-links">
-        <a href="shop.html" class="show-all text-link" hidden>See all bracelets</a>
-        <a class="birthday-link" href="#birthday-quiz">
-          <svg aria-hidden="true" viewBox="-37 -37 74 74" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#sun"/></svg>
-          Find Your Element by Birthday →
-        </a>
-      </div>
+      <a href="shop.html" class="show-all text-link" hidden>See all bracelets</a>
     </header>
     <div class="collection-bar wrap">
       <p id="result-count" role="status">Showing all 17 bracelets</p>
@@ -1247,45 +957,6 @@ body.landing .collection-heading img.seal { display:none }
         <a class="tag" href="shop.html?element=Water">Water · <span lang="zh">水</span></a>
       </article>
     </div>
-    <section id="birthday-quiz" class="quiz-section wrap" aria-labelledby="quiz-heading">
-      <div class="quiz-intro">
-        <svg class="quiz-sprig" width="0" height="0" aria-hidden="true" viewBox="0 0 400 300"><use href="#buds"/></svg>
-        <svg class="quiz-sprig right" width="0" height="0" aria-hidden="true" viewBox="0 0 400 300"><use href="#blooming"/></svg>
-        <svg class="quiz-marks" aria-hidden="true" viewBox="0 0 620 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <use href="#mark-Wood"/><use href="#mark-Fire" x="125"/><use href="#mark-Earth" x="250"/>
-          <use href="#mark-Metal" x="375"/><use href="#mark-Water" x="500"/>
-        </svg>
-        <h2 id="quiz-heading">Your Five Elements</h2>
-        <p class="tagline">Discover your balance according to traditional five-element symbolism</p>
-        <form id="birthday-form" autocomplete="off">
-          <div class="quiz-fields">
-            <label><span class="mono">Birth date</span>
-              <input id="birth-date" type="date" min="1900-01-01" max="2100-12-31" required>
-            </label>
-            <label><span class="mono">Birth time</span> <small>Optional</small>
-              <select id="birth-mode">
-                <option value="unknown">I don't know (3-pillar reading)</option>
-                <option value="exact">Exact time</option>
-                <option value="approx">Approximate time of day</option>
-              </select>
-            </label>
-            <label class="quiz-time" hidden><span class="mono">Exact time</span>
-              <input id="birth-time" type="time" disabled>
-            </label>
-            <label class="quiz-time" hidden><span class="mono">Time of day</span>
-              <select id="birth-block" disabled><option value="">Select a time range</option></select>
-            </label>
-            <label><span class="mono">Birthplace</span> <small>Optional</small>
-              <select id="birth-city"><option value="">Skip / Not listed (use local clock time)</option></select>
-            </label>
-          </div>
-          <button type="submit" class="primary" disabled>Reveal my reading</button>
-          <p id="quiz-hint" class="quiz-hint" role="status">Your birth details stay on this device.</p>
-          <noscript>Please enable JavaScript to calculate your reading.</noscript>
-        </form>
-      </div>
-      <div id="quiz-results" hidden></div>
-    </section>
   </main>
   <footer>
     <div class="wrap colophon">
@@ -1307,7 +978,7 @@ body.landing .collection-heading img.seal { display:none }
         <details>
           <summary>By Intention</summary>
           <div class="menu-links">
-            <a class="nav-quiz" href="shop.html#birthday-quiz" data-close>
+            <a class="nav-quiz" href="quiz.html" data-close>
               <svg class="nav-quiz-marks" aria-hidden="true" viewBox="0 0 620 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                 <use href="#mark-Wood"/><use href="#mark-Fire" x="125"/><use href="#mark-Earth" x="250"/>
                 <use href="#mark-Metal" x="375"/><use href="#mark-Water" x="500"/>
@@ -1424,297 +1095,10 @@ body.landing .collection-heading img.seal { display:none }
       <a class="secondary" data-close href="shop.html">Continue shopping</a>
     </div>
   </dialog>
+  <script src="catalog.js"></script>
+  <script src="storefront.js"></script>
   <script>
 'use strict';
-const bracelets = [
-  {
-    "id": "01",
-    "name": "Sharon’s Bloom",
-    "price": 52,
-    "element": "Wood",
-    "n": "06",
-    "image": "images/lux-sharon-s-bloom.jpg",
-    "url": "pdp.html"
-  },
-  {
-    "id": "02",
-    "name": "Lydia’s Thread",
-    "price": 56,
-    "element": "Metal",
-    "n": "15",
-    "image": "images/lux-lydia-s-thread.jpg",
-    "url": "pdp.html?piece=02"
-  },
-  {
-    "id": "03",
-    "name": "Ophir Light",
-    "price": 62,
-    "element": "Earth",
-    "n": "12",
-    "image": "images/lux-ophir-light.jpg",
-    "url": "pdp.html?piece=03"
-  }
-];
-
-// The mockup keeps a small bag on this device. No checkout or remote services.
-const $ = (selector, root = document) => root.querySelector(selector);
-const pieceById = id => bracelets.find(item => item.id === id);
-const storageKey = 'cassia-fold.bag.v2';
-let bag = [];
-function readBag() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    if (Array.isArray(raw)) {
-      // Normalize earlier size codes before matching a new selection to a saved item.
-      const legacySizes = {15:6, 16:6.5, 17:7, 18:7.5};
-      bag = raw.filter(row => row && pieceById(row.id) && Number.isInteger(row.qty) && row.qty > 0)
-        .map(({id,size,qty}) => ({id, size:legacySizes[size] ?? size, qty}))
-        .filter(row => [6, 6.5, 7, 7.5].includes(row.size));
-    }
-  } catch { /* A private file tab can still keep a bag in memory. */ }
-  updateCount();
-}
-function updateCount() {
-  $('#bag-count').textContent = bag.reduce((acc, row) => acc + row.qty, 0);
-}
-function saveBag() {
-  try { localStorage.setItem(storageKey, JSON.stringify(bag)); } catch {}
-  updateCount();
-}
-function displayBag() {
-  const total = bag.reduce((acc,row) => acc + pieceById(row.id).price * row.qty, 0);
-  $('#bag-contents').innerHTML = !bag.length ? '<p>Your bag is empty.</p>' :
-    bag.map(({id,size,qty},i) => {
-      const item = pieceById(id);
-      return `<div class="bag-item">
-        <img src="${item.image}" alt="">
-        <div><h3><a href="${item.url}">${item.name}</a></h3>
-        <span class="mono">${size}"</span>
-        <div class="qty">
-          <button data-row="${i}" data-delta="-1" aria-label="Remove one ${item.name}">−</button>
-          ${qty}
-          <button data-row="${i}" data-delta="1" aria-label="Add one ${item.name}">+</button>
-        </div></div><span>$${item.price * qty}</span></div>`;
-    }).join('') + `<div class="total"><span>Subtotal</span><span>$${total}</span></div>
-      <p>${total >= 75 ? 'Your order qualifies for free US shipping.' : 'Free US shipping on orders $75+'}</p>`;
-}
-// Native buttons handle Enter and Space. A click keeps a hovered dropdown open.
-const masthead = $('.masthead');
-let activeDropdown = null;
-let pinned = false;
-let leaveTimer;
-
-function closeDropdown(restoreFocus = false) {
-  clearTimeout(leaveTimer);
-  if (!activeDropdown) return;
-  const trigger = $('.nav-trigger', activeDropdown);
-  trigger.setAttribute('aria-expanded', 'false');
-  $('.nav-panel', activeDropdown).hidden = true;
-  activeDropdown = null;
-  pinned = false;
-  if (restoreFocus) trigger.focus();
-}
-function openDropdown(group, pin = false) {
-  clearTimeout(leaveTimer);
-  if (activeDropdown !== group) {
-    closeDropdown();
-    activeDropdown = group;
-    $('.nav-trigger', group).setAttribute('aria-expanded', 'true');
-    $('.nav-panel', group).hidden = false;
-  }
-  pinned = pin || pinned;
-}
-for (const group of masthead.querySelectorAll('.nav-dropdown')) {
-  const trigger = $('.nav-trigger', group);
-  group.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') openDropdown(group);
-  });
-  group.addEventListener('pointerleave', () => {
-    if (!pinned && activeDropdown === group) {
-      leaveTimer = setTimeout(() => closeDropdown(), 160);
-    }
-  });
-  trigger.addEventListener('click', () => {
-    if (activeDropdown === group && pinned) closeDropdown();
-    else openDropdown(group, true);
-  });
-  trigger.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-    event.preventDefault();
-    openDropdown(group, true);
-    const links = group.querySelectorAll('.nav-panel a, .nav-panel button');
-    links[event.key === 'ArrowDown' ? 0 : links.length - 1].focus();
-  });
-  $('.nav-panel', group).addEventListener('click', event => {
-    if (event.target.closest('a, button')) closeDropdown(!!event.target.closest('[data-panel]'));
-  });
-}
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && activeDropdown) {
-    event.preventDefault();
-    closeDropdown(activeDropdown.contains(document.activeElement));
-  }
-});
-document.addEventListener('focusin', event => {
-  if (!activeDropdown) return;
-  if (!activeDropdown.contains(event.target)) closeDropdown();
-  else if (event.target.closest('.nav-panel')) {
-    clearTimeout(leaveTimer);
-    pinned = true;
-  }
-});
-document.addEventListener('click', event => {
-  if (activeDropdown && !activeDropdown.contains(event.target)) closeDropdown();
-});
-window.addEventListener('resize', () => {
-  if (activeDropdown && !activeDropdown.offsetWidth) closeDropdown();
-});
-
-function openPanel(name) {
-  $('dialog[open]')?.close();
-  if (name === 'bag') displayBag();
-  document.getElementById(name).showModal();
-}
-document.addEventListener('click', event => {
-  const control = event.target.closest('[data-panel],[data-close],[data-row]');
-  if (control?.hasAttribute('data-panel')) openPanel(control.dataset.panel);
-  if (control?.hasAttribute('data-close')) control.closest('dialog').close();
-  if (control?.hasAttribute('data-row')) {
-    const {row,delta} = control.dataset;
-    bag[row].qty += Number(delta);
-    bag = bag.filter(item => item.qty > 0);
-    saveBag();
-    displayBag();
-    ($(`[data-row="${row}"][data-delta="${delta}"]`) || $('#bag .close')).focus();
-  }
-  if (event.target.nodeName === 'DIALOG') event.target.close();
-});
-readBag();
-window.addEventListener('pageshow',readBag);
-window.addEventListener('storage',readBag);
-
-const calendarTerms = [
-  [
-    "立春",
-    "Beginning of Spring",
-    "The first buds are still tightly folded. We look for the pale green just inside the scales."
-  ],
-  [
-    "雨水",
-    "Rain Water",
-    "Raindrops gather on bare branches. In the studio, we set translucent stones against ivory silk."
-  ],
-  [
-    "惊蛰",
-    "Awakening of Insects",
-    "The first thunder of spring carries across the fields. Small flecks of color appear in the grass."
-  ],
-  [
-    "春分",
-    "Spring Equinox",
-    "Day and night draw level. A thin band of green divides the two halves of a cloudy bead."
-  ],
-  [
-    "清明",
-    "Pure Brightness",
-    "The air clears after rain. New leaves show their veins when the sun comes through."
-  ],
-  [
-    "谷雨",
-    "Grain Rain",
-    "In the last weeks of spring, a small garnet among green amazonite beads hints at the warmth to come."
-  ],
-  [
-    "立夏",
-    "Beginning of Summer",
-    "Summer opens with a flash of garnet red, the small accent that first appeared at Grain Rain."
-  ],
-  [
-    "小满",
-    "Grain Buds",
-    "Grain begins to fill its husk. The pale green of the field is taking on a yellow cast."
-  ],
-  [
-    "芒种",
-    "Grain in Ear",
-    "The bristles on each ear of grain turn copper in the low evening sun."
-  ],
-  [
-    "夏至",
-    "Summer Solstice",
-    "At the longest day, we hold garnet to the light to see how far the red goes."
-  ],
-  [
-    "小暑",
-    "Minor Heat",
-    "Heat settles into the garden walls. Their red deepens just before dusk."
-  ],
-  [
-    "大暑",
-    "Major Heat",
-    "Late Summer begins at Major Heat. Threads of rutile catch the light like ripe grain moving in the wind."
-  ],
-  [
-    "立秋",
-    "Beginning of Autumn",
-    "The first evening breeze moves through the fields. Late summer gold still lingers at the edges."
-  ],
-  [
-    "处暑",
-    "End of Heat",
-    "As the heat recedes, the last warm golds give way to the clear light of autumn."
-  ],
-  [
-    "白露",
-    "White Dew",
-    "At first light, a line of dew traces the edges of leaves. A thread of clear quartz catches the same light."
-  ],
-  [
-    "秋分",
-    "Autumn Equinox",
-    "On the second equinox, the first fallen leaves lie flat against the earth."
-  ],
-  [
-    "寒露",
-    "Cold Dew",
-    "The air cools overnight. Morning dew turns a spider’s web into a fine silver net."
-  ],
-  [
-    "霜降",
-    "Frost’s Descent",
-    "A thin rim of frost picks out every serration on a leaf. The garden takes on the look of an engraving."
-  ],
-  [
-    "立冬",
-    "Beginning of Winter",
-    "At the opening of winter, we study the dark reflections of trees in still water."
-  ],
-  [
-    "小雪",
-    "Minor Snow",
-    "A light snowfall softens the lines between stones along the path."
-  ],
-  [
-    "大雪",
-    "Major Snow",
-    "Under deeper snow, the only dark lines left in the garden are the branches."
-  ],
-  [
-    "冬至",
-    "Winter Solstice",
-    "On the shortest day, the sun lies low enough to carry a narrow beam across the worktable."
-  ],
-  [
-    "小寒",
-    "Minor Cold",
-    "Clear ice gathers along the edge of a pond, trapping small pockets of air."
-  ],
-  [
-    "大寒",
-    "Major Cold",
-    "The last term of the year closes with a bare branch. At its tip, the next bud is already taking shape."
-  ]
-];
 const elementNotes = {
   Wood: 'Spring runs from Beginning of Spring to Grain Rain. In Sharon’s Bloom, the green of amazonite carries the season’s color.',
   Fire: 'From Beginning of Summer to Major Heat, the red of Fire deepens like garnet in the evening sun.',
@@ -1722,7 +1106,6 @@ const elementNotes = {
   Metal: 'Autumn runs from Beginning of Autumn to Frost’s Descent. At White Dew, clear quartz picks up the season’s sharp light.',
   Water: 'From Beginning of Winter to Major Cold, the dark surface of still water reflects the changing light.'
 };
-const elementCharacters = {Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'};
 const seasons = {
   Spring: {terms:['01','02','03','04','05','06'], note:'The first green leaves unfurl after a night of rain.'},
   Summer: {terms:['07','08','09','10','11','12'], note:'Sunlight lingers on the water long into the evening.'},
@@ -1879,62 +1262,6 @@ const params = new URLSearchParams(location.search);
 const axis = params.has('term') ? 'term' : params.has('element') ? 'element' :
   Object.hasOwn(seasons, params.get('season')) ? 'season' : 'all';
 showCollection(axis, params.get(axis));
-
-// Only the shop loads the quiz. Scrolling near it should preload without jumping.
-(() => {
-  const section = $('#birthday-quiz');
-  const quizHash = '#' + section.id;
-  let observer, script, style;
-  function loadQuiz() {
-    if (script) return;
-    observer?.disconnect();
-    style = document.createElement('link');
-    style.rel = 'stylesheet';
-    style.href = 'birthday-quiz.css?v=2';
-    script = document.createElement('script');
-    script.src = 'birthday-quiz.js?v=2';
-    script.onerror = () => {
-      script.remove();
-      style.remove();
-      script = null;
-      $('#quiz-hint').textContent = 'The reading couldn’t load. Tap the form to try again.';
-    };
-    document.head.append(style, script);
-  }
-  function alignQuiz() {
-    if (location.hash === quizHash) section.scrollIntoView({ behavior: 'instant' });
-  }
-  function openQuiz() {
-    if (location.hash !== quizHash) return;
-    loadQuiz();
-    requestAnimationFrame(alignQuiz);
-  }
-  window.addEventListener('hashchange', openQuiz);
-  // Correct the initial fragment position once the catalog and fonts have settled.
-  window.addEventListener('load', async () => {
-    if (location.hash !== quizHash) return;
-    await document.fonts.ready;
-    requestAnimationFrame(alignQuiz);
-  }, { once: true });
-  document.addEventListener('click', event => {
-    if (section.contains(event.target)) loadQuiz();
-    const link = event.target.closest('a[href="shop.html#birthday-quiz"], a[href="#birthday-quiz"]');
-    if (!link || event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    // Keep the current filter. Re-selecting the same fragment fires no hashchange.
-    if (location.hash === quizHash) openQuiz();
-    else location.hash = quizHash;
-  });
-  section.addEventListener('focusin', loadQuiz);
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) loadQuiz();
-    }, { rootMargin: '250px' });
-    observer.observe(section);
-  }
-  openQuiz();
-})();
   </script>
 </body>
 </html>

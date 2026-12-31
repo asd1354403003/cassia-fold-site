@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F2EA">
+  <title>Find Your Element | Cassia Fold</title>
+  <link rel="stylesheet" href="storefront.css">
+  <link rel="stylesheet" href="birthday-quiz.css">
+  <link rel="stylesheet" href="nav-quiz.css">
+  <link rel="stylesheet" href="solar-terms.css">
+  <script defer src="solar-terms.js"></script>
+  <meta name="description" content="Discover your Five Elements balance, Day Master and birth solar term with a birthday reading, then explore bracelets selected for you.">
+  <link rel="canonical" href="https://asd1354403003.github.io/cassia-fold-site/folded-almanac/quiz.html">
+  <meta property="og:site_name" content="Cassia Fold">
+  <meta property="og:title" content="Find Your Element | Cassia Fold">
+  <meta property="og:description" content="Enter your birthday to discover your Five Elements balance, birth solar term and bracelet recommendations.">
+  <meta property="og:url" content="https://asd1354403003.github.io/cassia-fold-site/folded-almanac/quiz.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://asd1354403003.github.io/cassia-fold-site/folded-almanac/images/logo-lockup.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs><g id="leaf"><path stroke-width="1.25" d="M0 0C10-19 34-13 55-7C39-5 21 16 0 0Z"/>
+      <path d="M0 0Q24-5 52-7M2 0Q21-13 45-8M1 0Q23 7 48-6" />
+      <path stroke-width=".7" d="M7-1Q13-8 19-10M13-2Q19-9 25-11M20-3Q23-7 31-10M28-4L37-9M34-5L42-9M7-1L18 5M13-2L25 4M20-3L32 2M28-4L38 0M34-5L43-3M10-6L13-10M23 1L27 4"/></g><g id="blossom"><path stroke-width=".95" d="M0 0C-10-1-7-8-3-6Q-2-12 2-8Q8-8 5-2Q10 4 3 4Q-3 10-4 3Q-9 2-6-2M-4-5L0 0L2-6M5-1L0 0L2 4M0 0L-3 2"/><circle r="1.6" stroke="none" fill="currentColor"/></g></defs>
+  <defs>
+  <g id="dial" fill="none" stroke="currentColor">
+    <g stroke-width=".94"><path transform="rotate(0 60 60)" d="M60 1V12"/> <path transform="rotate(15 60 60)" d="M60 4V8.8"/> <path transform="rotate(30 60 60)" d="M60 4V8.8"/> <path transform="rotate(45 60 60)" d="M60 4V8.8"/> <path transform="rotate(60 60 60)" d="M60 4V8.8"/> <path transform="rotate(75 60 60)" d="M60 4V8.8"/> <path transform="rotate(90 60 60)" d="M60 1V12"/> <path transform="rotate(105 60 60)" d="M60 4V8.8"/> <path transform="rotate(120 60 60)" d="M60 4V8.8"/> <path transform="rotate(135 60 60)" d="M60 4V8.8"/> <path transform="rotate(150 60 60)" d="M60 4V8.8"/> <path transform="rotate(165 60 60)" d="M60 4V8.8"/> <path transform="rotate(180 60 60)" d="M60 1V12"/> <path transform="rotate(195 60 60)" d="M60 4V8.8"/> <path transform="rotate(210 60 60)" d="M60 4V8.8"/> <path transform="rotate(225 60 60)" d="M60 4V8.8"/> <path transform="rotate(240 60 60)" d="M60 4V8.8"/> <path transform="rotate(255 60 60)" d="M60 4V8.8"/> <path transform="rotate(270 60 60)" d="M60 1V12"/> <path transform="rotate(285 60 60)" d="M60 4V8.8"/> <path transform="rotate(300 60 60)" d="M60 4V8.8"/> <path transform="rotate(315 60 60)" d="M60 4V8.8"/> <path transform="rotate(330 60 60)" d="M60 4V8.8"/> <path transform="rotate(345 60 60)" d="M60 4V8.8"/></g>
+    <circle cx="60" cy="60" r="48.5" stroke-width=".72"/>
+  </g>
+  </defs>
+  <!-- Element and solar term seals for the menu and reading. -->
+  <defs>
+    <path id="glint" d="M0-6Q0 0 4 0Q0 0 0 6Q0 0-4 0Q0 0 0-6Z"/>
+    <g id="bud">
+      <path d="M0 0Q-10-9 0-19Q9-8 0 0ZM0 0Q3-10-2-14M-5-10Q-4-5 1-4"/>
+    </g>
+    <g id="shoot">
+      <path d="M0 0Q-3-11 1-27M0-10C-16-10-17-23-24-26C-10-26-3-23 0-10ZM0-10Q-9-20-19-23M0-18Q2-36 25-37C17-28 17-19 0-18ZM0-18L21-34M8-24L10-30M11-26L17-27"/>
+    </g>
+    <g id="drop">
+      <path d="M0-14C-2-7-9-2-9 4A9 9 0 0 0 9 4C9-2 2-7 0-14ZM-5 2Q-7 7-1 9"/>
+    </g>
+    <g id="rain">
+      <path d="M0 0l-6 15M15-10L8 8M29 3l-4 10M44-7l-7 18M55 1l-4 11M68-6l-5 13M-3 23l-3 8M51 18l-5 12M64 14l-3 7"/>
+    </g>
+    <g id="sun">
+      <circle r="15"/><circle r="12" stroke-width=".75"/>
+      <g id="rays"><path d="M0-19V-35M5-18l2-6M9.5-16.5l6-10.4M13.5-13.5l4.5-4.5M16.5-9.5l10.4-6M18-5l6-2"/></g>
+      <use href="#rays" transform="rotate(90)"/><use href="#rays" transform="rotate(180)"/><use href="#rays" transform="rotate(270)"/>
+    </g>
+    <g id="wind">
+      <path d="M0 0H48c15 0 14-16 4-16-7 0-7 8-3 8M12 6H60c12 0 13 12 4 12-5 0-6-5-3-6M4 12H42M7-6H37M20 18H32"/>
+    </g>
+    <g id="grain">
+      <path d="M0 0V40M0 2Q-8-6 0-15Q8-6 0 2Z"/>
+      <g id="pair"><path d="M0 12Q-13 9-12-4Q-1-1 0 12ZM0 12Q13 9 12-4Q1-1 0 12ZM-7 3L0 12L7 3"/></g>
+      <use href="#pair" y="12"/><use href="#pair" y="24"/>
+    </g>
+    <g id="frost">
+      <g id="crystal"><path d="M0 0V-36M-7-28L0-22L7-28M-4-33L0-30L4-33M-9-16L0-10L9-16M0-22L6-10L0 0L-6-10Z"/></g>
+      <use href="#crystal" transform="rotate(60)"/><use href="#crystal" transform="rotate(120)"/>
+      <use href="#crystal" transform="rotate(180)"/><use href="#crystal" transform="rotate(240)"/><use href="#crystal" transform="rotate(300)"/>
+    </g>
+    <path id="snow" d="M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5"/>
+    <g id="branch">
+      <path d="M0 0Q12-18 32-30L50-50L62-68M16-17L17-38L11-52M17-30L26-44M31-29L51-35L63-44M46-34L63-32M44-44L41-61M52-53L68-58"/>
+    </g>
+
+    <!-- The five elements -->
+    <g id="mark-Wood">
+      <path d="M58 96Q52 58 68 37M56 73L40 56M57 76L71 67M57 86Q49 82 43 84M55 89L47 94M58 91L68 95M57 87Q64 82 74 84"/>
+      <use href="#leaf" transform="translate(58 67) rotate(-123) scale(.77 1.05)"/>
+      <use href="#leaf" transform="translate(62 49) rotate(-35) scale(.68 1.02)"/>
+      <use href="#leaf" transform="translate(57 75) rotate(-13) scale(.78 1.05)"/>
+      <use href="#bud" transform="translate(65 44) rotate(-12)"/>
+    </g>
+    <g id="mark-Fire">
+      <path d="M61 96C27 91 23 66 42 47C40 58 46 59 46 62C41 44 66 39 56 21C79 31 70 53 80 54Q84 48 81 42C105 76 80 93 61 96Z"/>
+      <path d="M60 96C39 85 41 71 54 56Q63 46 63 37C75 57 55 65 72 77Q82 68 78 60C93 76 75 93 60 96ZM60 96C71 86 53 82 60 68Q46 85 60 96ZM42 80Q34 73 38 61M72 37Q77 43 77 50"/>
+      <use href="#glint" x="40" y="37"/><use href="#glint" x="88" y="64"/>
+    </g>
+    <g id="mark-Earth">
+      <circle cx="69" cy="44" r="14"/><path d="M64 44H93M61 48H81M30 54H51M34 50H47"/>
+      <path d="M22 72L51 43L77 69M60 52L66 49L95 72M39 55L44 57L51 52L59 58L63 55M53 60L42 72M55 64L48 71M24 74Q41 69 59 75T95 75M29 80Q41 76 57 81T88 82M38 86Q46 84 56 88T77 89"/>
+    </g>
+    <g id="mark-Metal">
+      <path d="M60 20L88 32L100 60L88 88L60 100L32 88L20 60L32 32ZM60 20L100 60L60 100L20 60ZM32 32H88V88H32ZM60 32L88 60L60 88L32 60Z"/>
+      <path d="M60 39Q60 60 81 60Q60 60 60 81Q60 60 39 60Q60 60 60 39Z"/>
+      <circle cx="60" cy="60" r="12"/><path d="M32 32L50 50M70 70L88 88M88 32L70 50M50 70L32 88"/>
+    </g>
+    <g id="mark-Water">
+      <path d="M21 67C43 65 42 27 72 32C85 34 91 46 86 55C83 39 61 44 65 58C68 70 90 73 99 65M24 73C47 70 47 32 75 38M29 78C53 74 50 43 69 43M35 83C56 74 52 60 60 53Q59 81 94 73M42 88Q56 81 60 68Q68 85 88 80M51 91Q62 79 74 89"/>
+      <circle cx="42" cy="40" r="2.4"/><circle cx="35" cy="50" r="1.7"/><circle cx="51" cy="29" r="1.6"/>
+    </g>
+
+    <!-- Spring -->
+    <g id="mark-01">
+      <use href="#shoot" transform="translate(57 85) scale(1.32)"/>
+      <use href="#bud" transform="translate(59 51) rotate(-6) scale(1.25)"/>
+      <path d="M31 88Q58 82 86 88M46 92H70"/><use href="#glint" x="82" y="65"/>
+    </g>
+    <g id="mark-02">
+      <use href="#drop" transform="translate(60 51) scale(1.85)"/>
+      <use href="#drop" transform="translate(32 57) scale(.57)"/><use href="#drop" transform="translate(86 45) scale(.68)"/>
+      <ellipse cx="60" cy="78" rx="19" ry="4"/><ellipse cx="60" cy="78" rx="33" ry="10"/>
+    </g>
+    <g id="mark-03" transform="rotate(30 60 60)">
+      <ellipse cx="60" cy="49" rx="4" ry="8"/><path d="M58 56L60 93L62 56M56 43Q49 35 53 30M64 43Q71 35 67 30M58 61H62M59 67H61M59 74H61"/>
+      <g id="wings">
+        <path d="M56 48C41 27 22 37 24 46C26 54 48 51 56 48ZM56 49C12 55 30 83 44 67Q50 62 56 49ZM30 43L56 48L35 64M42 51L39 61L41 69M32 38L37 44L34 51"/>
+      </g>
+      <use href="#wings" transform="translate(120 0) scale(-1 1)"/>
+    </g>
+    <g id="mark-04">
+      <circle cx="60" cy="60" r="29"/><path d="M20 60H100M60 22V34M37 31L43 40M83 31L77 40M46 60A14 14 0 0 1 74 60M46 66A15 15 0 0 0 74 66Q60 78 46 66Z"/>
+      <use href="#glint" x="39" y="70"/><use href="#glint" x="80" y="72"/>
+    </g>
+    <g id="mark-05">
+      <use href="#sun" transform="translate(45 43) scale(.6)"/>
+      <use href="#leaf" transform="translate(37 87) rotate(-34) scale(1.32 1.55)"/>
+      <path d="M29 94L48 78M79 24V34M74 29H84"/>
+    </g>
+    <g id="mark-06">
+      <use href="#rain" x="30" y="32"/><use href="#shoot" transform="translate(60 88) scale(1.15)"/>
+      <path d="M32 87Q45 84 60 88Q74 84 88 87M45 92H75"/>
+    </g>
+
+    <!-- Summer and the late summer harvest -->
+    <g id="mark-07">
+      <path d="M60 83Q38 57 60 26Q82 57 60 83ZM60 80Q60 52 88 40Q89 74 60 83Q31 74 32 40Q60 52 60 80ZM60 83Q75 63 97 63Q85 84 60 83Q35 84 23 63Q45 63 60 83ZM33 88H87M49 93H71M60 72V43"/>
+    </g>
+    <g id="mark-08">
+      <use href="#grain" transform="translate(61 40) scale(1.05)"/>
+      <path d="M60 94C58 71 37 83 27 57Q51 61 60 85C62 63 82 59 92 51Q87 75 60 86M33 62L52 76M66 77L84 61"/>
+    </g>
+    <g id="mark-09" transform="rotate(26 60 60)">
+      <use href="#grain" x="60" y="41"/>
+      <path d="M60 26V17M48 37L42 23M72 37L78 23M48 49L38 35M72 49L82 35M48 61L34 46M72 61L86 46M60 80V100M60 92Q39 87 34 65Q52 73 60 92Z"/>
+    </g>
+    <g id="mark-10">
+      <use href="#sun" transform="translate(60 60) scale(1.18)"/>
+      <circle cx="60" cy="60" r="24" stroke-dasharray="1 3"/>
+    </g>
+    <g id="mark-11">
+      <path d="M27 68H93M30 74H90M36 80H84M42 86H78M42 68V74M74 68V74M56 74V80M46 80V86M70 80V86M40 61C50 52 32 46 43 35M58 61C72 49 47 39 62 24M77 61C87 52 69 46 80 35"/>
+    </g>
+    <g id="mark-12">
+      <use href="#sun" transform="translate(60 45) scale(.68)"/>
+      <path d="M24 69Q42 58 69 74T90 79M29 76Q41 68 76 88M36 81Q49 80 64 92M60 69Q78 61 96 67M73 73Q84 69 93 72M47 88H51"/>
+    </g>
+    <g id="mark-13">
+      <use href="#leaf" transform="translate(81 36) rotate(154) scale(1.03 1.36)"/>
+      <use href="#wind" transform="translate(25 72) scale(.95)"/><path d="M70 40L92 29"/>
+    </g>
+    <g id="mark-14">
+      <path d="M22 60H98M36 60A24 24 0 0 1 84 60M43 60A17 17 0 0 1 77 60M37 40H63M47 34H69M72 50H96M27 54H53"/>
+      <use href="#wind" transform="translate(33 73) scale(.78)"/>
+    </g>
+
+    <!-- Autumn -->
+    <g id="mark-15">
+      <use href="#leaf" transform="translate(25 78) rotate(-9) scale(1.3 1.1)"/>
+      <use href="#drop" transform="translate(52 47) scale(1.23)"/><use href="#drop" transform="translate(76 45) scale(.66)"/>
+      <path d="M33 85Q52 93 75 86"/><circle cx="35" cy="57" r="3"/>
+    </g>
+    <g id="mark-16">
+      <circle cx="60" cy="60" r="33"/><path d="M21 60H99M60 21V99M38 60A22 22 0 0 1 60 38M60 82A22 22 0 0 0 82 60M71 44H91M29 76H49M31 70H44M76 50H87"/>
+      <use href="#glint" x="45" y="48"/><use href="#glint" x="75" y="72"/>
+    </g>
+    <g id="mark-17">
+      <path d="M60 20V100M20 60H100M32 32L88 88M32 88L88 32M60 24Q63 38 85 35Q83 55 96 60Q83 65 85 85Q64 81 60 96Q56 81 35 85Q38 65 24 60Q38 55 35 35Q56 38 60 24Z"/>
+      <path d="M60 38Q63 45 76 44Q75 55 82 60Q75 65 76 76Q63 75 60 82Q57 75 44 76Q45 65 38 60Q45 55 44 44Q57 45 60 38Z"/>
+      <circle cx="42" cy="36" r="3"/><circle cx="67" cy="41" r="2.5"/><circle cx="84" cy="76" r="4"/>
+    </g>
+    <g id="mark-18">
+      <use href="#frost" transform="translate(60 60) rotate(15) scale(1.1)"/>
+      <use href="#glint" x="33" y="33"/><use href="#glint" x="88" y="88"/>
+    </g>
+
+    <!-- Winter -->
+    <g id="mark-19">
+      <path d="M60 24V69M40 40L60 56L80 37M48 47V32M69 47V29M78 54L60 65L36 55M73 57L85 57M60 44L54 36M25 69H95M32 75H63M69 75H86M40 81H75M49 87H69M58 93H63"/>
+    </g>
+    <g id="mark-20">
+      <use href="#snow" x="44" y="46"/><use href="#snow" x="69" y="32"/><use href="#snow" x="79" y="55"/>
+      <path d="M24 68Q38 60 62 73T91 76M53 68Q76 59 96 69M30 76Q40 72 60 82T82 84M44 86L58 91"/>
+    </g>
+    <g id="mark-21">
+      <use href="#frost" transform="translate(52 48) scale(.62)"/>
+      <use href="#snow" x="86" y="54"/><use href="#snow" x="33" y="73"/>
+      <path d="M33 84Q53 89 82 65L94 64M50 83L47 72M58 80L55 69M65 76L63 65M72 72L71 61M52 83L61 90M61 79L71 87M68 75L80 81M75 70L88 74M43 79Q52 72 60 74T80 63"/>
+    </g>
+    <g id="mark-22">
+      <path d="M20 68H100M41 68A19 19 0 0 1 79 68M34 74H86M47 80H73M53 86H67M55 92H65M31 60H37M83 60H89"/>
+      <use href="#snow" x="39" y="40"/><use href="#snow" x="76" y="34"/><use href="#glint" x="56" y="29"/>
+    </g>
+    <g id="mark-23">
+      <path d="M26 41Q40 37 57 41T94 41M32 40L39 66L45 40M48 41L56 78L63 43M67 43L72 59L76 43M78 43L82 53L86 42M35 35H56M63 35H85M31 79H46M67 79H89M42 85H79M52 90H68"/>
+      <use href="#drop" transform="translate(72 69) scale(.42)"/>
+    </g>
+    <g id="mark-24" transform="translate(6 6) scale(.9)">
+      <use href="#branch" transform="translate(29 88) scale(.87)"/>
+      <use href="#bud" transform="translate(83 29) rotate(40) scale(.66)"/>
+      <use href="#frost" transform="translate(77 76) scale(.45)"/><use href="#snow" x="35" y="40"/>
+    </g>
+
+    <!-- Botanical corners. -->
+    <g id="lance">
+      <path d="M0 0C11-31 48-23 80-32C56-21 36 12 0 0ZM0 0Q22-12 74-30M13-6Q22-16 32-19M23-10Q33-18 46-22M34-15L55-23M12-6L31-3M21-10L43-9M34-15L52-15"/>
+    </g>
+    <g id="bough">
+      <path stroke-width="1.6" d="M-8 309C45 251 91 220 126 175S183 114 243 93"/>
+      <path d="M-5 299C30 265 94 211 122 177M52 251Q80 211 67 149M70 185Q80 157 98 131M93 215Q131 195 173 193L218 182M141 196Q165 177 184 156M142 155Q154 127 151 96M185 119Q211 115 237 130M200 111L219 76M94 213L114 156M32 272Q74 246 135 255L159 253M110 253L144 231"/>
+    </g>
+    <g id="buds">
+      <use href="#bough"/>
+      <use href="#bud" transform="translate(67 151) rotate(-18) scale(1.45)"/>
+      <use href="#bud" transform="translate(98 132) rotate(38)"/>
+      <use href="#bud" transform="translate(152 100) rotate(-8) scale(1.35)"/>
+      <use href="#bud" transform="translate(184 156) rotate(34) scale(1.55)"/>
+      <use href="#bud" transform="translate(242 94) rotate(73) scale(1.4)"/>
+      <use href="#bud" transform="translate(219 77) rotate(20)"/>
+      <use href="#bud" transform="translate(237 130) rotate(119) scale(1.2)"/>
+      <use href="#bud" transform="translate(217 182) rotate(71)"/>
+      <use href="#bud" transform="translate(160 253) rotate(98)"/>
+      <use href="#lance" transform="translate(72 223) rotate(-81) scale(.88)"/>
+      <use href="#lance" transform="translate(113 161) rotate(-49) scale(.77)"/>
+      <use href="#lance" transform="translate(138 197) rotate(48) scale(.87)"/>
+    </g>
+    <g id="grove">
+      <use href="#bough"/>
+      <use href="#lance" transform="translate(66 154) rotate(-84) scale(1.3)"/>
+      <use href="#lance" transform="translate(71 171) rotate(-42)"/>
+      <use href="#lance" transform="translate(152 113) rotate(-71)"/>
+      <use href="#lance" transform="translate(152 130) rotate(-37) scale(.81)"/>
+      <use href="#lance" transform="translate(66 221) rotate(-105) scale(1.18)"/>
+      <use href="#lance" transform="translate(111 164) rotate(-45) scale(.71)"/>
+      <use href="#lance" transform="translate(162 179) rotate(-12) scale(1.13)"/>
+      <use href="#lance" transform="translate(227 99) rotate(7) scale(1.27)"/>
+      <use href="#lance" transform="translate(218 80) rotate(-21)"/>
+      <use href="#lance" transform="translate(218 123) rotate(37)"/>
+      <use href="#lance" transform="translate(208 185) rotate(27) scale(1.27)"/>
+      <use href="#lance" transform="translate(134 197) rotate(44)"/>
+      <use href="#lance" transform="translate(143 232) rotate(5) scale(.61)"/>
+      <use href="#lance" transform="translate(155 253) rotate(33) scale(1.13)"/>
+      <use href="#lance" transform="translate(69 257) rotate(56) scale(1.2)"/>
+    </g>
+    <g id="blooming">
+      <use href="#grove" transform="translate(-24 50) scale(.89)"/>
+      <use href="#blossom" transform="translate(143 139) scale(2.4)"/>
+      <use href="#blossom" transform="translate(131 118) scale(1.4)"/>
+      <use href="#blossom" transform="translate(207 193) scale(2)"/>
+      <use href="#blossom" transform="translate(223 174) scale(1.2)"/>
+    </g>
+  </defs>
+  </svg>
+  <header class="masthead" id="top">
+    <div class="ship">Free US shipping on orders $75+</div>
+    <nav class="wrap nav" aria-label="Main">
+      <button type="button" class="menu-button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu" data-panel="menu"></button>
+      <a class="wordmark" href="home.html" aria-label="Cassia Fold home"><img src="images/logo-horizontal.png" alt="Cassia Fold" width="1800" height="324"></a>
+      <div class="nav-main">
+        <a href="shop.html">All</a>
+        <div class="nav-dropdown nav-intention">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="intention-links">By Intention</button>
+          <div class="nav-panel" id="intention-links" hidden>
+            <a class="nav-quiz" href="quiz.html">
+              <svg class="nav-quiz-marks" aria-hidden="true" viewBox="0 0 620 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#mark-Wood"/><use href="#mark-Fire" x="125"/><use href="#mark-Earth" x="250"/>
+                <use href="#mark-Metal" x="375"/><use href="#mark-Water" x="500"/>
+              </svg>
+              <span class="nav-quiz-copy">
+                <span class="nav-quiz-title">Find Your Element</span>
+                <span class="nav-quiz-subline">Enter your birthday to discover your five-element balance</span>
+              </span>
+              <span class="nav-quiz-cta">Take the Quiz →</span>
+            </a>
+            <div class="nav-elements">
+              <a class="eyebrow heading-link" href="learn.html#five-elements">Five Elements</a>
+              <a href="shop.html?element=Wood">Wood <span lang="zh">木</span></a>
+              <a href="shop.html?element=Fire">Fire <span lang="zh">火</span></a>
+              <a href="shop.html?element=Earth">Earth <span lang="zh">土</span></a>
+              <a href="shop.html?element=Metal">Metal <span lang="zh">金</span></a>
+              <a href="shop.html?element=Water">Water <span lang="zh">水</span></a>
+            </div>
+            <div class="nav-terms">
+              <a class="eyebrow heading-link" href="learn.html#solar-terms">24 Solar Terms</a>
+              <div class="nav-calendar">
+                <div class="nav-season">
+                  <a class="serif heading-link" href="shop.html?season=Spring">Spring</a>
+                  <a href="shop.html?term=01"><span class="mono">01</span> <span lang="zh">立春</span> <span>Beginning of Spring</span></a>
+                  <a href="shop.html?term=02"><span class="mono">02</span> <span lang="zh">雨水</span> <span>Rain Water</span></a>
+                  <a href="shop.html?term=03"><span class="mono">03</span> <span lang="zh">惊蛰</span> <span>Awakening of Insects</span></a>
+                  <a href="shop.html?term=04"><span class="mono">04</span> <span lang="zh">春分</span> <span>Spring Equinox</span></a>
+                  <a href="shop.html?term=05"><span class="mono">05</span> <span lang="zh">清明</span> <span>Pure Brightness</span></a>
+                  <a href="shop.html?term=06"><span class="mono">06</span> <span lang="zh">谷雨</span> <span>Grain Rain</span></a>
+                </div>
+                <div class="nav-season">
+                  <a class="serif heading-link" href="shop.html?season=Summer">Summer</a>
+                  <a href="shop.html?term=07"><span class="mono">07</span> <span lang="zh">立夏</span> <span>Beginning of Summer</span></a>
+                  <a href="shop.html?term=08"><span class="mono">08</span> <span lang="zh">小满</span> <span>Grain Buds</span></a>
+                  <a href="shop.html?term=09"><span class="mono">09</span> <span lang="zh">芒种</span> <span>Grain in Ear</span></a>
+                  <a href="shop.html?term=10"><span class="mono">10</span> <span lang="zh">夏至</span> <span>Summer Solstice</span></a>
+                  <a href="shop.html?term=11"><span class="mono">11</span> <span lang="zh">小暑</span> <span>Minor Heat</span></a>
+                  <a href="shop.html?term=12"><span class="mono">12</span> <span lang="zh">大暑</span> <span>Major Heat</span></a>
+                </div>
+                <div class="nav-season">
+                  <a class="serif heading-link" href="shop.html?season=Autumn">Autumn</a>
+                  <a href="shop.html?term=13"><span class="mono">13</span> <span lang="zh">立秋</span> <span>Beginning of Autumn</span></a>
+                  <a href="shop.html?term=14"><span class="mono">14</span> <span lang="zh">处暑</span> <span>End of Heat</span></a>
+                  <a href="shop.html?term=15"><span class="mono">15</span> <span lang="zh">白露</span> <span>White Dew</span></a>
+                  <a href="shop.html?term=16"><span class="mono">16</span> <span lang="zh">秋分</span> <span>Autumn Equinox</span></a>
+                  <a href="shop.html?term=17"><span class="mono">17</span> <span lang="zh">寒露</span> <span>Cold Dew</span></a>
+                  <a href="shop.html?term=18"><span class="mono">18</span> <span lang="zh">霜降</span> <span>Frost’s Descent</span></a>
+                </div>
+                <div class="nav-season">
+                  <a class="serif heading-link" href="shop.html?season=Winter">Winter</a>
+                  <a href="shop.html?term=19"><span class="mono">19</span> <span lang="zh">立冬</span> <span>Beginning of Winter</span></a>
+                  <a href="shop.html?term=20"><span class="mono">20</span> <span lang="zh">小雪</span> <span>Minor Snow</span></a>
+                  <a href="shop.html?term=21"><span class="mono">21</span> <span lang="zh">大雪</span> <span>Major Snow</span></a>
+                  <a href="shop.html?term=22"><span class="mono">22</span> <span lang="zh">冬至</span> <span>Winter Solstice</span></a>
+                  <a href="shop.html?term=23"><span class="mono">23</span> <span lang="zh">小寒</span> <span>Minor Cold</span></a>
+                  <a href="shop.html?term=24"><span class="mono">24</span> <span lang="zh">大寒</span> <span>Major Cold</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-dropdown nav-learn">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="learn-links">Learn</button>
+          <div class="nav-panel" id="learn-links" hidden>
+            <a href="learn.html">The Five Elements</a>
+            <a href="learn.html#solar-terms">The 24 Solar Terms</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-utilities">
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+        <button class="bag-link" data-panel="bag">
+          <svg viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M2 6h14l1 13H1zM5.4 8V4.7a3.6 3.6 0 0 1 7.2 0V8"/></svg>
+          <span>Bag (<span id="bag-count">0</span>)</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main id="birthday-quiz" class="quiz-section wrap" aria-labelledby="quiz-heading">
+    <div class="quiz-intro">
+      <svg class="quiz-sprig" aria-hidden="true" viewBox="0 0 400 300"><use href="#buds"/></svg>
+      <svg class="quiz-sprig right" aria-hidden="true" viewBox="0 0 400 300"><use href="#blooming"/></svg>
+      <svg class="quiz-marks" aria-hidden="true" viewBox="0 0 620 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#mark-Wood"/><use href="#mark-Fire" x="125"/><use href="#mark-Earth" x="250"/>
+        <use href="#mark-Metal" x="375"/><use href="#mark-Water" x="500"/>
+      </svg>
+      <h1 id="quiz-heading">Your Five Elements</h1>
+      <p class="tagline">Discover your balance according to traditional five-element symbolism</p>
+      <form id="birthday-form" autocomplete="off">
+        <div class="quiz-fields">
+          <label><span class="mono">Birth date</span>
+            <input id="birth-date" type="date" min="1900-01-01" max="2100-12-31" required>
+          </label>
+          <label><span class="mono">Birth time</span> <small>Optional</small>
+            <select id="birth-mode">
+              <option value="unknown">I don't know (3-pillar reading)</option>
+              <option value="exact">Exact time</option>
+              <option value="approx">Approximate time of day</option>
+            </select>
+          </label>
+          <label class="quiz-time" hidden><span class="mono">Exact time</span>
+            <input id="birth-time" type="time" disabled>
+          </label>
+          <label class="quiz-time" hidden><span class="mono">Time of day</span>
+            <select id="birth-block" disabled><option value="">Select a time range</option></select>
+          </label>
+          <label><span class="mono">Birthplace</span> <small>Optional</small>
+            <select id="birth-city"><option value="">Skip / Not listed (use local clock time)</option></select>
+          </label>
+        </div>
+        <button type="submit" class="primary" disabled>Reveal my reading</button>
+        <p id="quiz-hint" class="quiz-hint" role="status">Your birth details stay on this device.</p>
+        <noscript>Please enable JavaScript to calculate your reading.</noscript>
+      </form>
+    </div>
+    <div id="quiz-results" hidden></div>
+  </main>
+  <footer>
+    <div class="wrap colophon">
+      <div><a class="wordmark" href="home.html"><img src="images/logo-lockup.png" alt="Cassia Fold" width="1600" height="644"></a><p class="tagline">Wear the glow of the soul<br>Embrace the breath of the seasons</p></div>
+      <nav class="colophon-links label" aria-label="Footer">
+        <a href="shop.html">Shop</a><a href="almanac.html">Almanac</a><a href="story.html">Our Story</a>
+      </nav>
+    </div>
+    <div class="wrap imprint mono"><span>© Cassia Fold</span><span>United States &nbsp; / &nbsp; USD $</span></div>
+  </footer>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <div id="menu-title" class="wordmark"><img src="images/logo-horizontal.png" alt="Cassia Fold" width="1800" height="324"></div>
+      <nav class="menu-list" aria-label="Mobile">
+        <a href="shop.html">All</a>
+        <details>
+          <summary>By Intention</summary>
+          <div class="menu-links">
+            <a class="nav-quiz" href="quiz.html" data-close>
+              <svg class="nav-quiz-marks" aria-hidden="true" viewBox="0 0 620 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#mark-Wood"/><use href="#mark-Fire" x="125"/><use href="#mark-Earth" x="250"/>
+                <use href="#mark-Metal" x="375"/><use href="#mark-Water" x="500"/>
+              </svg>
+              <span class="nav-quiz-copy">
+                <span class="nav-quiz-title">Find Your Element</span>
+                <span class="nav-quiz-subline">Enter your birthday to discover your balance</span>
+              </span>
+              <span class="nav-quiz-cta">Take the Quiz →</span>
+            </a>
+            <details>
+              <summary><a class="heading-link" href="learn.html#five-elements" data-close>Five Elements</a></summary>
+              <div class="nav-elements">
+                <a href="shop.html?element=Wood">Wood <span lang="zh">木</span></a>
+                <a href="shop.html?element=Fire">Fire <span lang="zh">火</span></a>
+                <a href="shop.html?element=Earth">Earth <span lang="zh">土</span></a>
+                <a href="shop.html?element=Metal">Metal <span lang="zh">金</span></a>
+                <a href="shop.html?element=Water">Water <span lang="zh">水</span></a>
+              </div>
+            </details>
+            <details>
+              <summary><a class="heading-link" href="learn.html#solar-terms" data-close>24 Solar Terms</a></summary>
+              <div class="nav-season">
+                <a class="serif heading-link" href="shop.html?season=Spring">Spring</a>
+                <a href="shop.html?term=01"><span class="mono">01</span> <span lang="zh">立春</span> <span>Beginning of Spring</span></a>
+                <a href="shop.html?term=02"><span class="mono">02</span> <span lang="zh">雨水</span> <span>Rain Water</span></a>
+                <a href="shop.html?term=03"><span class="mono">03</span> <span lang="zh">惊蛰</span> <span>Awakening of Insects</span></a>
+                <a href="shop.html?term=04"><span class="mono">04</span> <span lang="zh">春分</span> <span>Spring Equinox</span></a>
+                <a href="shop.html?term=05"><span class="mono">05</span> <span lang="zh">清明</span> <span>Pure Brightness</span></a>
+                <a href="shop.html?term=06"><span class="mono">06</span> <span lang="zh">谷雨</span> <span>Grain Rain</span></a>
+              </div>
+              <div class="nav-season">
+                <a class="serif heading-link" href="shop.html?season=Summer">Summer</a>
+                <a href="shop.html?term=07"><span class="mono">07</span> <span lang="zh">立夏</span> <span>Beginning of Summer</span></a>
+                <a href="shop.html?term=08"><span class="mono">08</span> <span lang="zh">小满</span> <span>Grain Buds</span></a>
+                <a href="shop.html?term=09"><span class="mono">09</span> <span lang="zh">芒种</span> <span>Grain in Ear</span></a>
+                <a href="shop.html?term=10"><span class="mono">10</span> <span lang="zh">夏至</span> <span>Summer Solstice</span></a>
+                <a href="shop.html?term=11"><span class="mono">11</span> <span lang="zh">小暑</span> <span>Minor Heat</span></a>
+                <a href="shop.html?term=12"><span class="mono">12</span> <span lang="zh">大暑</span> <span>Major Heat</span></a>
+              </div>
+              <div class="nav-season">
+                <a class="serif heading-link" href="shop.html?season=Autumn">Autumn</a>
+                <a href="shop.html?term=13"><span class="mono">13</span> <span lang="zh">立秋</span> <span>Beginning of Autumn</span></a>
+                <a href="shop.html?term=14"><span class="mono">14</span> <span lang="zh">处暑</span> <span>End of Heat</span></a>
+                <a href="shop.html?term=15"><span class="mono">15</span> <span lang="zh">白露</span> <span>White Dew</span></a>
+                <a href="shop.html?term=16"><span class="mono">16</span> <span lang="zh">秋分</span> <span>Autumn Equinox</span></a>
+                <a href="shop.html?term=17"><span class="mono">17</span> <span lang="zh">寒露</span> <span>Cold Dew</span></a>
+                <a href="shop.html?term=18"><span class="mono">18</span> <span lang="zh">霜降</span> <span>Frost’s Descent</span></a>
+              </div>
+              <div class="nav-season">
+                <a class="serif heading-link" href="shop.html?season=Winter">Winter</a>
+                <a href="shop.html?term=19"><span class="mono">19</span> <span lang="zh">立冬</span> <span>Beginning of Winter</span></a>
+                <a href="shop.html?term=20"><span class="mono">20</span> <span lang="zh">小雪</span> <span>Minor Snow</span></a>
+                <a href="shop.html?term=21"><span class="mono">21</span> <span lang="zh">大雪</span> <span>Major Snow</span></a>
+                <a href="shop.html?term=22"><span class="mono">22</span> <span lang="zh">冬至</span> <span>Winter Solstice</span></a>
+                <a href="shop.html?term=23"><span class="mono">23</span> <span lang="zh">小寒</span> <span>Minor Cold</span></a>
+                <a href="shop.html?term=24"><span class="mono">24</span> <span lang="zh">大寒</span> <span>Major Cold</span></a>
+              </div>
+            </details>
+          </div>
+        </details>
+        <details>
+          <summary>Learn</summary>
+          <div class="menu-links">
+            <a href="learn.html">The Five Elements</a>
+            <a href="learn.html#solar-terms">The 24 Solar Terms</a>
+          </div>
+        </details>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">Account</a>
+      </nav>
+    </div>
+  </dialog>
+  <dialog id="bag" aria-labelledby="bag-title">
+    <div class="panel">
+      <button class="close" aria-label="Close" data-close>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M2 2L18 18M18 2L2 18"/></svg>
+      </button>
+      <span class="eyebrow">Cassia Fold</span><h2 id="bag-title">Your bag</h2>
+      <div id="bag-contents" aria-live="polite"></div>
+      <a class="secondary" data-close href="shop.html">Continue shopping</a>
+    </div>
+  </dialog>
+  <script src="catalog.js"></script>
+  <script src="storefront.js"></script>
+  <script src="birthday-quiz.js"></script>
+</body>
+</html>
