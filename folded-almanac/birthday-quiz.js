@@ -538,62 +538,11 @@
             <p class="quiz-style-note">${portrait.reason}</p></section>
         </div>
         <p class="quiz-together tagline">${together}</p>
-      </section>
-      <section class="quiz-share">
-        <h2>Keep your reading</h2>
-        <p>Open a draft in your email app to review and send, or copy the summary.</p>
-        <form id="reading-email">
-          <input type="email" aria-label="Email address" placeholder="Email address" autocomplete="email" required>
-          <button class="primary" type="submit">Send me my full reading</button>
-        </form>
-        <button class="text-link" type="button" id="copy-reading">Copy Reading Summary</button>
-        <p class="quiz-hint" role="status" id="share-note"></p>
-        <textarea aria-label="Reading summary" readonly hidden></textarea>
       </section>`;
 
-    const description = p => `${p.name} (${p.element}${p.price ? `, $${p.price}` : ''})`;
-    const summary = [
-      `Cassia Fold · ${when}`, 'Your reading according to traditional five-element symbolism', note,
-      pillars.map((p, i) => `${pillarLabels[i]}: ${pillarName(p)}`).join('\n'),
-      `Day Master: ${master}\n${portrait.copy}`,
-      elements.map((el, i) => `${el} ${elementCharacters[el]} ${percentages[i]}%`).join(' · '),
-      `Your Supporting Element: ${supporting} · ${elementCharacters[supporting]}\n${explanation}`,
-      `Birth Solar Term: ${term} ${zh} ${termName}`,
-      `Main picks: ${main.map(description).join(', ')}`,
-      `Birth solar term piece: ${description(birth)}`,
-      `Style pick: ${description(style)}\n${portrait.reason}`,
-      'Partners or family with a shared element or solar term can pair complementary pieces.'
-    ].join('\n\n');
-    setSharing(summary);
     results.hidden = false;
     document.getElementById('reading-title').focus({ preventScroll: true });
     results.scrollIntoView({ block: 'start' });
-  }
-
-  function setSharing(summary) {
-    const email = document.getElementById('reading-email');
-    const status = document.getElementById('share-note');
-    const manual = results.querySelector('textarea');
-    email.addEventListener('submit', event => {
-      event.preventDefault();
-      const address = encodeURIComponent(email.querySelector('input').value.trim()).replace('%40', '@');
-      const body = encodeURIComponent(summary.replace(/\n/g, '\r\n'));
-      status.textContent = 'Your reading summary is ready in your email app—no data is stored on our servers. If no draft opens, choose Copy Reading Summary.';
-      location.href = `mailto:${address}?subject=Cassia%20Fold%20birthday%20reading&body=${body}`;
-    });
-    document.getElementById('copy-reading').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(summary);
-        manual.hidden = true;
-        status.textContent = 'Reading summary copied.';
-      } catch {
-        manual.value = summary;
-        manual.hidden = false;
-        manual.focus();
-        manual.select();
-        status.textContent = 'Select and copy your reading below.';
-      }
-    });
   }
 
   form.addEventListener('submit', event => {

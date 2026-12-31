@@ -24,11 +24,11 @@
     linear-gradient(45deg,transparent 44%,currentColor 46% 58%,transparent 60%) right 18px center/6px 6px no-repeat,
     linear-gradient(-45deg,transparent 44%,currentColor 46% 58%,transparent 60%) right 13px center/6px 6px no-repeat
 }
-.quiz-fields :is(select,input),.quiz-share :is(input,textarea) {
+.quiz-fields :is(select,input) {
   background-color:var(--quiz-paper); transition:border-color .2s; text-align:left
 }
-.quiz-section :is(input,select,textarea):hover { border-color:var(--quiz-gold) }
-.quiz-section :is(input,select,textarea):focus-visible { outline:2px solid var(--clay); outline-offset:2px }
+.quiz-section :is(input,select):hover { border-color:var(--quiz-gold) }
+.quiz-section :is(input,select):focus-visible { outline:2px solid var(--clay); outline-offset:2px }
 .quiz-fields input::-webkit-date-and-time-value { text-align:left }
 .quiz-fields input::-webkit-calendar-picker-indicator { cursor:pointer }
 .quiz-fields option,.quiz-fields optgroup { color:var(--ink); background:var(--paper) }
@@ -53,7 +53,7 @@
 .reading-spread { display:grid; grid-template-columns:minmax(0,1fr); text-align:left; background:var(--quiz-paper) }
 .reading-spread section { padding:var(--quiz-space) clamp(18px,4.1vw,70px); min-width:0 }
 .reading-spread section+section { border-top:1px solid var(--sand) }
-.reading-spread p:not(.serif),.quiz-style-note,.quiz-share p { color:var(--muted); text-wrap:pretty }
+.reading-spread p:not(.serif),.quiz-style-note { color:var(--muted); text-wrap:pretty }
 .reading-name { font-size:clamp(2.4rem,3.7vw,4rem); margin:14px 0 18px }
 .reading-balance ul { list-style:none; display:grid; gap:14px; margin-top:24px }
 .reading-balance li { display:grid; grid-template-columns:5.3em 1fr 3em; align-items:center; gap:10px }
@@ -93,14 +93,6 @@
   margin:var(--quiz-space) auto 0; max-width:46em; padding-top:28px; border-top:1px solid var(--sand);
   color:var(--clay); font-size:clamp(1.2rem,1.7vw,1.55rem); line-height:1.45; letter-spacing:.01em; text-wrap:balance
 }
-.quiz-share { background:var(--quiz-paper); margin-top:var(--section); padding:var(--quiz-space) clamp(16px,4vw,66px) }
-.quiz-share p { margin-top:15px; text-wrap:balance }
-#reading-email { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; max-width:42rem; margin:26px auto 18px }
-.quiz-share :is(input,textarea) { min-width:0; border:1px solid var(--sand); padding:10px 14px; color:var(--ink); font:inherit }
-.quiz-share input { flex:1 1 18rem; width:100% }
-.quiz-share .primary { flex:1 1 auto; padding-inline:15px }
-.quiz-share textarea { display:block; width:min(100%,42rem); min-height:12rem; margin:18px auto 0; resize:vertical }
-#share-note:empty { display:none }
 
 @media(min-width:761px) {
   .reading-pillars { grid-template-columns:repeat(4,minmax(0,1fr)); padding:26px 0 }
