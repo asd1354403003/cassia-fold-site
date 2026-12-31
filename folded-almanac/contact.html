@@ -283,11 +283,12 @@ body.landing .collection-heading img.seal { display:none }
   .hero-page img.seal { width:64px }
 }
 @media(max-width:380px) { .nav .wordmark img, .wordmark img { height:36px } }
+@media(max-width:345px) { .nav .wordmark img { height:30px } }
 
 /* The two-line tagline stays on two lines */
 .hero-page h1 { font-size:clamp(2.2rem,3.35vw,3.6rem); letter-spacing:-.03em }
 .hero-page h1 span { white-space:nowrap }
-@media(max-width:760px) { .hero-page h1 { font-size:clamp(1.35rem,6.3vw,2.2rem) } }
+@media(max-width:760px) { .hero-page h1 { font-size:clamp(1.05rem,5vw,2rem); letter-spacing:-.025em; overflow-wrap:anywhere } .hero-page h1 span { white-space:normal; text-wrap:balance } }
 </style>
   <link rel="stylesheet" href="solar-terms.css">
   <script defer src="solar-terms.js"></script>
