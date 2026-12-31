@@ -42,8 +42,9 @@
 .quiz-section .text-link { font-size:.75rem; letter-spacing:.1em }
 .quiz-section .text-link:hover { color:var(--clay) }
 
-#quiz-results { margin:clamp(44px,5vw,80px) auto 0 }
+#quiz-results { width:100%; max-width:72rem; margin:clamp(44px,5vw,80px) auto 0 }
 .quiz-section h2 { font-size:clamp(2rem,3.35vw,3.5rem); text-wrap:balance }
+.reading-header { width:100%; max-width:72rem; margin-inline:auto }
 .reading-header h2 { margin-top:12px; outline:none }
 .reading-header .quiz-hint { max-width:74ch; margin-inline:auto }
 .reading-header .text-link { margin-top:12px; color:var(--clay) }
@@ -90,16 +91,19 @@
 .reading-callout a:hover { color:var(--clay); text-decoration-color:currentColor }
 .reading-callout > p { grid-column:1/-1 }
 .reading-method {
-  max-width:720px; margin:var(--quiz-space) auto 0; padding-inline:clamp(18px,3vw,36px);
-  border:1px solid var(--sand); background:var(--quiz-paper); text-align:left
+  --card-inset:clamp(20px,2.8vw,42px);
+  width:100%; margin:0; border:1px solid var(--sand); border-top:0;
+  background:var(--quiz-paper); text-align:left
 }
-.reading-method summary { padding-block:20px; font-size:1rem }
+.reading-method summary { padding:20px var(--card-inset); font-size:1rem }
 .reading-method summary::after { color:var(--clay) }
-.reading-method p { padding:0 0 16px; line-height:1.75; text-wrap:pretty }
-.reading-method p:last-child { padding-bottom:26px }
+.reading-method-columns { display:grid; grid-template-columns:minmax(0,1fr); gap:1px; border-top:1px solid var(--sand); background:var(--sand) }
+.reading-method-columns > div { min-width:0; padding:clamp(22px,2.5vw,32px) var(--card-inset); background:var(--quiz-paper) }
+.reading-method-columns h3 { margin-bottom:12px; font-size:1.5rem; letter-spacing:-.02em; color:var(--clay) }
+.reading-method p { padding:0; line-height:1.75; text-wrap:pretty }
 
 /* Bracelet recommendations */
-.reading-picks { margin-top:clamp(44px,5vw,80px) }
+.reading-picks { width:100%; max-width:72rem; margin:clamp(44px,5vw,80px) auto 0 }
 .quiz-tiers { display:grid; gap:var(--quiz-space) var(--gap); margin-top:var(--quiz-space); text-align:left }
 .quiz-tiers section { min-width:0; border-top:1px solid var(--sand) }
 .quiz-tiers h3 { margin:16px 0; letter-spacing:.1em }
@@ -115,7 +119,7 @@
 .quiz-piece-actions .secondary { padding:10px 12px; min-height:44px; letter-spacing:.055em }
 .quiz-style-note { margin-top:16px; font-size:.9375rem }
 .quiz-together {
-  margin:var(--quiz-space) auto 0; max-width:46em; padding-top:28px; border-top:1px solid var(--sand);
+  margin:var(--quiz-space) auto 0; width:100%; padding:28px 0 0; border-top:1px solid var(--sand);
   color:var(--clay); font-size:clamp(1.2rem,1.7vw,1.55rem); line-height:1.45; letter-spacing:.01em; text-wrap:balance
 }
 
@@ -131,6 +135,7 @@
   .quiz-piece-actions { margin-top:18px }
 }
 @media(min-width:1100px) {
+  .reading-method-columns { grid-template-columns:repeat(3,minmax(0,1fr)) }
   .quiz-fields { max-width:70rem; grid-template-columns:1.16fr 1fr 1.1fr }
   .quiz-fields .quiz-time { grid-area:2/1/3/-1; width:100%; max-width:24rem; justify-self:center }
   .quiz-tiers { grid-template-columns:repeat(4,minmax(0,1fr)) }

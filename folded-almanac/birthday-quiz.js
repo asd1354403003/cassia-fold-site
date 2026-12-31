@@ -748,19 +748,21 @@
       </div>
       <details class="reading-method">
         <summary>How is my reading calculated?</summary>
-        <p>Each pillar pairs a stem with an animal sign. The stem of your day is your Day Master.
+        <div class="reading-method-columns">
+        <div><h3>Your Chart</h3><p>Each pillar pairs a stem with an animal sign. The stem of your day is your Day Master.
         We count the visible stems and the hidden stems of each sign, giving the month’s sign twice the weight to reflect the season.
-        The supporting element is an interpretation of that balance. It considers how strongly your Day Master is supported and which elements are scarce.</p>
-        <p>We read your personality according to traditional five-element symbolism. We start with your Day Master,
+        The supporting element is an interpretation of that balance. It considers how strongly your Day Master is supported and which elements are scarce.</p></div>
+        <div><h3>Your Personality</h3><p>We read your personality according to traditional five-element symbolism. We start with your Day Master,
         then consider your birth season and the strongest and weakest elements in your chart. Your day’s animal sign shapes the relationship reading.
         To find your dominant pattern, we set aside the Day Master’s own weight and see how the leading element relates to it.
-        We rank scores before rounding and keep tied elements in the order shown in the chart.</p>
-        <p>Solar terms follow the Sun’s position at your birth instant. The year begins at Beginning of Spring and the month changes every other term.
+        We rank scores before rounding and keep tied elements in the order shown in the chart.</p></div>
+        <div><h3>Solar Terms</h3><p>Solar terms follow the Sun’s position at your birth instant. The year begins at Beginning of Spring and the month changes every other term.
         With a city and birth time, we adjust the day and hour for longitude, the local clock offset and the equation of time.
-        Days change at midnight. An approximate or missing time can affect a reading near a boundary.</p>
+        Days change at midnight. An approximate or missing time can affect a reading near a boundary.</p></div>
+        </div>
       </details>
       <section class="reading-picks">
-        <h2>Pieces for your reading</h2>
+        <h2>Pieces for You</h2>
         <div class="quiz-tiers">
           <section><h3 class="eyebrow">Main picks · ${supporting}</h3>
             <div class="quiz-pair">${main.map(product).join('')}</div></section>
