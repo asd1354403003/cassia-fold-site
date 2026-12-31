@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F6F2EA">
   <title>Find Your Element | Cassia Fold</title>
   <link rel="stylesheet" href="storefront.css">
-  <link rel="stylesheet" href="birthday-quiz.css?v=3">
+  <link rel="stylesheet" href="birthday-quiz.css?v=5">
   <link rel="stylesheet" href="nav-quiz.css">
   <link rel="stylesheet" href="solar-terms.css">
   <script defer src="solar-terms.js"></script>
@@ -361,9 +361,14 @@
       <p class="tagline">Discover your balance according to traditional five-element symbolism</p>
       <form id="birthday-form" autocomplete="off">
         <div class="quiz-fields">
-          <label><span class="mono">Birth date</span>
-            <input id="birth-date" type="date" min="1900-01-01" max="2100-12-31" required>
-          </label>
+          <fieldset>
+            <legend class="mono">Birth date</legend>
+            <div class="quiz-date">
+              <select id="birth-month" aria-label="Month" required><option value="">Month</option></select>
+              <select id="birth-day" aria-label="Day" required><option value="">Day</option></select>
+              <select id="birth-year" aria-label="Year" required><option value="">Year</option></select>
+            </div>
+          </fieldset>
           <label><span class="mono">Birth time</span> <small>Optional</small>
             <select id="birth-mode">
               <option value="unknown">I don't know (3-pillar reading)</option>
@@ -371,17 +376,25 @@
               <option value="approx">Approximate time of day</option>
             </select>
           </label>
-          <label class="quiz-time" hidden><span class="mono">Exact time</span>
-            <input id="birth-time" type="time" disabled>
-          </label>
+          <fieldset class="quiz-time" id="birth-exact" hidden disabled>
+            <legend class="mono">Exact time</legend>
+            <div class="quiz-clock">
+              <select id="birth-hour" aria-label="Hour" required><option value="">Hour</option></select>
+              <select id="birth-minute" aria-label="Minute" required><option value="">Minute</option></select>
+              <div class="quiz-period">
+                <label><input type="radio" name="period" value="AM" required><span>AM</span></label>
+                <label><input type="radio" name="period" value="PM" required><span>PM</span></label>
+              </div>
+            </div>
+          </fieldset>
           <label class="quiz-time" hidden><span class="mono">Time of day</span>
-            <select id="birth-block" disabled><option value="">Select a time range</option></select>
+            <select id="birth-block" required disabled><option value="">Select a time range</option></select>
           </label>
           <label><span class="mono">Birthplace</span> <small>Optional</small>
             <select id="birth-city"><option value="">Skip / Not listed (use local clock time)</option></select>
           </label>
         </div>
-        <button type="submit" class="primary" disabled>Reveal my reading</button>
+        <button type="submit" class="primary">Reveal my reading</button>
         <p id="quiz-hint" class="quiz-hint" role="status">Your birth details stay on this device.</p>
         <noscript>Please enable JavaScript to calculate your reading.</noscript>
       </form>
@@ -494,6 +507,6 @@
   </dialog>
   <script src="catalog.js"></script>
   <script src="storefront.js"></script>
-  <script src="birthday-quiz.js?v=3"></script>
+  <script src="birthday-quiz.js?v=5"></script>
 </body>
 </html>

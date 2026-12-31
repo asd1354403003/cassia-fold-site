@@ -240,11 +240,12 @@
     [3, 5], [5, 3, 1], [6, 8, 4], [7], [4, 7, 3], [8, 0]
   ];
   const shares = [[], [10], [7, 3], [6, 3, 1]];
+  const stemWeight = 10;
 
   function balance(pillars) {
     const scores = [0, 0, 0, 0, 0];
     pillars.forEach(({stem, branch}, index) => {
-      scores[elementOf(stem)] += 10;
+      scores[elementOf(stem)] += stemWeight;
       const hidden = hiddenStems[branch];
       hidden.forEach((s, i) => {
         scores[elementOf(s)] += shares[hidden.length][i] * (index === 1 ? 2 : 1);
@@ -268,62 +269,220 @@
     const strong = support >= (rooted ? 0.43 : 0.5);
     const roles = strong ? [1, 2, 3] : [4, 0];
     const best = roles.reduce((a, b) => scores[(self + b) % 5] < scores[(self + a) % 5] ? b : a);
-    return { percentages, season: elements[season], supporting: elements[(self + best) % 5], role: best };
+    return { scores, percentages, season: elements[season], supporting: elements[(self + best) % 5], role: best };
   }
 
   // Editorial portraits in stem order. Style and structure rank the last pick.
   const portraits = [
     {
       style: 'bold', structure: 'defined',
+      nature: 'You like to know what you stand for before you decide where to put your energy.',
+      strength: 'People can count on you to speak up for a good idea even when it’s unpopular.',
+      affection: 'You show your loyalty by turning up for the hard parts as readily as the celebrations.',
+      work: 'A project you can guide from the first sketch to the finished piece holds your interest.',
       copy: 'Yang Wood is the trunk that gives a tree its height. You may be the one who keeps a long project growing, remembering the shape you saw for it at the very beginning.',
       reason: 'A bold line of color echoes the upright, steady presence of Yang Wood.'
     },
     {
       style: 'soft', structure: 'layered',
+      nature: 'You’re curious about how people fit together and what each person needs to feel at ease.',
+      strength: 'In a disagreement, you can often find a compromise that still feels generous to both sides.',
+      affection: 'You make room for someone in your life by weaving their favorite things into your own routines.',
+      work: 'You do some of your best thinking with a colleague who sees the problem differently.',
       copy: 'Yin Wood grows like a vine, finding an opening in a crowded garden. You may have a gift for changing course gently and drawing people together along the way.',
       reason: 'Soft shifts in tone follow the supple curves associated with Yin Wood.'
     },
     {
       style: 'luminous', structure: 'defined',
+      nature: 'Half the fun of discovering something new is knowing exactly who would love to hear about it.',
+      strength: 'You know how to give someone credit in a way that makes the whole room take notice.',
+      affection: 'A person you love can usually hear the pride in your voice when you tell their stories.',
+      work: 'Having a real audience in mind helps you decide which parts of a project deserve the most attention.',
       copy: 'Yang Fire is sunlight spreading across a room. Your enthusiasm may be most visible when you draw someone new into a conversation or give a quiet idea an audience.',
       reason: 'Light across a bright strand gives Yang Fire’s open, sunny quality a visible form.'
     },
     {
       style: 'warm', structure: 'layered',
+      nature: 'When something captures your imagination, you can spend a whole evening following a single thread.',
+      strength: 'You have a gift for finding the example that makes a difficult idea click for someone else.',
+      affection: 'You might save a passage from a book for weeks until you can read it aloud together.',
+      work: 'A stretch of uninterrupted time lets you follow a hunch far enough to see what it’s worth.',
       copy: 'Yin Fire is the small flame of a reading lamp. You may prefer the intimacy of a long conversation, noticing the one detail that brings a whole story into focus.',
       reason: 'Warm color held in small beads recalls the concentrated glow of Yin Fire.'
     },
     {
       style: 'deep', structure: 'tonal',
+      nature: 'You tend to weigh a choice by asking how you’ll feel about it several years from now.',
+      strength: 'You can listen to several sides of a dispute without losing sight of what’s fair.',
+      affection: 'You make a point of keeping the small promises that are easy to overlook.',
+      work: 'Clear expectations at the outset give you the confidence to make decisions when circumstances change.',
       copy: 'Yang Earth takes the form of a mountain, a familiar outline even from a distance. You may give a group a sense of direction simply by holding steady while plans change.',
       reason: 'A deep palette gives the strand the visual weight of Yang Earth’s mountain.'
     },
     {
       style: 'natural', structure: 'layered',
+      nature: 'You take pleasure in making a place feel welcoming, often before anyone else arrives.',
+      strength: 'You can tell when a beginner needs a little help and when to let them try alone.',
+      affection: 'Your care often takes a practical form, like leaving a meal ready after a long trip.',
+      work: 'It matters to you to see how people use what you’ve made once it leaves your hands.',
       copy: 'Yin Earth is garden soil, rich with the traces of earlier seasons. You may find particular satisfaction in the small, repeated acts of care that help another person’s work take shape.',
       reason: 'Colors drawn from the garden suit the cultivated, tactile character of Yin Earth.'
     },
     {
       style: 'bold', structure: 'contrasting',
+      nature: 'You respect candor and tend to feel closest to people who will give you an honest answer.',
+      strength: 'You can put a difficult question on the table in a way that gets people talking.',
+      affection: 'When someone you love needs an ally, you’re willing to be the first to speak up.',
+      work: 'A tough problem with a clear test of success can keep you absorbed for hours.',
       copy: 'Yang Metal is the edge of a well-made tool. When a decision feels tangled, you may be quick to see what can be cut away and which part deserves a firmer commitment.',
       reason: 'A decisive band of color suits the clean, purposeful lines of Yang Metal.'
     },
     {
       style: 'pale', structure: 'defined',
+      nature: 'You’re drawn to signs of care that most people never see, like a beautifully finished seam inside a coat.',
+      strength: 'You can show someone exactly what works in an early draft and why it’s worth keeping.',
+      affection: 'You might track down a particular edition of a book someone mentioned in passing.',
+      work: 'Your eye for detail is especially useful when several people’s contributions need to feel like a whole.',
       copy: 'Yin Metal is a fine piece of silver, its character revealed by the last pass of the polishing cloth. You may notice a change of proportion or a carefully chosen word long before anyone else does.',
       reason: 'Pale tones let the fine edges of each bead stand out, a detail in keeping with Yin Metal.'
     },
     {
       style: 'cool', structure: 'contrasting',
+      nature: 'A subject can hold your interest for years if you keep finding new ways into it.',
+      strength: 'You can borrow a solution from one field and see how to make it useful in another.',
+      affection: 'You bring a sense of adventure to ordinary days, even if it’s just taking a new way home together.',
+      work: 'You enjoy the part of a project when two teams finally get to compare notes.',
       copy: 'Yang Water is a river broad enough to hold many currents. You may enjoy moving between different circles, carrying an idea from one conversation into another where it takes on fresh meaning.',
       reason: 'Cool color carried around the wrist mirrors the broad, continuous movement of Yang Water.'
     },
     {
       style: 'soft', structure: 'translucent',
+      nature: 'You’re drawn to the stories behind familiar things, like the history of a much-loved object.',
+      strength: 'You can hear a tentative suggestion in a crowded discussion and bring it back at just the right moment.',
+      affection: 'You often remember to ask how something turned out long after everyone else has forgotten.',
+      work: 'A chance to think on paper helps you put your most original observations into words.',
       copy: 'Yin Water is the mist that settles on leaves before dawn. You may be especially attentive to pauses and changes in tone, giving an unspoken thought time to surface.',
       reason: 'A soft palette lets light linger along the strand, like mist in the imagery of Yin Water.'
     }
   ];
+
+  // The solar month and local day both use the same animal sign order as the pillars.
+  const seasonNotes = [
+    'Midwinter brings out a reflective side that enjoys returning to an old question with fresh eyes.',
+    'Late winter lends you patience for preparations that no one else will see.',
+    'Early spring brings out your willingness to be a beginner again.',
+    'The liveliness of mid-spring shows in the pleasure you take in making new acquaintances.',
+    'Late spring adds a practical streak, often turning a passing interest into a regular pursuit.',
+    'Early summer brings out your sociable side, especially in the company of other enthusiasts.',
+    'Midsummer adds a playful streak that comes out when you have an audience.',
+    'Late summer lends you an appreciation for skills that take years of practice.',
+    'Early autumn lends you a taste for experiments with tools and materials.',
+    'Mid-autumn sharpens your sense of what’s worth collecting and what you can let go.',
+    'Late autumn brings out a protective streak toward the people and places you know well.',
+    'Early winter lends a vivid inner life to even your most ordinary routines.'
+  ];
+  const relationshipNotes = [
+    'A private joke that survives for years can mean as much to you as a grand gesture.',
+    'Trust grows for you in the everyday rhythm of doing ordinary things side by side.',
+    'You feel close to someone who takes your ambitions seriously and has dreams of their own.',
+    'It matters to you that even a hard conversation can be held with tenderness.',
+    'You’re drawn to the excitement of imagining a future together in vivid detail.',
+    'You tend to open up in private, when a conversation can take its time.',
+    'You appreciate a bond with room for separate adventures and stories to swap afterward.',
+    'A familiar song or a dish you’ve made together can hold a whole chapter of a relationship for you.',
+    'You feel a spark with someone who can turn a minor mishap into a story you both laugh about.',
+    'You feel seen when someone notices the effort behind a small gesture.',
+    'You value a partner who will stand by you in public and speak frankly in private.',
+    'You feel at home with someone who makes it easy to let your guard down and be silly.'
+  ];
+
+  // Each quieter element has a specific suggestion for each possible leading element.
+  const elementNotes = {
+    Wood: {
+      strength: 'Wood gives you an eye for potential in a person or project that others might pass over.',
+      watch: 'With Wood quiet in your chart, a familiar approach can be hard to give up.',
+      practice: {
+        Fire: 'Invite a newcomer to show you how they would tackle the same problem.',
+        Earth: 'Try changing just one part of a routine you’ve kept for years.',
+        Metal: 'Make a second sketch before you start perfecting the first.',
+        Water: 'Visit a place you know well with someone who’s seeing it for the first time.'
+      }
+    },
+    Fire: {
+      strength: 'Fire lends you a feel for the moment when a group needs a little encouragement.',
+      watch: 'When Fire is less prominent, others may miss how excited you are about an idea.',
+      practice: {
+        Wood: 'Tell a friend what you love about their idea before suggesting where they could take it.',
+        Earth: 'When you offer to help, say what makes you glad to be involved.',
+        Metal: 'Point out a detail you admire before offering a correction.',
+        Water: 'If a conversation stays with you, send a note to say why.'
+      }
+    },
+    Earth: {
+      strength: 'Earth gives you patience for the long stretch between a promising start and a finished piece.',
+      watch: 'With less Earth in the mix, small commitments can get lost in a busy week.',
+      practice: {
+        Wood: 'Give an unfinished task a place on the calendar before you take on a new project.',
+        Fire: 'Before a lively gathering breaks up, write down anything you volunteered to do.',
+        Metal: 'Leave a little space in a detailed plan for the errands that rarely make the list.',
+        Water: 'Pair a task you keep putting off with something you already do every morning.'
+      }
+    },
+    Metal: {
+      strength: 'Metal brings a knack for separating the heart of a problem from the distractions around it.',
+      watch: 'When Metal is quiet, it can be tempting to leave too many options open.',
+      practice: {
+        Wood: 'Choose one idea to try this week and save the others for later.',
+        Fire: 'Let the first rush of excitement pass before you decide which invitation to accept.',
+        Earth: 'Decide how much time you can give before you offer a hand.',
+        Water: 'Set a date to choose between the possibilities you’ve been turning over.'
+      }
+    },
+    Water: {
+      strength: 'Water brings a knack for picking up on a shift in mood while there’s still time to respond.',
+      watch: 'With Water quiet in your chart, you may feel pressure to have an answer right away.',
+      practice: {
+        Wood: 'Let a new idea sit overnight before turning it into a plan.',
+        Fire: 'In a lively conversation, leave a beat for the person who’s still gathering their thoughts.',
+        Earth: 'When a friend brings you a problem, ask what they’ve tried before you offer a solution.',
+        Metal: 'Give a first draft a day to rest before you decide which lines to cut.'
+      }
+    }
+  };
+
+  // Offsets from the Day Master in the generating cycle. Both polarities share a pattern.
+  const patterns = [
+    { name: 'Independence and peers', work: 'A team of equals suits you, especially when everyone has room to make their own decisions.' },
+    { name: 'Expression', work: 'You often discover what you think by making a first version that others can see or hear.' },
+    { name: 'Resources and enterprise', work: 'You’re quick to see what a team could make with the time and materials already at hand.' },
+    { name: 'Structure and responsibility', work: 'You notice when an important task has no clear owner and help the group decide who will take it on.' },
+    { name: 'Learning and support', work: 'For you, part of the pleasure of mastering a skill is finding a way to pass it on.' }
+  ];
+
+  function personalityReading({pillars, scores}) {
+    const [, month, day] = pillars;
+    const portrait = portraits[day.stem];
+    // Rank raw weights from high to low, keeping chart order for ties at either end.
+    const strongest = elements[scores.indexOf(Math.max(...scores))];
+    const weakest = elements[scores.lastIndexOf(Math.min(...scores))];
+    const quiet = elementNotes[weakest];
+    // The Day Master is the reference for the other stems, including those in its own sign.
+    const self = elementOf(day.stem);
+    const others = scores.slice();
+    others[self] -= stemWeight;
+    const dominant = others.indexOf(Math.max(...others));
+    const pattern = patterns[(dominant - self + 5) % 5];
+    return {
+      pattern: pattern.name,
+      sections: [
+        ['Your Nature', portrait.nature, seasonNotes[month.branch]],
+        ['Strengths', elementNotes[strongest].strength, portrait.strength],
+        ['Watch For', quiet.watch, quiet.practice[strongest]],
+        ['In Relationships', relationshipNotes[day.branch], portrait.affection],
+        ['At Work', pattern.work, portrait.work]
+      ]
+    };
+  }
 
   // Keep the shop's featured order when style scores tie.
   const tags = {
@@ -366,8 +525,28 @@
   const form = document.getElementById('birthday-form');
   const results = document.getElementById('quiz-results');
   const field = id => document.getElementById('birth-' + id);
-  const mode = field('mode'), time = field('time'), block = field('block'), place = field('city');
+  const month = field('month'), day = field('day'), year = field('year');
+  const hour = field('hour'), minute = field('minute');
+  const mode = field('mode'), exact = field('exact'), block = field('block'), place = field('city');
   const pad = n => String(n).padStart(2, '0');
+  ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December'].forEach((name, i) => month.add(new Option(name, i + 1)));
+  for (let y = 2100; y >= 1900; y--) year.add(new Option(y, y));
+  for (let h = 1; h <= 12; h++) hour.add(new Option(h, h));
+  for (let m = 0; m < 60; m++) minute.add(new Option(pad(m), pad(m)));
+
+  function updateDays() {
+    // Allow February 29 while the year is undecided. UTC day zero ends the prior month.
+    const limit = month.value ? new Date(Date.UTC(Number(year.value) || 2000, Number(month.value), 0)).getUTCDate() : 31;
+    if (Number(day.value) > limit) day.value = '';
+    while (day.length > limit + 1) day.remove(day.length - 1);
+    while (day.length <= limit) day.add(new Option(day.length, day.length));
+  }
+  updateDays();
+  month.addEventListener('change', updateDays);
+  year.addEventListener('change', updateDays);
+  window.addEventListener('pageshow', updateDays);
+
   const clock = hour => `${hour % 12 || 12}:00 ${hour % 24 < 12 ? 'AM' : 'PM'}`;
   ['Midnight', 'Pre-dawn', 'Early morning', 'Dawn', 'Morning', 'Late morning',
     'Midday', 'Early afternoon', 'Afternoon', 'Late afternoon', 'Evening', 'Late evening']
@@ -386,24 +565,26 @@
   }
 
   function selectMode() {
-    for (const control of [time, block]) {
-      const active = mode.value === (control === time ? 'exact' : 'approx');
-      control.required = active;
-      control.disabled = control.parentElement.hidden = !active;
-    }
+    exact.disabled = exact.hidden = mode.value !== 'exact';
+    block.disabled = block.parentElement.hidden = mode.value !== 'approx';
+  }
+  function birthMinutes() {
+    if (mode.value === 'unknown') return null;
+    if (mode.value === 'approx') return Number(block.value);
+    const hours = Number(hour.value) % 12 + (form.elements.period.value === 'PM' ? 12 : 0);
+    return hours * 60 + Number(minute.value);
   }
   selectMode();
   mode.addEventListener('change', selectMode);
   window.addEventListener('pageshow', selectMode);
   const hint = document.getElementById('quiz-hint');
-  form.querySelector('button').disabled = false;
-  const resetHint = () => { hint.textContent = 'Your birth details stay on this device.'; };
-  resetHint();
-  form.addEventListener('input', () => {
+  const defaultHint = hint.textContent;
+  function clearReading() {
     results.hidden = true;
     results.replaceChildren();
-    resetHint();
-  });
+    hint.textContent = defaultHint;
+  }
+  form.addEventListener('input', clearReading);
 
   const symbol = name => `<span lang="zh">${elementCharacters[name]}</span>`;
   const elementLabel = name => `${name} · ${symbol(name)}`;
@@ -466,6 +647,21 @@
   const together = 'If you and a partner or family member share an element or solar term, choose complementary pieces from that collection. A shared color in two different shades makes a quiet matching set.';
   const pillarLabels = ['Year', 'Month', 'Day', 'Hour'];
 
+  function personalityCard(chart) {
+    const {pattern, sections} = personalityReading(chart);
+    return `<section class="reading-personality" aria-labelledby="personality-title">
+      <header>
+        <h3 id="personality-title">Your Personality</h3>
+        <p class="serif"><span class="eyebrow">Dominant pattern</span> ${pattern}</p>
+      </header>
+      ${sections.map(([title, first, second]) => `
+        <div>
+          <h4>${title}</h4>
+          <p>${first} ${second}</p>
+        </div>`).join('')}
+    </section>`;
+  }
+
   function showReading(chart, city) {
     const {pillars, percentages, supporting} = chart;
     const term = pad(chart.term);
@@ -506,6 +702,7 @@
               <span class="mono">${percentages[i]}%</span></li>`).join('')}
           </ul>
         </section>
+        ${personalityCard(chart)}
         <section class="reading-callout">
           ${seal(supporting)}
           <div><h3 class="eyebrow">Your Supporting Element</h3>
@@ -524,6 +721,10 @@
         <p>Each pillar pairs a stem with an animal sign. The stem of your day is your Day Master.
         We count the visible stems and the hidden stems of each sign, giving the month’s sign twice the weight to reflect the season.
         The supporting element is an interpretation of that balance. It considers how strongly your Day Master is supported and which elements are scarce.</p>
+        <p>We read your personality according to traditional five-element symbolism. We start with your Day Master,
+        then consider your birth season and the strongest and weakest elements in your chart. Your day’s animal sign shapes the relationship reading.
+        To find your dominant pattern, we set aside the Day Master’s own weight and see how the leading element relates to it.
+        We rank scores before rounding and keep tied elements in the order shown in the chart.</p>
         <p>Solar terms follow the Sun’s position at your birth instant. The year begins at Beginning of Spring and the month changes every other term.
         With a city and birth time, we adjust the day and hour for longitude, the local clock offset and the equation of time.
         Days change at midnight. An approximate or missing time can affect a reading near a boundary.</p>
@@ -547,11 +748,10 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const minutes = mode.value === 'unknown' ? null :
-      mode.value === 'exact' ? time.valueAsNumber / 60000 : Number(block.value);
+    const date = `${year.value}-${pad(month.value)}-${pad(day.value)}`;
     const city = cities.find(c => c.name === place.value);
     try {
-      showReading(calculate(field('date').value, minutes, city), city);
+      showReading(calculate(date, birthMinutes(), city), city);
     } catch (error) {
       if (!(error instanceof RangeError)) throw error;
       hint.textContent = error.message;
