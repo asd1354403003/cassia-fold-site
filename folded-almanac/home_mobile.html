@@ -123,10 +123,9 @@ img,fieldset { border:0 }
 .nav-shop .nav-panel a:first-child { border-bottom:1px solid var(--sand); padding-bottom:14px; margin-bottom:4px }
 .nav-intention { position:static }
 .nav-intention .nav-panel {
-  left:50%; transform:translateX(-50%); width:min(100%,75rem); padding:10px clamp(20px,2cqw,34px) 28px;
+  left:50%; transform:translateX(-50%); width:min(100%,75rem); padding:20px clamp(20px,2cqw,34px) 28px;
   display:grid; grid-template-columns:9.5rem minmax(0,1fr); gap:18px clamp(20px,2.2cqw,36px)
 }
-.nav-intention .nav-panel > a:first-child { grid-column:1 / -1; padding-bottom:14px; border-bottom:1px solid var(--sand) }
 .nav-elements a { display:flex; align-items:center; justify-content:space-between }
 .nav-elements :lang(zh) { font-size:1.125rem; color:var(--clay) }
 .nav-panel .nav-elements { padding-right:26px; border-right:1px solid var(--sand) }
@@ -495,6 +494,7 @@ body.landing .collection-heading img.seal { display:none }
 
 .tagline { font-family:"EB Garamond",Georgia,serif !important; font-style:italic; letter-spacing:.05em }
 </style>
+  <link rel="stylesheet" href="nav-quiz.css">
   <link rel="stylesheet" href="solar-terms.css">
   <script defer src="solar-terms.js"></script>
   <meta name="description" content="Wear the glow of the soul. Embrace the breath of the seasons. Natural stone bracelets inspired by the Five Elements and the 24 Solar Terms.">
@@ -532,7 +532,41 @@ body.landing .collection-heading img.seal { display:none }
     <ellipse cx="82" cy="45" rx="2.6" ry="1.8" transform="rotate(-25 82 45)"/>
     <ellipse cx="76" cy="50" rx="2.7" ry="1.9" transform="rotate(20 76 50)"/>
     <ellipse cx="42" cy="70" rx="1.6" ry="2.6" transform="rotate(-35 42 70)"/>
-    </g></symbol></svg>
+    </g></symbol>
+  <defs>
+    <path id="glint" d="M0-6Q0 0 4 0Q0 0 0 6Q0 0-4 0Q0 0 0-6Z"/>
+    <g id="bud">
+      <path d="M0 0Q-10-9 0-19Q9-8 0 0ZM0 0Q3-10-2-14M-5-10Q-4-5 1-4"/>
+    </g>
+
+    <!-- The five elements -->
+    <g id="mark-Wood">
+      <path d="M58 96Q52 58 68 37M56 73L40 56M57 76L71 67M57 86Q49 82 43 84M55 89L47 94M58 91L68 95M57 87Q64 82 74 84"/>
+      <use href="#leaf" transform="translate(58 67) rotate(-123) scale(.77 1.05)"/>
+      <use href="#leaf" transform="translate(62 49) rotate(-35) scale(.68 1.02)"/>
+      <use href="#leaf" transform="translate(57 75) rotate(-13) scale(.78 1.05)"/>
+      <use href="#bud" transform="translate(65 44) rotate(-12)"/>
+    </g>
+    <g id="mark-Fire">
+      <path d="M61 96C27 91 23 66 42 47C40 58 46 59 46 62C41 44 66 39 56 21C79 31 70 53 80 54Q84 48 81 42C105 76 80 93 61 96Z"/>
+      <path d="M60 96C39 85 41 71 54 56Q63 46 63 37C75 57 55 65 72 77Q82 68 78 60C93 76 75 93 60 96ZM60 96C71 86 53 82 60 68Q46 85 60 96ZM42 80Q34 73 38 61M72 37Q77 43 77 50"/>
+      <use href="#glint" x="40" y="37"/><use href="#glint" x="88" y="64"/>
+    </g>
+    <g id="mark-Earth">
+      <circle cx="69" cy="44" r="14"/><path d="M64 44H93M61 48H81M30 54H51M34 50H47"/>
+      <path d="M22 72L51 43L77 69M60 52L66 49L95 72M39 55L44 57L51 52L59 58L63 55M53 60L42 72M55 64L48 71M24 74Q41 69 59 75T95 75M29 80Q41 76 57 81T88 82M38 86Q46 84 56 88T77 89"/>
+    </g>
+    <g id="mark-Metal">
+      <path d="M60 20L88 32L100 60L88 88L60 100L32 88L20 60L32 32ZM60 20L100 60L60 100L20 60ZM32 32H88V88H32ZM60 32L88 60L60 88L32 60Z"/>
+      <path d="M60 39Q60 60 81 60Q60 60 60 81Q60 60 39 60Q60 60 60 39Z"/>
+      <circle cx="60" cy="60" r="12"/><path d="M32 32L50 50M70 70L88 88M88 32L70 50M50 70L32 88"/>
+    </g>
+    <g id="mark-Water">
+      <path d="M21 67C43 65 42 27 72 32C85 34 91 46 86 55C83 39 61 44 65 58C68 70 90 73 99 65M24 73C47 70 47 32 75 38M29 78C53 74 50 43 69 43M35 83C56 74 52 60 60 53Q59 81 94 73M42 88Q56 81 60 68Q68 85 88 80M51 91Q62 79 74 89"/>
+      <circle cx="42" cy="40" r="2.4"/><circle cx="35" cy="50" r="1.7"/><circle cx="51" cy="29" r="1.6"/>
+    </g>
+  </defs>
+  </svg>
   <header class="masthead" id="top">
     <div class="ship">Free US shipping on orders $75+</div>
     <nav class="wrap nav" aria-label="Main">
@@ -543,7 +577,17 @@ body.landing .collection-heading img.seal { display:none }
         <div class="nav-dropdown nav-intention">
           <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="intention-links">By Intention</button>
           <div class="nav-panel" id="intention-links" hidden>
-            <a href="shop.html#birthday-quiz">Find Your Element by Birthday</a>
+            <a class="nav-quiz" href="shop.html#birthday-quiz">
+              <svg class="nav-quiz-marks" aria-hidden="true" viewBox="0 0 620 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#mark-Wood"/><use href="#mark-Fire" x="125"/><use href="#mark-Earth" x="250"/>
+                <use href="#mark-Metal" x="375"/><use href="#mark-Water" x="500"/>
+              </svg>
+              <span class="nav-quiz-copy">
+                <span class="nav-quiz-title">Find Your Element</span>
+                <span class="nav-quiz-subline">Enter your birthday to discover your five-element balance</span>
+              </span>
+              <span class="nav-quiz-cta">Take the Quiz →</span>
+            </a>
             <div class="nav-elements">
               <a class="eyebrow heading-link" href="learn.html#five-elements">Five Elements</a>
               <a href="shop.html?element=Wood">Wood <span lang="zh">木</span></a>
@@ -751,7 +795,17 @@ body.landing .collection-heading img.seal { display:none }
         <details>
           <summary>By Intention</summary>
           <div class="menu-links">
-            <a href="shop.html#birthday-quiz" data-close>Find Your Element by Birthday</a>
+            <a class="nav-quiz" href="shop.html#birthday-quiz" data-close>
+              <svg class="nav-quiz-marks" aria-hidden="true" viewBox="0 0 620 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#mark-Wood"/><use href="#mark-Fire" x="125"/><use href="#mark-Earth" x="250"/>
+                <use href="#mark-Metal" x="375"/><use href="#mark-Water" x="500"/>
+              </svg>
+              <span class="nav-quiz-copy">
+                <span class="nav-quiz-title">Find Your Element</span>
+                <span class="nav-quiz-subline">Enter your birthday to discover your balance</span>
+              </span>
+              <span class="nav-quiz-cta">Take the Quiz →</span>
+            </a>
             <details>
               <summary><a class="heading-link" href="learn.html#five-elements" data-close>Five Elements</a></summary>
               <div class="nav-elements">
