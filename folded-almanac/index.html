@@ -123,9 +123,10 @@ img,fieldset { border:0 }
 .nav-shop .nav-panel a:first-child { border-bottom:1px solid var(--sand); padding-bottom:14px; margin-bottom:4px }
 .nav-intention { position:static }
 .nav-intention .nav-panel {
-  left:50%; transform:translateX(-50%); width:min(100%,75rem); padding:26px clamp(20px,2vw,34px) 28px;
-  display:grid; grid-template-columns:9.5rem minmax(0,1fr); gap:clamp(20px,2.2vw,36px)
+  left:50%; transform:translateX(-50%); width:min(100%,75rem); padding:10px clamp(20px,2vw,34px) 28px;
+  display:grid; grid-template-columns:9.5rem minmax(0,1fr); gap:18px clamp(20px,2.2vw,36px)
 }
+.nav-intention .nav-panel > a:first-child { grid-column:1 / -1; padding-bottom:14px; border-bottom:1px solid var(--sand) }
 .nav-elements a { display:flex; align-items:center; justify-content:space-between }
 .nav-elements :lang(zh) { font-size:1.125rem; color:var(--clay) }
 .nav-panel .nav-elements { padding-right:26px; border-right:1px solid var(--sand) }
@@ -539,6 +540,7 @@ body.landing .collection-heading img.seal { display:none }
         <div class="nav-dropdown nav-intention">
           <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="intention-links">By Intention</button>
           <div class="nav-panel" id="intention-links" hidden>
+            <a href="shop.html#birthday-quiz">Find Your Element by Birthday</a>
             <div class="nav-elements">
               <a class="eyebrow heading-link" href="learn.html#five-elements">Five Elements</a>
               <a href="shop.html?element=Wood">Wood <span lang="zh">木</span></a>
@@ -746,6 +748,7 @@ body.landing .collection-heading img.seal { display:none }
         <details>
           <summary>By Intention</summary>
           <div class="menu-links">
+            <a href="shop.html#birthday-quiz" data-close>Find Your Element by Birthday</a>
             <details>
               <summary><a class="heading-link" href="learn.html#five-elements" data-close>Five Elements</a></summary>
               <div class="nav-elements">

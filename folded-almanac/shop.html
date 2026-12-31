@@ -116,9 +116,10 @@ img,fieldset { border:0 }
 .nav-shop .nav-panel a:first-child { border-bottom:1px solid var(--sand); padding-bottom:14px; margin-bottom:4px }
 .nav-intention { position:static }
 .nav-intention .nav-panel {
-  left:50%; transform:translateX(-50%); width:min(100%,75rem); padding:26px clamp(20px,2vw,34px) 28px;
-  display:grid; grid-template-columns:9.5rem minmax(0,1fr); gap:clamp(20px,2.2vw,36px)
+  left:50%; transform:translateX(-50%); width:min(100%,75rem); padding:10px clamp(20px,2vw,34px) 28px;
+  display:grid; grid-template-columns:9.5rem minmax(0,1fr); gap:18px clamp(20px,2.2vw,36px)
 }
+.nav-intention .nav-panel > a:first-child { grid-column:1 / -1; padding-bottom:14px; border-bottom:1px solid var(--sand) }
 .nav-elements a { display:flex; align-items:center; justify-content:space-between }
 .nav-elements :lang(zh) { font-size:1.125rem; color:var(--clay) }
 .nav-panel .nav-elements { padding-right:26px; border-right:1px solid var(--sand) }
@@ -969,6 +970,7 @@ body.landing .collection-heading img.seal { display:none }
         <div class="nav-dropdown nav-intention">
           <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="intention-links">By Intention</button>
           <div class="nav-panel" id="intention-links" hidden>
+            <a href="shop.html#birthday-quiz">Find Your Element by Birthday</a>
             <div class="nav-elements">
               <a class="eyebrow heading-link" href="learn.html#five-elements">Five Elements</a>
               <a href="shop.html?element=Wood">Wood <span lang="zh">木</span></a>
@@ -1295,6 +1297,7 @@ body.landing .collection-heading img.seal { display:none }
         <details>
           <summary>By Intention</summary>
           <div class="menu-links">
+            <a href="shop.html#birthday-quiz" data-close>Find Your Element by Birthday</a>
             <details>
               <summary><a class="heading-link" href="learn.html#five-elements" data-close>Five Elements</a></summary>
               <div class="nav-elements">
@@ -1857,18 +1860,19 @@ const axis = params.has('term') ? 'term' : params.has('element') ? 'element' :
   Object.hasOwn(seasons, params.get('season')) ? 'season' : 'all';
 showCollection(axis, params.get(axis));
 
-// Native fragment navigation handles scrolling and respects reduced motion.
+// Only the shop loads the quiz. Scrolling near it should preload without jumping.
 (() => {
   const section = $('#birthday-quiz');
+  const quizHash = '#' + section.id;
   let observer, script, style;
   function loadQuiz() {
     if (script) return;
     observer?.disconnect();
     style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = 'birthday-quiz.css';
+    style.href = 'birthday-quiz.css?v=2';
     script = document.createElement('script');
-    script.src = 'birthday-quiz.js';
+    script.src = 'birthday-quiz.js?v=2';
     script.onerror = () => {
       script.remove();
       style.remove();
@@ -1877,10 +1881,30 @@ showCollection(axis, params.get(axis));
     };
     document.head.append(style, script);
   }
-  const checkHash = () => { if (location.hash === '#birthday-quiz') loadQuiz(); };
-  window.addEventListener('hashchange', checkHash);
+  function alignQuiz() {
+    if (location.hash === quizHash) section.scrollIntoView({ behavior: 'instant' });
+  }
+  function openQuiz() {
+    if (location.hash !== quizHash) return;
+    loadQuiz();
+    requestAnimationFrame(alignQuiz);
+  }
+  window.addEventListener('hashchange', openQuiz);
+  // Correct the initial fragment position once the catalog and fonts have settled.
+  window.addEventListener('load', async () => {
+    if (location.hash !== quizHash) return;
+    await document.fonts.ready;
+    requestAnimationFrame(alignQuiz);
+  }, { once: true });
   document.addEventListener('click', event => {
-    if (section.contains(event.target) || event.target.closest('a[href="#birthday-quiz"]')) loadQuiz();
+    if (section.contains(event.target)) loadQuiz();
+    const link = event.target.closest('a[href="shop.html#birthday-quiz"], a[href="#birthday-quiz"]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    // Keep the current filter. Re-selecting the same fragment fires no hashchange.
+    if (location.hash === quizHash) openQuiz();
+    else location.hash = quizHash;
   });
   section.addEventListener('focusin', loadQuiz);
   if ('IntersectionObserver' in window) {
@@ -1889,7 +1913,7 @@ showCollection(axis, params.get(axis));
     }, { rootMargin: '250px' });
     observer.observe(section);
   }
-  checkHash();
+  openQuiz();
 })();
   </script>
 </body>

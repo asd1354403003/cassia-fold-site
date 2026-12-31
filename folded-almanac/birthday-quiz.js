@@ -84,63 +84,84 @@
     return { year: 1900 + Math.floor(index / 24), month: Math.floor((term - 1) / 2), term };
   }
 
-  // Positive longitudes are east. The third field is standard UTC hours if
-  // a browser lacks historical data for this IANA time zone.
+  // City longitudes in degrees east. Additional coordinates from GeoNames
+  // (https://www.geonames.org/, CC BY 4.0), rounded to 0.001 degrees.
+  // Each IANA zone is paired with standard UTC hours for the historical-data fallback.
+  const eastern = ['America/New_York', -5];
+  const central = ['America/Chicago', -6];
+  const mountain = ['America/Denver', -7];
+  const pacific = ['America/Los_Angeles', -8];
   const cities = [];
-  function region(group, zone, standard, locations) {
+  function region(state, [zone, standard], locations) {
     for (const [name, longitude] of Object.entries(locations)) {
-      cities.push({ group, name, longitude, zone, standard });
+      cities.push({ state, name, longitude, zone, standard });
     }
   }
-  const us = 'United States';
-  region(us, 'America/New_York', -5, {
-    'Atlanta, GA': -84.388, 'Baltimore, MD': -76.612, 'Boston, MA': -71.059,
-    'Buffalo, NY': -78.878, 'Charlotte, NC': -80.843, 'Cincinnati, OH': -84.512,
-    'Cleveland, OH': -81.694, 'Columbus, OH': -82.999, 'Jacksonville, FL': -81.656,
-    'Miami, FL': -80.192, 'New York City, NY': -74.006, 'Newark, NJ': -74.172,
-    'Orlando, FL': -81.379, 'Philadelphia, PA': -75.165, 'Pittsburgh, PA': -79.996,
-    'Portland, ME': -70.256, 'Providence, RI': -71.413, 'Raleigh, NC': -78.638,
-    'Richmond, VA': -77.436, 'Tampa, FL': -82.457, 'Washington, DC': -77.037
+
+  region('Alabama', central, { 'Birmingham, AL': -86.802, 'Huntsville, AL': -86.586, 'Mobile, AL': -88.043 });
+  region('Alaska', ['America/Anchorage', -9], { 'Anchorage, AK': -149.9, 'Fairbanks, AK': -147.716 });
+  region('Alaska', ['America/Juneau', -9], { 'Juneau, AK': -134.42 });
+  region('Arizona', ['America/Phoenix', -7], { 'Phoenix, AZ': -112.074, 'Tucson, AZ': -110.975 });
+  region('Arkansas', central, { 'Fayetteville, AR': -94.157, 'Little Rock, AR': -92.29 });
+  region('California', pacific, {
+    'Fresno, CA': -119.772, 'Long Beach, CA': -118.189, 'Los Angeles, CA': -118.244,
+    'Oakland, CA': -122.271, 'Sacramento, CA': -121.494, 'San Diego, CA': -117.161,
+    'San Francisco, CA': -122.419, 'San Jose, CA': -121.886
   });
-  region(us, 'America/Detroit', -5, { 'Detroit, MI': -83.046 });
-  region(us, 'America/Indiana/Indianapolis', -5, { 'Indianapolis, IN': -86.158 });
-  region(us, 'America/Kentucky/Louisville', -5, { 'Louisville, KY': -85.759 });
-  region(us, 'America/Chicago', -6, {
-    'Austin, TX': -97.743, 'Birmingham, AL': -86.802, 'Chicago, IL': -87.63,
-    'Dallas, TX': -96.797, 'Des Moines, IA': -93.625, 'Fort Worth, TX': -97.331,
-    'Houston, TX': -95.37, 'Kansas City, MO': -94.578, 'Memphis, TN': -90.049,
-    'Milwaukee, WI': -87.907, 'Minneapolis, MN': -93.265, 'Nashville, TN': -86.782,
-    'New Orleans, LA': -90.072, 'Oklahoma City, OK': -97.517, 'Omaha, NE': -95.998,
-    'San Antonio, TX': -98.494, 'St. Louis, MO': -90.2, 'Tulsa, OK': -95.992
+  region('Colorado', mountain, { 'Colorado Springs, CO': -104.821, 'Denver, CO': -104.99 });
+  region('Connecticut', eastern, { 'Bridgeport, CT': -73.189, 'Hartford, CT': -72.685, 'New Haven, CT': -72.928 });
+  region('Delaware', eastern, { 'Dover, DE': -75.524, 'Wilmington, DE': -75.547 });
+  region('District of Columbia', eastern, { 'Washington, DC': -77.037 });
+  region('Florida', eastern, {
+    'Jacksonville, FL': -81.656, 'Miami, FL': -80.192, 'Orlando, FL': -81.379, 'Tampa, FL': -82.457
   });
-  region(us, 'America/Denver', -7, {
-    'Albuquerque, NM': -106.65, 'Denver, CO': -104.99, 'El Paso, TX': -106.485,
-    'Salt Lake City, UT': -111.891
+  region('Georgia', eastern, { 'Atlanta, GA': -84.388, 'Savannah, GA': -81.1 });
+  region('Hawaii', ['Pacific/Honolulu', -10], { 'Hilo, HI': -155.091, 'Honolulu, HI': -157.858 });
+  region('Idaho', ['America/Boise', -7], { 'Boise, ID': -116.202 });
+  region('Illinois', central, { 'Chicago, IL': -87.63 });
+  region('Indiana', ['America/Indiana/Indianapolis', -5], { 'Indianapolis, IN': -86.158 });
+  region('Iowa', central, { 'Des Moines, IA': -93.625 });
+  region('Kansas', central, { 'Kansas City, KS': -94.627, 'Topeka, KS': -95.678, 'Wichita, KS': -97.338 });
+  region('Kentucky', ['America/Kentucky/Louisville', -5], { 'Louisville, KY': -85.759 });
+  region('Louisiana', central, { 'Baton Rouge, LA': -91.187, 'New Orleans, LA': -90.072, 'Shreveport, LA': -93.75 });
+  region('Maine', eastern, { 'Portland, ME': -70.256 });
+  region('Maryland', eastern, { 'Baltimore, MD': -76.612 });
+  region('Massachusetts', eastern, { 'Boston, MA': -71.059 });
+  region('Michigan', ['America/Detroit', -5], { 'Detroit, MI': -83.046, 'Grand Rapids, MI': -85.668 });
+  region('Minnesota', central, { 'Minneapolis, MN': -93.265, 'St. Paul, MN': -93.093 });
+  region('Mississippi', central, { 'Gulfport, MS': -89.093, 'Jackson, MS': -90.185 });
+  region('Missouri', central, { 'Kansas City, MO': -94.578, 'St. Louis, MO': -90.2 });
+  region('Montana', mountain, { 'Billings, MT': -108.501, 'Missoula, MT': -113.994 });
+  region('Nebraska', central, { 'Omaha, NE': -95.998 });
+  region('Nevada', pacific, { 'Las Vegas, NV': -115.14, 'Reno, NV': -119.814 });
+  region('New Hampshire', eastern, { 'Concord, NH': -71.538, 'Manchester, NH': -71.455 });
+  region('New Jersey', eastern, { 'Jersey City, NJ': -74.078, 'Newark, NJ': -74.172 });
+  region('New Mexico', mountain, { 'Albuquerque, NM': -106.65 });
+  region('New York', eastern, { 'Buffalo, NY': -78.878, 'New York City, NY': -74.006, 'Rochester, NY': -77.616 });
+  region('North Carolina', eastern, { 'Charlotte, NC': -80.843, 'Raleigh, NC': -78.638 });
+  region('North Dakota', central, { 'Bismarck, ND': -100.784, 'Fargo, ND': -96.79 });
+  region('Ohio', eastern, { 'Cincinnati, OH': -84.512, 'Cleveland, OH': -81.694, 'Columbus, OH': -82.999 });
+  region('Oklahoma', central, { 'Oklahoma City, OK': -97.517, 'Tulsa, OK': -95.992 });
+  region('Oregon', pacific, { 'Portland, OR': -122.676 });
+  region('Pennsylvania', eastern, { 'Philadelphia, PA': -75.165, 'Pittsburgh, PA': -79.996 });
+  region('Rhode Island', eastern, { 'Providence, RI': -71.413 });
+  region('South Carolina', eastern, { 'Charleston, SC': -79.933, 'Columbia, SC': -81.035, 'Greenville, SC': -82.394 });
+  region('South Dakota', mountain, { 'Rapid City, SD': -103.231 });
+  region('South Dakota', central, { 'Sioux Falls, SD': -96.728 });
+  region('Tennessee', eastern, { 'Knoxville, TN': -83.921 });
+  region('Tennessee', central, { 'Memphis, TN': -90.049, 'Nashville, TN': -86.782 });
+  region('Texas', central, {
+    'Austin, TX': -97.743, 'Dallas, TX': -96.797, 'Fort Worth, TX': -97.331,
+    'Houston, TX': -95.37, 'San Antonio, TX': -98.494
   });
-  region(us, 'America/Boise', -7, { 'Boise, ID': -116.202 });
-  region(us, 'America/Phoenix', -7, { 'Phoenix, AZ': -112.074, 'Tucson, AZ': -110.975 });
-  region(us, 'America/Los_Angeles', -8, {
-    'Las Vegas, NV': -115.14, 'Los Angeles, CA': -118.244, 'Oakland, CA': -122.271,
-    'Portland, OR': -122.676, 'Sacramento, CA': -121.494, 'San Diego, CA': -117.161,
-    'San Francisco, CA': -122.419, 'San Jose, CA': -121.886, 'Seattle, WA': -122.332
-  });
-  region(us, 'America/Anchorage', -9, { 'Anchorage, AK': -149.9 });
-  region(us, 'Pacific/Honolulu', -10, { 'Honolulu, HI': -157.858 });
-  region('China', 'Asia/Shanghai', 8, {
-    Beijing: 116.407, Changsha: 112.939, Chengdu: 104.067, Chongqing: 106.552,
-    Dalian: 121.615, Guangzhou: 113.264, Hangzhou: 120.155, Harbin: 126.642,
-    Kunming: 102.833, Nanjing: 118.797, Qingdao: 120.382, Shanghai: 121.474,
-    Shenyang: 123.432, Shenzhen: 114.058, Suzhou: 120.585, Tianjin: 117.2,
-    Wuhan: 114.305, 'Xi’an': 108.94, Xiamen: 118.09, Zhengzhou: 113.625
-  });
-  region('China', 'Asia/Hong_Kong', 8, { 'Hong Kong': 114.169 });
-  region('China', 'Asia/Macau', 8, { Macao: 113.544 });
-  region('East Asia', 'Asia/Taipei', 8, { Taipei: 121.565, Kaohsiung: 120.301 });
-  region('East Asia', 'Asia/Seoul', 9, { Seoul: 126.978, Busan: 129.076 });
-  region('East Asia', 'Asia/Tokyo', 9, {
-    Tokyo: 139.692, Osaka: 135.502, Kyoto: 135.768, Sapporo: 141.354, Yokohama: 139.638
-  });
-  region('East Asia', 'Asia/Ulaanbaatar', 8, { Ulaanbaatar: 106.917 });
+  region('Texas', mountain, { 'El Paso, TX': -106.485 });
+  region('Utah', mountain, { 'Salt Lake City, UT': -111.891 });
+  region('Vermont', eastern, { 'Burlington, VT': -73.212 });
+  region('Virginia', eastern, { 'Norfolk, VA': -76.285, 'Richmond, VA': -77.436, 'Virginia Beach, VA': -75.978 });
+  region('Washington', pacific, { 'Seattle, WA': -122.332, 'Spokane, WA': -117.429, 'Tacoma, WA': -122.444 });
+  region('West Virginia', eastern, { 'Charleston, WV': -81.633, 'Huntington, WV': -82.445 });
+  region('Wisconsin', central, { 'Madison, WI': -89.401, 'Milwaukee, WI': -87.907 });
+  region('Wyoming', mountain, { 'Casper, WY': -106.313, 'Cheyenne, WY': -104.82 });
 
   const daySeconds = 86400;
   function civilInstant(wall, city) {
@@ -363,10 +384,11 @@
       block.add(new Option(label, i * 120));
     });
 
-  for (const name of [us, 'China', 'East Asia']) {
+  const states = [...new Set(cities.map(city => city.state))].sort();
+  for (const state of states) {
     const group = document.createElement('optgroup');
-    group.label = name;
-    const list = cities.filter(c => c.group === name).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    group.label = state;
+    const list = cities.filter(c => c.state === state).sort((a, b) => a.name.localeCompare(b.name, 'en'));
     for (const city of list) group.append(new Option(city.name, city.name));
     place.append(group);
   }
