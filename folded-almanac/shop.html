@@ -464,6 +464,31 @@ body.landing .collection-heading img.seal { display:none }
 @media(max-width:760px) { .hero-page h1 { font-size:clamp(1.05rem,5vw,2rem); letter-spacing:-.025em; overflow-wrap:anywhere } .hero-page h1 span { white-space:normal; text-wrap:balance } }
 
 .tagline { font-family:"EB Garamond",Georgia,serif !important; font-style:italic; letter-spacing:.05em }
+
+/* The invitation and initial form keep their dimensions before the quiz loads. */
+.collection-links { display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:4px 28px; margin-top:14px }
+.collection-links .show-all { margin-top:0 }
+.birthday-link { display:inline-flex; align-items:center; gap:9px; padding:3px 0; color:var(--clay);
+  font:italic 400 1.3rem/1.35 "EB Garamond",serif; border-bottom:1px solid color-mix(in srgb,currentColor 45%,transparent) }
+.birthday-link:hover { border-color:currentColor }
+.birthday-link svg { width:21px; height:21px }
+.quiz-section { grid-column:1/-1; min-width:0; margin-top:var(--section); text-align:center }
+@media(min-width:761px) { .landing .quiz-section { margin-block:0 var(--section) } }
+.quiz-intro { background:var(--paper); border-block:1px solid var(--sand); padding:clamp(32px,4vw,70px) clamp(16px,4vw,66px) }
+.quiz-marks { width:min(238px,80%); margin:0 auto 16px; color:var(--clay) }
+#quiz-heading { font-size:clamp(2rem,4vw,4rem); text-wrap:balance }
+.quiz-intro .tagline { margin:12px auto 0; max-width:36em; font-size:clamp(1.16rem,1.65vw,1.55rem); line-height:1.35; letter-spacing:.015em; text-wrap:balance }
+.quiz-intro .primary { letter-spacing:.1em }
+.quiz-fields { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; max-width:32rem; margin:32px auto 26px; text-align:left }
+.quiz-fields label { display:block; min-width:0 }
+.quiz-fields small { color:var(--muted); font-size:.8rem; margin-left:5px }
+.quiz-fields :is(input,select) { width:100%; min-width:0; display:block; height:50px; margin-top:7px;
+  border:1px solid var(--sand); padding:0 12px; font:inherit; font-size:1rem; color:inherit; background:transparent }
+@media(min-width:1100px) {
+  .quiz-fields { max-width:70rem; grid-template-columns: .8fr 1fr 1.18fr }
+  .quiz-fields .quiz-time { grid-area:2/2 }
+}
+.quiz-hint { margin-top:14px; color:var(--muted); font-size:.875rem; text-wrap:balance }
 </style>
   <link rel="stylesheet" href="solar-terms.css">
   <script defer src="solar-terms.js"></script>
@@ -1023,7 +1048,13 @@ body.landing .collection-heading img.seal { display:none }
       </svg>
       <h1 id="match-name">All Bracelets</h1>
       <p id="match-note" hidden></p>
-      <a href="shop.html" class="show-all text-link" hidden>See all bracelets</a>
+      <div class="collection-links">
+        <a href="shop.html" class="show-all text-link" hidden>See all bracelets</a>
+        <a class="birthday-link" href="#birthday-quiz">
+          <svg aria-hidden="true" viewBox="-37 -37 74 74" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#sun"/></svg>
+          Find Your Element by Birthday →
+        </a>
+      </div>
     </header>
     <div class="collection-bar wrap">
       <p id="result-count" role="status">Showing all 17 bracelets</p>
@@ -1204,6 +1235,45 @@ body.landing .collection-heading img.seal { display:none }
         <a class="tag" href="shop.html?element=Water">Water · <span lang="zh">水</span></a>
       </article>
     </div>
+    <section id="birthday-quiz" class="quiz-section wrap" aria-labelledby="quiz-heading">
+      <div class="quiz-intro">
+        <svg class="quiz-sprig" width="0" height="0" aria-hidden="true" viewBox="0 0 400 300"><use href="#buds"/></svg>
+        <svg class="quiz-sprig right" width="0" height="0" aria-hidden="true" viewBox="0 0 400 300"><use href="#blooming"/></svg>
+        <svg class="quiz-marks" aria-hidden="true" viewBox="0 0 620 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#mark-Wood"/><use href="#mark-Fire" x="125"/><use href="#mark-Earth" x="250"/>
+          <use href="#mark-Metal" x="375"/><use href="#mark-Water" x="500"/>
+        </svg>
+        <h2 id="quiz-heading">Your Five Elements</h2>
+        <p class="tagline">Discover your balance according to traditional five-element symbolism</p>
+        <form id="birthday-form" autocomplete="off">
+          <div class="quiz-fields">
+            <label><span class="mono">Birth date</span>
+              <input id="birth-date" type="date" min="1900-01-01" max="2100-12-31" required>
+            </label>
+            <label><span class="mono">Birth time</span> <small>Optional</small>
+              <select id="birth-mode">
+                <option value="unknown">I don't know (3-pillar reading)</option>
+                <option value="exact">Exact time</option>
+                <option value="approx">Approximate time of day</option>
+              </select>
+            </label>
+            <label class="quiz-time" hidden><span class="mono">Exact time</span>
+              <input id="birth-time" type="time" disabled>
+            </label>
+            <label class="quiz-time" hidden><span class="mono">Time of day</span>
+              <select id="birth-block" disabled><option value="">Select a time range</option></select>
+            </label>
+            <label><span class="mono">Birthplace</span> <small>Optional</small>
+              <select id="birth-city"><option value="">Skip / Not listed (use local clock time)</option></select>
+            </label>
+          </div>
+          <button type="submit" class="primary" disabled>Reveal my reading</button>
+          <p id="quiz-hint" class="quiz-hint" role="status">Your birth details stay on this device.</p>
+          <noscript>Please enable JavaScript to calculate your reading.</noscript>
+        </form>
+      </div>
+      <div id="quiz-results" hidden></div>
+    </section>
   </main>
   <footer>
     <div class="wrap colophon">
@@ -1786,6 +1856,41 @@ const params = new URLSearchParams(location.search);
 const axis = params.has('term') ? 'term' : params.has('element') ? 'element' :
   Object.hasOwn(seasons, params.get('season')) ? 'season' : 'all';
 showCollection(axis, params.get(axis));
+
+// Native fragment navigation handles scrolling and respects reduced motion.
+(() => {
+  const section = $('#birthday-quiz');
+  let observer, script, style;
+  function loadQuiz() {
+    if (script) return;
+    observer?.disconnect();
+    style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = 'birthday-quiz.css';
+    script = document.createElement('script');
+    script.src = 'birthday-quiz.js';
+    script.onerror = () => {
+      script.remove();
+      style.remove();
+      script = null;
+      $('#quiz-hint').textContent = 'The reading couldn’t load. Tap the form to try again.';
+    };
+    document.head.append(style, script);
+  }
+  const checkHash = () => { if (location.hash === '#birthday-quiz') loadQuiz(); };
+  window.addEventListener('hashchange', checkHash);
+  document.addEventListener('click', event => {
+    if (section.contains(event.target) || event.target.closest('a[href="#birthday-quiz"]')) loadQuiz();
+  });
+  section.addEventListener('focusin', loadQuiz);
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) loadQuiz();
+    }, { rootMargin: '250px' });
+    observer.observe(section);
+  }
+  checkHash();
+})();
   </script>
 </body>
 </html>
